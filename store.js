@@ -22,6 +22,8 @@
   function lsSet() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) { /* 沒有儲存空間也能用 */ } }
   function fire() { subs.forEach(function (f) { try { f(mem); } catch (e) {} }); }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  /* 組號是數字時，資料庫會把留言回成陣列、空位是 null；整理成物件，畫面才不會壞 */
+  function tidy(d) { if (d && d.reacts) { var o = {}; Object.keys(d.reacts).forEach(function (k) { if (d.reacts[k]) o[k] = d.reacts[k]; }); d.reacts = o; } return d; }
 
   function seed() {
     var a = TC.sampleContent("slide"), b = TC.sampleContent("letter");
@@ -47,30 +49,32 @@
   var API = {
     demo: DEMO, sess: SESS, live: false, online: ONLINE,
     init: function (cb) {
-      var saved = lsGet(); if (saved) { mem = saved; mem.groups = mem.groups || {}; mem.hidden = mem.hidden || {}; mem.photos = mem.photos || {}; }
+      var saved = lsGet(); if (saved) { mem = saved; mem.groups = mem.groups || {}; mem.hidden = mem.hidden || {}; mem.photos = mem.photos || {}; Object.keys(mem.groups).forEach(function (g) { tidy(mem.groups[g]); }); }
       if (DEMO || !ONLINE) {
         if (DEMO && !mem.groups[7] && !mem.groups[8]) seed();
         lsSet(); ready = true;
         window.addEventListener("storage", function (e) { if (e.key === KEY) { var s = lsGet(); if (s) { mem = s; fire(); } } });
         cb && cb(); return;
       }
+      /* 先等第一次讀回全班資料再開頁面（最多 6 秒），同組換手機或第二台才不會拿空白蓋掉已填的內容 */
+      var opened = false; function open() { if (opened) return; opened = true; ready = true; cb && cb(); }
       loadFirebase(function (ok) {
         try {
           if (ok && root.firebase) {
             if (!firebase.apps.length) firebase.initializeApp(CFG);
             db = firebase.database(); if (EMU) db.useEmulator("127.0.0.1", Number(q.get("emuport")) || 9000);
-            ref("groups").on("value", function (s) { var v = s.val() || {}; Object.keys(v).forEach(function (g) { mem.groups[g] = v[g]; }); API.live = true; API.live = true; lsSet(); fire(); }, function () { API.live = false; });
+            ref("groups").on("value", function (s) { var v = s.val() || {}; Object.keys(v).forEach(function (g) { mem.groups[g] = tidy(v[g]); }); API.live = true; lsSet(); fire(); open(); }, function () { API.live = false; open(); });
             ref("hidden").on("value", function (s) { mem.hidden = s.val() || {}; fire(); }, function () {});
           }
         } catch (e) { db = null; }
-        ready = true; cb && cb();
+        if (!db) open(); else setTimeout(open, 6000);
       });
     },
     watch: function (f) { subs.push(f); f(mem); },
     all: function () { return mem; },
     saveGroup: function (g, doc) {
       var d = clone(doc); mem.groups[g] = d; lsSet(); fire();
-      var r = ref("groups/" + g), d2 = clone(d); delete d2.reacts; if (r) { r.update(d2).catch(function () {}); }
+      var r = ref("groups/" + g), d2 = clone(d); delete d2.reacts; if (r && d2.kind) { r.update(d2).catch(function () {}); } /* 還沒挑樣子時資料庫不收，先只存這台 */
     },
     react: function (toG, fromG, r) {
       var d = mem.groups[toG]; if (!d) return; d.reacts = d.reacts || {}; d.reacts[fromG] = r; lsSet(); fire();

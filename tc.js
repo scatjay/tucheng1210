@@ -31,7 +31,7 @@
   var STEPS = [{ n: 1, t: "想", long: "想點子", mins: 30 }, { n: 2, t: "做", long: "動手做", mins: 35 }, { n: 3, t: "檢", long: "檢查與上台", mins: 25 }];
   var CHECKS = ["每個重點都有出處", "沒有多出來的事", "沒有假圖、假引言"];
   var REACTS = [{ id: "got", t: "看懂了" }, { id: "more", t: "想再看" }, { id: "lost", t: "看不懂哪裡" }];
-  var LIM = { line: 60, pt: 120, src: 60, react: 80, html: 300 * 1024, own: 600, diff: 80, unsure: 80 };
+  var LIM = { line: 60, pt: 120, src: 60, react: 80, html: 300000, own: 600, diff: 80, unsure: 80 };
 
   /* ---------- 範例（每種一份，句子來自 cards.json） ---------- */
   var SAMPLES = {
