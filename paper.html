@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>紙本版1206</title>
+<style>
+:root{--ink:#1d2a2e;--brick:#b43c26;--line:#b8a98a;--sea:#1d6f7a;--sun:#e0a633;--paper:#fffdf6}
+*{box-sizing:border-box}
+body{margin:0;background:#ddd;font:13.5px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink)}
+.sheet{width:210mm;min-height:290mm;page-break-after:always;margin:12px auto;background:var(--paper);padding:9mm 11mm 8mm;border:1px solid #bbb;display:flex;flex-direction:column;gap:3.5mm}
+h1{margin:0;font-family:"Noto Serif TC","PMingLiU",serif;font-size:24px;color:var(--brick);display:flex;justify-content:space-between;align-items:baseline}
+h1 small{font:14px system-ui;color:var(--ink)}
+.step{border:2px solid var(--ink);border-radius:8px;padding:2.5mm 4mm;display:flex;flex-direction:column;gap:1.5mm}
+.step>b{font-family:"Noto Serif TC","PMingLiU",serif;font-size:15.5px}
+.step>b i{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--brick);color:#fff;text-align:center;font-style:normal;line-height:26px;margin-right:6px}
+.kinds{display:flex;flex-direction:column;gap:1.5mm}.fr{display:flex;gap:4mm;align-items:center;flex-wrap:wrap}.fr b{min-width:34mm;color:var(--sea)}
+.kinds span{display:flex;gap:6px;align-items:center}
+.kinds .bx{width:16px;height:16px;border:2px solid var(--ink);border-radius:3px;flex:none}
+.kinds em{font-style:normal;color:#566468;font-size:12px}
+.ln{border-bottom:1.5px solid var(--line);min-height:7.5mm;display:flex;align-items:flex-end;color:#566468;font-size:12px}
+.two{display:grid;grid-template-columns:2fr 1fr;gap:4mm}
+.aud{display:flex;gap:6mm;flex-wrap:wrap}
+.chk{display:flex;gap:6px;align-items:center}
+.chk .bx{width:16px;height:16px;border:2px solid var(--ink);border-radius:3px}
+.box{border:2px dashed var(--line);border-radius:6px;min-height:34mm;display:flex;align-items:center;justify-content:center;color:#889;font-size:13px}
+.note{font-size:12px;color:#566468}
+.btn{margin:8px auto;display:block;font:inherit;padding:8px 18px;border-radius:10px;border:2px solid var(--brick);background:var(--brick);color:#fff;cursor:pointer}
+@media print{body{background:#fff}.sheet{margin:0;border:0;width:auto;min-height:auto}.btn,.np{display:none}}
+@page{size:A4;margin:0}
+</style>
+</head>
+<body>
+<button class="btn" type="button" id="pr">印出來（A4 兩張）</button>
+<p class="np" style="text-align:center;font-size:14px"><a href="index.html">回學生頁</a></p>
+<section class="sheet">
+  <h1>海報變作品 <small>第 ____ 組　紙本版 1／2</small></h1>
+  <div class="step"><b><i>1</i>想（30 分）：挑一種樣子（圈起來）</b>
+    <div class="kinds">
+      <div class="fr"><b>說給人聽</b><span><i class="bx"></i>一分鐘短片 <em>15分</em></span><span><i class="bx"></i>聲音故事 <em>12分</em></span></div>
+      <div class="fr"><b>畫給人看</b><span><i class="bx"></i>一張圖看懂 <em>10分</em></span><span><i class="bx"></i>小繪本 <em>12分</em></span></div>
+      <div class="fr"><b>讓人走一趟</b><span><i class="bx"></i>地圖導覽 <em>12分</em></span><span><i class="bx"></i>小展覽 <em>10分</em></span></div>
+      <div class="fr"><b>讓人想一想、動一下</b><span><i class="bx"></i>拉一拉比比看 <em>8分</em></span><span><i class="bx"></i>做選擇 <em>像遊戲</em></span></div>
+      <div class="fr"><b>寫給管這件事的人</b><span><i class="bx"></i>一封信 <em>8分</em></span></div>
+    </div>
+  </div>
+  <div class="step"><b>問自己的海報：組員扮第一次聽到的人，問三個問題</b><div class="two"><div class="ln">問題 1</div><div class="ln">答得出來嗎</div></div><div class="two"><div class="ln">問題 2</div><div class="ln">答得出來嗎</div></div><div class="two"><div class="ln">問題 3</div><div class="ln">答得出來嗎</div></div></div>
+  <div class="step"><b>搬三樣東西過來</b><span>最想讓人記得的一句</span><div class="ln"></div><span>重點與出處（至少 1 個；找不到寫「還不確定」）</span><div class="two"><div class="ln">重點 1</div><div class="ln">出處</div></div><div class="two"><div class="ln">重點 2</div><div class="ln">出處</div></div><div class="two"><div class="ln">重點 3</div><div class="ln">出處</div></div><span>給誰看</span><div class="aud"><span class="chk"><i class="bx"></i>同學</span><span class="chk"><i class="bx"></i>家人</span><span class="chk"><i class="bx"></i>社區的人</span><span class="chk"><i class="bx"></i>不認識的人</span></div><div class="ln">還不確定的一件事</div></div>
+</section>
+<section class="sheet">
+  <h1>海報變作品 <small>第 ____ 組　紙本版 2／2</small></h1>
+  <div class="step"><b><i>2</i>做（35 分）：挑積木，寫成自己的設計要求</b>
+    <span>口氣</span><div class="aud"><span class="chk"><i class="bx"></i>朋友聊天</span><span class="chk"><i class="bx"></i>博物館解說</span><span class="chk"><i class="bx"></i>新聞快報</span><span class="chk"><i class="bx"></i>說給阿嬤聽</span><span class="chk"><i class="bx"></i>偵探辦案</span></div>
+    <span>長相</span><div class="aud"><span class="chk"><i class="bx"></i>舊海報</span><span class="chk"><i class="bx"></i>車站告示</span><span class="chk"><i class="bx"></i>手帳拼貼</span><span class="chk"><i class="bx"></i>極簡大字</span><span class="chk"><i class="bx"></i>夜間地圖</span></div>
+    <span>看的人做什麼</span><div class="aud"><span class="chk"><i class="bx"></i>點開</span><span class="chk"><i class="bx"></i>拉一拉</span><span class="chk"><i class="bx"></i>先猜</span><span class="chk"><i class="bx"></i>一站一站</span><span class="chk"><i class="bx"></i>留一句</span></div>
+    <div class="ln">給誰看、做什麼：</div><div class="ln">不要什麼、怎樣算好：</div>
+    <div class="box">在這裡畫第一版（短片畫三格／繪本畫四頁／地圖畫三個點／展覽畫一件展品）</div>
+    <span>改版紀錄（一次只改一個地方）</span><div class="two"><div class="ln">第 1 次我改了</div><div class="ln">結果</div></div><div class="two"><div class="ln">第 2 次我改了</div><div class="ln">結果</div></div></div>
+  <div class="step"><b><i>3</i>檢（25 分）：打勾、給隔壁組看、改一處、上台</b><div class="aud"><span class="chk"><i class="bx"></i>每個重點都有出處</span><span class="chk"><i class="bx"></i>沒有多出來的事</span><span class="chk"><i class="bx"></i>沒有假圖、假引言</span></div><div class="ln">隔壁組說的一句話</div><div class="two"><div class="ln">改前</div><div class="ln">改後</div></div><div class="ln">上台一分鐘：給誰看／最意外的一件事／請大家看哪裡</div></div>
+  <div class="step"><b>成就（做到就塗黑）</b><div class="aud"><span class="chk"><i class="bx"></i>逛樣子</span><span class="chk"><i class="bx"></i>三樣到齊</span><span class="chk"><i class="bx"></i>出處偵探</span><span class="chk"><i class="bx"></i>敢說不確定</span><span class="chk"><i class="bx"></i>第一版</span><span class="chk"><i class="bx"></i>自己下指令</span><span class="chk"><i class="bx"></i>改版黑客</span><span class="chk"><i class="bx"></i>手作派</span><span class="chk"><i class="bx"></i>過三關</span><span class="chk"><i class="bx"></i>上牆</span><span class="chk"><i class="bx"></i>好觀眾</span><span class="chk"><i class="bx"></i>聽進去了</span><span class="chk"><i class="bx"></i>一分鐘上台</span></div></div>
+  <p class="note">沒有電腦或手機也能做完。最後拍一張照，就能放上作品牆。</p>
+</section>
+<script>document.getElementById("pr").addEventListener("click",function(){try{window.print()}catch(e){}});</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>作品牆1206</title>
+<link rel="stylesheet" href="style.css?v=202612082330">
+<link rel="stylesheet" href="hack.css?v=202612082330">
+<style>
+body{padding-bottom:24px}
+.wrap.wide{max-width:1280px}
+.wh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 0;border-bottom:2px dashed var(--line)}
+.wh h1{font-size:1.5rem;color:var(--brick)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.cp{border:2px solid var(--line);border-left:8px solid var(--c);background:var(--surface);border-radius:10px;padding:0 10px;min-height:36px;display:inline-flex;align-items:center;gap:6px;font-size:.9rem}
+.cp b{font-family:var(--serif)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;align-items:start;padding-top:16px}
+.wc{background:var(--surface);border:2px solid var(--line);border-top:8px solid var(--c);border-radius:14px;padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;min-width:0}
+.wc.big{grid-column:1/-1}
+.wc header{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.wc header b{font-family:var(--serif);font-size:1.1rem}
+.wc .demo{background:var(--warn-bg);color:var(--warn);border-radius:6px;padding:0 8px;font-size:.78rem}
+.wc .rc{margin-left:auto;font-size:.85rem;color:var(--muted)}
+.wc .host{max-height:440px;overflow:auto}
+.wc.big .host{max-height:none}
+.wc .zoom{align-self:flex-start}
+.empty{color:var(--muted);text-align:center;padding:60px 10px;font-family:var(--serif);font-size:1.3rem}
+</style>
+</head>
+<body>
+<div class="wrap wide">
+  <div class="wh"><h1>作品牆</h1><span class="hint" id="cnt"></span><a href="index.html" id="l1" style="color:var(--sea);min-height:44px;display:inline-flex;align-items:center">學生頁</a><a href="teacher.html" id="l2" style="color:var(--sea);min-height:44px;display:inline-flex;align-items:center">老師後台</a><div class="chips" id="chips"></div></div>
+  <div class="wgrid" id="grid"><p class="empty">等第一組上牆…</p></div>
+</div>
+<script src="tc.js?v=202612082330"></script>
+<script src="kinds.js?v=202612082330"></script>
+<script src="store.js?v=202612082330"></script>
+<script>
+(function () {
+  "use strict";
+  var TC = window.TC, K = window.TCK, ST = window.TCStore, h = K.h, clear = K.clear, sig = {}, big = 0;
+  function $(i) { return document.getElementById(i); }
+  function posted() {
+    var gs = ST.all().groups, hid = ST.all().hidden || {}, o = [];
+    Object.keys(gs).forEach(function (k) { var d = gs[k]; if (d && d.posted && d.kind && !hid[k]) o.push(TC.normalize(Object.assign({}, d, { g: Number(k) }))); });
+    return o.sort(function (a, b) { return a.g - b.g; });
+  }
+  function mountWork(host, d) {
+    if (d.use === "html" && d.html) { clear(host); var f = h("iframe", { sandbox: "allow-scripts", title: "作品", class: "gfr" }); f.style.cssText = "width:100%;height:420px;border:0;background:#fff"; f.srcdoc = d.html; host.appendChild(f); return; }
+    K.mount(host, d.kind, TC.content(d));
+  }
+  function rcText(rc) { return "看懂 " + rc.got + "｜想再看 " + rc.more + "｜看不懂 " + rc.lost; }
+  function render() {
+    var list = posted(), grid = $("grid"), st = TC.kindStats(list), gs = ST.all().groups;
+    $("cnt").textContent = list.length + " 組上牆";
+    var chips = $("chips"); clear(chips);
+    TC.ORDER.forEach(function (k) { if (st[k]) { var c = h("span", { class: "cp" }, [h("b", { text: String(st[k]) }), document.createTextNode(TC.KINDS[k].name)]); c.style.setProperty("--c", "var(--fam-" + TC.KINDS[k].fam + ")"); chips.appendChild(c); } });
+    if (!list.length) { clear(grid); grid.appendChild(h("p", { class: "empty", text: "等第一組上牆…" })); sig = {}; return; }
+    var empty = grid.querySelector(".empty"); if (empty) grid.removeChild(empty);
+    var keep = {};
+    list.forEach(function (d) {
+      var s = [d.t, d.kind, d.use, d.line, JSON.stringify(d.pts), TC.badgeCount(d)].join("|") + big, id = "w" + d.g, el = document.getElementById(id); keep[id] = 1;
+      var rc = TC.reactCount({ reacts: (gs[d.g] || {}).reacts });
+      if (!el) { el = h("article", { class: "wc", id: id }); grid.appendChild(el); sig[id] = ""; }
+      el.style.setProperty("--c", "var(--fam-" + TC.KINDS[d.kind].fam + ")"); el.classList.toggle("big", big === d.g);
+      if (sig[id] !== s) {
+        clear(el);
+        el.appendChild(h("header", {}, [h("b", { text: "第 " + d.g + " 組" }), h("span", { class: "badges", title: "成就數", text: "🏅 " + TC.badgeCount(d) }), h("span", { class: "hint", text: TC.KINDS[d.kind].name }), (gs[d.g] || {}).demo ? h("span", { class: "demo", text: "示範" }) : null, h("span", { class: "rc", text: rcText(rc) })]));
+        var host = h("div", { class: "host" }); el.appendChild(host); mountWork(host, d);
+        el.appendChild(h("button", { class: "ghost sm zoom", type: "button", text: big === d.g ? "縮小" : "放大", on: { click: function () { big = big === d.g ? 0 : d.g; sig = {}; render(); } } }));
+        sig[id] = s;
+      } else { var r = el.querySelector(".rc"); if (r) r.textContent = rcText(rc); }
+    });
+    Array.prototype.forEach.call(grid.querySelectorAll(".wc"), function (n) { if (!keep[n.id]) grid.removeChild(n); });
+  }
+  $("l1").href += location.search; $("l2").href += location.search;
+  ST.init(function () { ST.watch(render); });
+})();
+</script>
+</body>
+</html>

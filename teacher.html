@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>老師後台1206</title>
+<link rel="stylesheet" href="style.css?v=202612082330">
+<link rel="stylesheet" href="hack.css?v=202612082330">
+<style>
+body{padding-bottom:24px}
+.wrap.wide{max-width:1100px}
+.th{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 0;border-bottom:2px dashed var(--line)}
+.th h1{font-size:1.4rem;color:var(--brick)}
+.links{margin-left:auto;display:flex;gap:12px;flex-wrap:wrap}
+.links a{color:var(--sea);min-height:44px;display:inline-flex;align-items:center}
+.bars{display:flex;flex-direction:column;gap:6px}
+.br{display:grid;grid-template-columns:130px 1fr 28px;gap:8px;align-items:center}
+.br i{display:block;height:20px;border-radius:5px;background:var(--c);min-width:2px}
+.tw{overflow-x:auto;border:2px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-family:var(--serif);background:var(--salt)}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap wide">
+  <div class="th"><h1>老師後台</h1><span class="hint" id="n"></span><button class="ghost sm" type="button" id="lg">老師登入（拿下牆要先登入）</button><span class="hint" id="who"></span><nav class="links"><a href="index.html" id="l1">學生頁</a><a href="wall.html" id="l2">作品牆</a><a href="paper.html">紙本備援</a></nav></div>
+  <main>
+    <div class="cell"><span class="lab">大家選了哪一種</span><div class="bars" id="bars"></div></div>
+    <div class="tw"><table><thead><tr><th>組</th><th>樣子</th><th>三格</th><th>步驟</th><th>三個打勾</th><th>成就</th><th>改版次數</th><th>上牆</th><th>別組回饋</th><th>改一處</th><th>牆上</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <div class="cell"><span class="lab">點表格的一列，看那一組的作品</span><div id="pvh"></div></div>
+  </main>
+</div>
+<script src="tc.js?v=202612082330"></script>
+<script src="kinds.js?v=202612082330"></script>
+<script src="store.js?v=202612082330"></script>
+<script>
+(function () {
+  "use strict";
+  var TC = window.TC, K = window.TCK, ST = window.TCStore, h = K.h, clear = K.clear, sel = 0;
+  function $(i) { return document.getElementById(i); }
+  var q = location.search; $("l1").href = "index.html" + q; $("l2").href = "wall.html" + q;
+  function render() {
+    var gs = ST.all().groups, hid = ST.all().hidden || {}, ks = Object.keys(gs).map(Number).sort(function (a, b) { return a - b; });
+    var docs = ks.map(function (k) { return TC.normalize(Object.assign({}, gs[k], { g: k })); });
+    $("n").textContent = ks.length + " 組有資料";
+    var st = TC.kindStats(docs), bars = $("bars"); clear(bars); var mx = 1;
+    TC.ORDER.forEach(function (k) { if ((st[k] || 0) > mx) mx = st[k]; });
+    TC.ORDER.forEach(function (k) {
+      var n = st[k] || 0, b = h("i"); b.style.width = n ? (n / mx * 100) + "%" : "2px"; b.style.setProperty("--c", "var(--fam-" + TC.KINDS[k].fam + ")");
+      bars.appendChild(h("div", { class: "br" }, [h("span", { text: TC.KINDS[k].name }), b, h("b", { text: String(n) })]));
+    });
+    var tb = $("tb"); clear(tb);
+    docs.forEach(function (d) {
+      var rc = TC.reactCount({ reacts: (gs[d.g] || {}).reacts }), fc = TC.filledCells(d);
+      var tr = h("tr", { tabindex: "0", style: "cursor:pointer" }, [
+        h("td", { text: d.g + (gs[d.g].demo ? "（示範）" : "") }), h("td", { text: d.kind ? TC.KINDS[d.kind].name : "—" }), h("td", { text: fc + " / 3", class: fc === 3 ? "ok" : "no" }),
+        h("td", { text: "第 " + d.step + " 步" }), h("td", { text: d.ck.filter(Boolean).length + " / 3" }), h("td", { text: TC.badgeCount(d) + " / " + TC.BADGES.length }), h("td", { text: String(d.runs.length) }), h("td", { text: d.posted ? "是" : "否", class: d.posted ? "ok" : "no" }),
+        h("td", { text: "看懂 " + rc.got + "｜想再看 " + rc.more + "｜看不懂 " + rc.lost }), h("td", { text: d.chg ? "有" : "—" }),
+        h("td", {}, [h("button", { class: "ghost sm", type: "button", text: hid[d.g] ? "放回牆上" : "拿下牆", on: { click: function (e) { e.stopPropagation(); ST.hide(d.g, !hid[d.g]); } } })])]);
+      tr.addEventListener("click", function () { sel = d.g; preview(); }); tb.appendChild(tr);
+    });
+    preview();
+  }
+  var shown = "";
+  function preview() {
+    var raw = ST.all().groups[sel], host = $("pvh"); if (!raw || !raw.kind) { if (shown) clear(host); shown = ""; return; }
+    var sig = JSON.stringify([sel, raw.t, raw.kind, raw.chg]); if (sig === shown) return; shown = sig;
+    var d = TC.normalize(Object.assign({}, raw, { g: sel })); clear(host); var w = h("div");
+    host.appendChild(h("p", { class: "hint", text: "第 " + sel + " 組：" + (d.line || "（一句話還沒寫）") })); host.appendChild(w); K.mount(w, d.kind, TC.content(d));
+    if (d.chg) host.appendChild(h("div", { class: "ba" }, [h("div", {}, [h("small", { text: "改前：" + d.chg.what }), h("span", { text: d.chg.before })]), h("div", {}, [h("small", { text: "改後" }), h("span", { text: d.chg.after })])]));
+  }
+  ST.init(function () { ST.watch(function () { render(); }); ST.who(function (m) { $("who").textContent = m ? "已登入 " + m : ""; $("lg").hidden = !!m; }); });
+  $("lg").addEventListener("click", function () { ST.login(function (m, err) { if (!m) $("who").textContent = "登入沒成功：" + err; }); });
+})();
+</script>
+</body>
+</html>
