@@ -179,7 +179,7 @@
     { id: "look", act: 1, core: true, icon: "👀", name: "逛樣子", how: "點開 3 種樣子的小作品", ok: function (d) { return Object.keys(d.seen).length >= 3; } },
     { id: "three", act: 1, core: true, icon: "🧳", name: "三樣到齊", how: "一句話、重點（附出處）、給誰看", ok: function (d) { return !gaps(d).filter(function (x) { return x !== "樣子"; }).length; } },
     { id: "src", act: 1, core: true, icon: "🔎", name: "出處偵探", how: "三個重點都寫了查得到的出處", ok: function (d) { return d.pts.every(function (p) { return trim(p.t) && trim(p.s) && p.s.indexOf("不確定") < 0; }); } },
-    { id: "honest", act: 1, core: true, icon: "🫧", name: "敢說不確定", how: "寫下一件你們還不確定的事", ok: function (d) { return trim(d.unsure).length >= 4; } },
+    { id: "honest", act: 1, core: true, icon: "🤔", name: "敢說不確定", how: "寫下一件你們還不確定的事", ok: function (d) { return trim(d.unsure).length >= 4; } },
     { id: "ask", act: 1, core: false, icon: "📚", name: "問過資料", how: "複製一則 NotebookLM 指令去用", ok: function (d) { return !!d.used.nb; } },
     { id: "first", act: 2, core: true, icon: "🌱", name: "第一版", how: "選好樣子，在「做」看到自己的作品", ok: function (d) { return !!d.kind && d.step >= 2 && !gaps(d).length; } },
     { id: "lego", act: 2, core: false, icon: "🧱", name: "積木手", how: "換掉 3 塊積木，再按複製", ok: function (d) { return !!d.used.blk && blockCount(d) >= 3; } },
