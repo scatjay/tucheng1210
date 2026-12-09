@@ -6,7 +6,7 @@
 <link rel="icon" href="data:,">
 <title>作品牆1206</title>
 <link rel="stylesheet" href="style.css?v=202612092055">
-<link rel="stylesheet" href="hack.css?v=202612092105">
+<link rel="stylesheet" href="hack.css?v=202612092300">
 <style>
 body{padding-bottom:24px}
 .wrap.wide{max-width:1280px}
@@ -35,7 +35,7 @@ body{padding-bottom:24px}
 </div>
 <script src="tc.js?v=202612092055"></script>
 <script src="kinds.js?v=202612092055"></script>
-<script src="store.js?v=202612092100"></script>
+<script src="store.js?v=202612092300"></script>
 <script>
 (function () {
   "use strict";
@@ -60,7 +60,8 @@ body{padding-bottom:24px}
     var empty = grid.querySelector(".empty"); if (empty) grid.removeChild(empty);
     var keep = {};
     list.forEach(function (d) {
-      var s = [d.t, d.kind, d.use, d.line, JSON.stringify(d.pts), TC.badgeCount(d)].join("|") + big, id = "w" + d.g, el = document.getElementById(id); keep[id] = 1;
+      if (ST.photoLoad) ST.photoLoad(d.g); var ph = ST.photo(d.g);
+      var s = [d.t, d.kind, d.use, d.line, JSON.stringify(d.pts), TC.badgeCount(d), ph.length].join("|") + big, id = "w" + d.g, el = document.getElementById(id); keep[id] = 1;
       var rc = TC.reactCount({ reacts: (gs[d.g] || {}).reacts });
       if (!el) { el = h("article", { class: "wc", id: id }); grid.appendChild(el); sig[id] = ""; }
       el.style.setProperty("--c", "var(--fam-" + TC.KINDS[d.kind].fam + ")"); el.classList.toggle("big", big === d.g);
@@ -68,6 +69,7 @@ body{padding-bottom:24px}
         clear(el);
         el.appendChild(h("header", {}, [h("b", { text: d.g <= 12 ? "第 " + d.g + " 組" + (ST.names && ST.names(d).length ? "・" + ST.names(d).join("、") : "") : TC.gname(d.g, ST.names ? ST.names(d) : []) }), h("span", { class: "badges", title: "成就數", text: "🏅 " + TC.badgeCount(d) }), h("span", { class: "hint", text: TC.KINDS[d.kind].name }), (gs[d.g] || {}).demo ? h("span", { class: "demo", text: "示範" }) : null, h("span", { class: "rc", text: rcText(rc) })]));
         var host = h("div", { class: "host" }); el.appendChild(host); mountWork(host, d);
+        if (ph) el.appendChild(h("details", { class: "orig" }, [h("summary", { text: "🖼️ 看原本的海報" }), h("img", { src: ph, alt: "原本的海報照片", loading: "lazy" })]));
         el.appendChild(h("button", { class: "ghost sm zoom", type: "button", text: big === d.g ? "縮小" : "放大", on: { click: function () { big = big === d.g ? 0 : d.g; sig = {}; render(); } } }));
         sig[id] = s;
       } else { var r = el.querySelector(".rc"); if (r) r.textContent = rcText(rc); }

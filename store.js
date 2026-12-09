@@ -25,7 +25,7 @@
   var NEEDNICK = !/(wall|teacher|paper)\.html$/.test(location.pathname);
   function nickGet() { try { return localStorage.getItem(NICKKEY) || ""; } catch (e) { return ""; } }
   function devId() { try { var d = localStorage.getItem(DEVKEY); if (!d) { d = Math.random().toString(36).slice(2, 12).replace(/[^a-z0-9]/g, "x"); while (d.length < 8) d += "x"; localStorage.setItem(DEVKEY, d); } return d; } catch (e) { return "nostore01"; } }
-  var mem = { groups: {}, hidden: {}, photos: {} }, subs = [], db = null, ready = false;
+  var mem = { groups: {}, hidden: {}, photos: {} }, subs = [], db = null, ready = false, photoAsked = {};
 
   function lsGet() { try { var s = localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
   function lsSet() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) { /* 沒有儲存空間也能用 */ } }
@@ -222,6 +222,9 @@
     who: function (cb) { if (db && firebase.auth) firebase.auth().onAuthStateChanged(function (u) { cb(u ? u.email : ""); }); },
     hide: function (g, on) { if (on) mem.hidden[g] = true; else delete mem.hidden[g]; lsSet(); fire(); var r = ref("hidden/" + g); if (r) (on ? r.set(true) : r.remove()).catch(function () {}); },
     photo: function (g, data) { if (data === undefined) return mem.photos[g] || ""; try { mem.photos[g] = data; lsSet(); } catch (e) {} fire(); var r = ref("photos/" + g); if (r) r.set(data).catch(function () {}); },
+    /* 讀回某組的海報照片（每組每次載入只讀一次；force＝組員可能換過照片） */
+    photoLoad: function (g, force) { if (!g || (photoAsked[g] && !force)) return; photoAsked[g] = 1; var r = ref("photos/" + g); if (!r) return;
+      r.once("value").then(function (s) { var v = s.val() || ""; if (v !== (mem.photos[g] || "")) { mem.photos[g] = v; fire(); } }).catch(function () {}); },
     nick: nickGet,
     loginAt: function () { try { return Number(localStorage.getItem("tc3login:" + SESS)) || 0; } catch (e) { return 0; } },
     onFeed: function (cb) { var r = ref("feed"); if (!r) return; r.orderByChild("t").limitToLast(40).on("value", function (s) { var a = []; s.forEach(function (c) { a.push(c.val()); }); cb(a); }, function () {}); },
