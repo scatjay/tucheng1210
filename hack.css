@@ -85,3 +85,7 @@ details.vid video{display:block;width:100%;max-height:70vh;border-radius:10px;ba
 .pcard .pprev{margin:4px 0 6px;padding:8px 10px;background:var(--soft);border-radius:8px;font-size:.9em;line-height:1.5;color:var(--ink);white-space:pre-wrap;word-break:break-word}
 .kbox{border:2px solid var(--sea);border-radius:12px;padding:0 10px 8px;margin-bottom:8px}
 .kbox>summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--sea);cursor:pointer}
+.bgrid .bcnt{display:block;font-style:normal;font-size:.8em;color:var(--sea);margin-top:2px}
+#bstat .br{display:grid;grid-template-columns:minmax(0,9em) 1fr auto;gap:6px;align-items:center;margin:4px 0}
+#bstat .br i{display:block;height:12px;background:var(--sea);border-radius:6px}
+#bstat .br small{grid-column:1/-1;color:var(--muted);font-size:.8em}

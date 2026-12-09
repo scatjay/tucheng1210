@@ -218,7 +218,10 @@
 
   /* 1–12 是組，13–99 是不分組的個人 */
   function gname(g, names) { g = Number(g) || 0; if (g >= 1 && g <= 12) return "第 " + g + " 組"; var n = names && names.length ? names[0] : ""; return "個人" + (n ? "・" + n : "（" + g + "）"); }
-  return { randomSample: randomSample, gname: gname, FAMS: FAMS, KINDS: KINDS, ORDER: ORDER, AUD: AUD, STEPS: STEPS, CHECKS: CHECKS, REACTS: REACTS, LIM: LIM, SAMPLES: SAMPLES,
+  /* 全班成就統計：每個成就有哪幾組（含個人）拿到；示範資料不算 */
+  function badgeStats(docs) { var o = {}; BADGES.forEach(function (b) { o[b.id] = []; });
+    (docs || []).forEach(function (d) { if (!d || d.demo) return; badges(d).forEach(function (b) { if (b.got) o[b.id].push(Number(d.g)); }); }); return o; }
+  return { badgeStats: badgeStats, randomSample: randomSample, gname: gname, FAMS: FAMS, KINDS: KINDS, ORDER: ORDER, AUD: AUD, STEPS: STEPS, CHECKS: CHECKS, REACTS: REACTS, LIM: LIM, SAMPLES: SAMPLES,
     newDoc: newDoc, normalize: normalize, content: content, sampleContent: sampleContent, gaps: gaps, filledCells: filledCells, extras: extras,
     canPost: canPost, badges: badges, badgeCount: badgeCount, rank: rank, mineCheck: mineCheck, mineScore: mineScore, BADGES: BADGES, geminiMsgs: geminiMsgs, safe: safe, cut: cut, trim: trim, clamp: clamp, reactCount: reactCount, kindStats: kindStats, ask: ask, GLIM: GLIM, minutesLeft: minutesLeft };
 });

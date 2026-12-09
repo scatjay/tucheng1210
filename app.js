@@ -8,7 +8,7 @@
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function docKey(g) { return "tc3doc:" + (ST.demo ? "demo" : ST.sess) + ":" + g; }
-  var V = "202612092040";
+  var V = "202612092050";
 
   /* ---------- 存檔與成就提示 ---------- */
   var saveT = null;
@@ -439,11 +439,13 @@
     inn.appendChild(h("div", { class: "sh-hd" }, [h("b", { text: sheet === "badge" ? "成就" : sheet === "lib" ? "指令庫" : sheet === "trk" ? "換路線練習" : "問助教" }), h("button", { class: "ghost sm", type: "button", text: "收起來", on: { click: function () { sheet = ""; renderSheet(); } } })]));
     if (sheet === "badge") {
       var list = TC.badges(DOC), n = TC.badgeCount(DOC);
+      var all = ST.all().groups || {}, alld = Object.keys(all).map(function (k) { return Object.assign({}, all[k], { g: Number(k) }); }).filter(function (d) { return !d.demo; }), bst = TC.badgeStats(alld);
+      inn.appendChild(h("p", { class: "hint", text: "全班 " + alld.length + " 組（含個人）在做；數字＝已經拿到這個成就的組數。" }));
       inn.appendChild(h("p", { class: "rank" }, [h("b", { text: TC.rank(n) }), document.createTextNode("　" + n + " / " + list.length)]));
       var bar = h("div", { class: "prog" }, [h("i")]); bar.firstChild.style.width = (n / list.length * 100) + "%"; inn.appendChild(bar);
       TC.STEPS.forEach(function (s) {
         inn.appendChild(h("b", { class: "actname", text: s.n + " " + s.long }));
-        inn.appendChild(h("ul", { class: "bgrid" }, list.filter(function (b) { return b.act === s.n; }).map(function (b) { return h("li", { class: b.got ? "got" : "", "data-b": b.id }, [h("span", { class: "bi", "aria-hidden": "true", text: b.got ? b.icon : "🔒" }), h("b", { text: b.name + (b.got ? " ✓" : "") }), h("small", { text: b.how + (b.core ? "" : "（要用工具）") })]); })));
+        inn.appendChild(h("ul", { class: "bgrid" }, list.filter(function (b) { return b.act === s.n; }).map(function (b) { return h("li", { class: b.got ? "got" : "", "data-b": b.id }, [h("span", { class: "bi", "aria-hidden": "true", text: b.got ? b.icon : "🔒" }), h("b", { text: b.name + (b.got ? " ✓" : "") }), h("small", { text: b.how + (b.core ? "" : "（要用工具）") }), h("em", { class: "bcnt", text: "👥 " + (bst[b.id] || []).length + " 組拿到" })]); })));
       });
 
     } else if (sheet === "trk") {
