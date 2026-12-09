@@ -8,7 +8,7 @@
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function docKey(g) { return "tc3doc:" + (ST.demo ? "demo" : ST.sess) + ":" + g; }
-  var V = "202612092300";
+  var V = "202612092310";
 
   /* ---------- 存檔與成就提示 ---------- */
   var saveT = null;
@@ -200,7 +200,7 @@
       var ul = h("ul", { class: "kinds" });
       f.kinds.forEach(function (id) {
         var k = TC.KINDS[id], li = h("li", { class: "kind" + (DOC.kind === id ? " chosen" : ""), "data-k": id }); li.style.setProperty("--c", col);
-        li.appendChild(h("button", { class: "head", type: "button", "aria-expanded": "false", on: { click: function () { toggleKind(id); } } }, [h("span", { class: "ico", innerHTML: K.ICON[id] }), h("span", { class: "nm" }, [h("b", { text: k.name }), h("span", { text: "適合：" + k.from + "｜約 " + k.mins + " 分" })])]));
+        li.appendChild(h("button", { class: "head", type: "button", "aria-expanded": "false", on: { click: function () { toggleKind(id); } } }, [h("span", { class: "ico", innerHTML: K.ICON[id] }), h("span", { class: "nm" }, [h("b", { text: k.name }), h("span", { text: "適合：" + k.from }), h("span", { text: "約 " + k.mins + " 分" })])]));
         ul.appendChild(li);
       });
       kinds.appendChild(ul);
