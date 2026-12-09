@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:,">
 <title>老師後台1206</title>
-<link rel="stylesheet" href="style.css?v=202612092010">
-<link rel="stylesheet" href="hack.css?v=202612092010">
+<link rel="stylesheet" href="style.css?v=202612092020">
+<link rel="stylesheet" href="hack.css?v=202612092020">
 <style>
 body{padding-bottom:24px}
 .wrap.wide{max-width:1100px}
@@ -33,9 +33,9 @@ th{font-family:var(--serif);background:var(--salt)}
     <div class="cell"><span class="lab">點表格的一列，看那一組的作品</span><div id="pvh"></div></div>
   </main>
 </div>
-<script src="tc.js?v=202612092010"></script>
-<script src="kinds.js?v=202612092010"></script>
-<script src="store.js?v=202612092010"></script>
+<script src="tc.js?v=202612092020"></script>
+<script src="kinds.js?v=202612092020"></script>
+<script src="store.js?v=202612092020"></script>
 <script>
 (function () {
   "use strict";
@@ -69,7 +69,7 @@ th{font-family:var(--serif);background:var(--salt)}
     var raw = ST.all().groups[sel], host = $("pvh"); if (!raw || !raw.kind) { if (shown) clear(host); shown = ""; return; }
     var sig = JSON.stringify([sel, raw.t, raw.kind, raw.chg]); if (sig === shown) return; shown = sig;
     var d = TC.normalize(Object.assign({}, raw, { g: sel })); clear(host); var w = h("div");
-    host.appendChild(h("p", { class: "hint", text: "第 " + sel + " 組" + (ST.names && ST.names(d).length ? "（" + ST.names(d).join("、") + "）" : "") + "：" + (d.line || "（一句話還沒寫）") })); host.appendChild(w); K.mount(w, d.kind, TC.content(d));
+    host.appendChild(h("p", { class: "hint", text: TC.gname(sel, []) + (ST.names && ST.names(d).length ? "（" + ST.names(d).join("、") + "）" : "") + "：" + (d.line || "（一句話還沒寫）") })); host.appendChild(w); K.mount(w, d.kind, TC.content(d));
     if (d.chg) host.appendChild(h("div", { class: "ba" }, [h("div", {}, [h("small", { text: "改前：" + d.chg.what }), h("span", { text: d.chg.before })]), h("div", {}, [h("small", { text: "改後" }), h("span", { text: d.chg.after })])]));
   }
   ST.init(function () { ST.watch(function () { render(); }); ST.who(function (m) { $("who").textContent = m ? "已登入 " + m : ""; $("lg").hidden = !!m; }); });

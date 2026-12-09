@@ -28,7 +28,7 @@
   };
   var ORDER = ["video", "voice", "info", "book", "map", "expo", "slide", "pick", "letter"];
   var AUD = ["同學", "家人", "社區的人", "不認識的人"];
-  var STEPS = [{ n: 1, t: "想", long: "想點子", mins: 30 }, { n: 2, t: "做", long: "動手做", mins: 35 }, { n: 3, t: "檢", long: "檢查與上台", mins: 25 }];
+  var STEPS = [{ n: 1, t: "構想", long: "構想：挑樣子、整理材料", mins: 30 }, { n: 2, t: "製作", long: "製作：做出第一版、再改一版", mins: 35 }, { n: 3, t: "發表", long: "發表：檢查、上牆、互看、上台", mins: 25 }];
   var CHECKS = ["每個重點都有出處", "沒有多出來的事", "沒有假圖、假引言"];
   var REACTS = [{ id: "got", t: "看懂了" }, { id: "more", t: "想再看" }, { id: "lost", t: "看不懂哪裡" }];
   var LIM = { line: 60, pt: 120, src: 60, react: 80, html: 300000, own: 600, diff: 80, unsure: 80 };
@@ -118,6 +118,13 @@
     if (opt && opt.extra && sm && sm.extra) c.extra = sm.extra;
     return c;
   }
+  /* 隨機範例：這種樣子的專屬範例＋各主題資料包，避開上一個 */
+  function randomSample(kind, avoid) {
+    var c = [], s = SAMPLES[kind]; if (s) c.push({ line: s.line, aud: s.aud, pts: s.pts, extra: s.extra || {} });
+    (root.TC_POOL || []).forEach(function (p) { c.push({ line: p.line, aud: AUD[Math.floor(Math.random() * AUD.length)], pts: p.pts, extra: {} }); });
+    var ok = c.filter(function (x) { return x.line !== avoid; }); if (!ok.length) ok = c;
+    var r = ok[Math.floor(Math.random() * ok.length)]; return { line: r.line, aud: r.aud, pts: r.pts.map(function (p) { return { t: p.t, s: p.s }; }), extra: r.extra };
+  }
   function sampleContent(kind) { var s = SAMPLES[kind]; return { line: s.line, aud: s.aud, pts: s.pts, extra: s.extra || {} }; }
 
   /* ---------- 必填與檢查 ---------- */
@@ -181,7 +188,7 @@
     { id: "src", act: 1, core: true, icon: "🔎", name: "出處偵探", how: "三個重點都寫了查得到的出處", ok: function (d) { return d.pts.every(function (p) { return trim(p.t) && trim(p.s) && p.s.indexOf("不確定") < 0; }); } },
     { id: "honest", act: 1, core: true, icon: "🤔", name: "敢說不確定", how: "寫下一件你們還不確定的事", ok: function (d) { return trim(d.unsure).length >= 4; } },
     { id: "ask", act: 1, core: false, icon: "📚", name: "問過資料", how: "複製一則 NotebookLM 指令去用", ok: function (d) { return !!d.used.nb; } },
-    { id: "first", act: 2, core: true, icon: "🌱", name: "第一版", how: "選好樣子，在「做」看到自己的作品", ok: function (d) { return !!d.kind && d.step >= 2 && !gaps(d).length; } },
+    { id: "first", act: 2, core: true, icon: "🌱", name: "第一版", how: "選好樣子，在「製作」看到自己的作品", ok: function (d) { return !!d.kind && d.step >= 2 && !gaps(d).length; } },
     { id: "lego", act: 2, core: false, icon: "🧱", name: "積木手", how: "換掉 3 塊積木，再按複製", ok: function (d) { return !!d.used.blk && blockCount(d) >= 3; } },
     { id: "mine", act: 2, core: true, icon: "✍️", name: "自己下指令", how: "自己寫一則指令，四件事都提到", ok: function (d) { return mineScore(d.mine) === 4; } },
     { id: "hack", act: 2, core: true, icon: "🔁", name: "改版黑客", how: "記下 2 次「我改了什麼、結果差在哪」", ok: function (d) { return d.runs.filter(function (r) { return trim(r.what) && trim(r.diff); }).length >= 2; } },
@@ -209,7 +216,9 @@
     return a;
   }
 
-  return { FAMS: FAMS, KINDS: KINDS, ORDER: ORDER, AUD: AUD, STEPS: STEPS, CHECKS: CHECKS, REACTS: REACTS, LIM: LIM, SAMPLES: SAMPLES,
+  /* 1–12 是組，13–99 是不分組的個人 */
+  function gname(g, names) { g = Number(g) || 0; if (g >= 1 && g <= 12) return "第 " + g + " 組"; var n = names && names.length ? names[0] : ""; return "個人" + (n ? "・" + n : "（" + g + "）"); }
+  return { randomSample: randomSample, gname: gname, FAMS: FAMS, KINDS: KINDS, ORDER: ORDER, AUD: AUD, STEPS: STEPS, CHECKS: CHECKS, REACTS: REACTS, LIM: LIM, SAMPLES: SAMPLES,
     newDoc: newDoc, normalize: normalize, content: content, sampleContent: sampleContent, gaps: gaps, filledCells: filledCells, extras: extras,
     canPost: canPost, badges: badges, badgeCount: badgeCount, rank: rank, mineCheck: mineCheck, mineScore: mineScore, BADGES: BADGES, geminiMsgs: geminiMsgs, safe: safe, cut: cut, trim: trim, clamp: clamp, reactCount: reactCount, kindStats: kindStats, ask: ask, GLIM: GLIM, minutesLeft: minutesLeft };
 });
