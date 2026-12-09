@@ -143,6 +143,7 @@
                 '<div style="font-weight:700;font-size:28px;color:#b03a2e">海報變作品</div>' +
                 '<div style="margin:2px 0 8px;color:#6b5a45">土城高中・探究與實作的成果視覺化展示</div>' +
                 '<div id="tc-morph"><div id="tc-morph-hint" style="color:#6b5a45;font-size:14px">點一下變成 QR，掃了就能進來</div></div>' +
+                '<details style="margin:10px 0 0;text-align:left"><summary style="min-height:44px;display:flex;align-items:center;font-weight:700;color:#1f6f6a;cursor:pointer">▶ 播放：什麼是資訊視覺化（1 分 48 秒）</summary><video src="video/infovis.mp4?v=1209" poster="video/infovis.jpg?v=1209" controls playsinline preload="none" style="width:100%;border-radius:10px;margin-top:6px"></video></details>' +
                 '<ol style="text-align:left;font-size:20px;line-height:1.6;margin:12px 0 0;padding-left:1.4em"><li>手機掃 QR</li><li>輸入黑板上的課堂代碼</li><li>取一個暱稱，選你們的組</li></ol>' +
                 '<form id="tc-pform" style="margin-top:12px" hidden><input id="tc-code-in" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="老師：輸入代碼顯示看板" style="width:100%;box-sizing:border-box;font-size:18px;text-align:center;padding:8px;border:2px solid #c9b48f;border-radius:10px;min-height:44px"><div id="tc-code-msg" style="min-height:22px;color:#b3261e;margin-top:4px"></div><button id="tc-go" type="submit" style="width:100%;min-height:44px;font-size:18px;border:0;border-radius:10px;background:#1f6f6a;color:#fff">顯示看板</button></form>' +
               '</section>' +

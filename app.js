@@ -8,7 +8,7 @@
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function docKey(g) { return "tc3doc:" + (ST.demo ? "demo" : ST.sess) + ":" + g; }
-  var V = "202612092050";
+  var V = "202612092055";
 
   /* ---------- 存檔與成就提示 ---------- */
   var saveT = null;
@@ -110,6 +110,9 @@
   function viewJoin(v) {
     var hero = h("div"); hero.innerHTML = HERO; v.appendChild(hero.firstChild);
     v.appendChild(h("p", { class: "motto", text: "把自己的探究，轉成別人看得懂、也喜歡看的作品。" }));
+    var iv = h("details", { class: "vid intro" }, [h("summary", { text: "▶ 先看：什麼是資訊視覺化（1 分 48 秒，有聲音）" })]);
+    iv.addEventListener("toggle", function () { if (iv.open && !iv.querySelector("video")) { iv.appendChild(h("video", { src: "video/infovis.mp4?v=" + V, poster: "video/infovis.jpg?v=" + V, controls: "", playsinline: "", preload: "metadata" })); mylog("看了：什麼是資訊視覺化"); } });
+    v.appendChild(iv);
     v.appendChild(h("h1", { class: "lead", text: "你們是第幾組？" }));
     var j = h("div", { class: "join" });
     for (var i = 1; i <= 12; i++) (function (g) { j.appendChild(h("button", { type: "button", text: String(g), "aria-label": "第 " + g + " 組", on: { click: function () { pickGroup(g); } } })); })(i);
