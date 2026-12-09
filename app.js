@@ -8,7 +8,7 @@
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function docKey(g) { return "tc3doc:" + (ST.demo ? "demo" : ST.sess) + ":" + g; }
-  var V = "202612092055";
+  var V = "202612092105";
 
   /* ---------- 存檔與成就提示 ---------- */
   var saveT = null;
@@ -435,6 +435,28 @@
       return copyCard({ id: it.id, name: acts[it.act] + "｜" + it.name, tool: TOOL[it.tool] ? it.tool : "gm", get: function () { return it.text(P.vars(d)); } }); })));
     box.open = !!open; inn.appendChild(box);
   }
+  /* 助教常見問題（搜尋用） */
+  var FAQ = [
+    ["帳號打不開、登不進 Gemini 或 NotebookLM 怎麼辦？", "先看底下「帳號打得開嗎？」的說明。學校帳號可能沒開這些服務；不要借別人的帳號、不要改生日。打不開就用「不登入、不用 AI 怎麼做」或紙本版，一樣能完成、一樣拿得到大部分成就。"],
+    ["按「複製」沒反應？", "有些手機不讓網頁直接複製。按鈕會把文字選起來，長按選取的文字，再按「複製」。也可以展開「看全文」自己選。"],
+    ["我們填的內容會不會不見？", "會自動存。同一組的其他手機也會看到最新的內容。重新整理也還在。只有清掉瀏覽器資料才會不見。"],
+    ["選錯組了，怎麼換組？", "點上方的「第 N 組」或「個人」，就能回到選組畫面重選。"],
+    ["可以不分組、一個人做嗎？", "可以。選組畫面按「不分組，自己做」，畫面會顯示「個人」，一樣可以上牆、被別人留言。"],
+    ["想試試別種作品樣子怎麼辦？", "按底下的「換路線」，可以切到說給人聽、畫給人看、讓人走一趟、讓人想一想動一下、公眾倡議。試做不會改到你們組的作品，喜歡再按「改用這個樣子」。"],
+    ["還沒有想法，可以先看範例嗎？", "可以。按「🎲 隨機抽一個範例試手感」，每按一次換一個主題。範例都有標出處，是給你參考怎麼寫，不是答案。"],
+    ["出處要怎麼寫？", "寫得出「從哪裡看到的」就好：書名或網頁名稱、哪一位受訪者、哪一張照片。不確定就寫「還不確定」，不要自己編。"],
+    ["什麼是 Gemini 的 Canvas？", "在 Gemini 輸入框下方按「＋」選 Canvas，再貼上指令，右邊會出現可以看、可以改的作品。看不到 Canvas 就直接在對話裡貼，請它寫出內容也可以。"],
+    ["NotebookLM 要放什麼資料？", "放你們自己的探究資料：海報文字、訪談筆記、查到的網頁。它只會根據你放的資料回答，答案要回原文核對。"],
+    ["AI 說的東西可以直接用嗎？", "不行直接用。每一句都要對回你們的資料或出處；對不上的刪掉，或寫進「還不確定」。"],
+    ["怎樣才能上牆？", "第 3 關的三個檢查都打勾（每個重點都有出處、沒有多出來的事、沒有假圖假引言），就能上牆。"],
+    ["怎麼給別組留言？", "第 3 關「當別組的觀眾」，點一組有 ● 的作品，選「看懂了／想再看／看不懂哪裡」，寫一句話送出。沒上牆的組，走過去看他們的螢幕也算。"],
+    ["收到回饋之後要做什麼？", "挑一句回饋，改一處：一句話或其中一個重點。改完要重新打勾再上牆。"],
+    ["一分鐘上台要講什麼？", "先說給誰看、想讓他記得哪一件事，再帶大家看你們的作品哪裡要先看、怎麼操作，最後說一件還不確定的事。"],
+    ["成就怎麼拿？", "按底下的 🏅 看全部 15 個成就和拿法。大部分不用 AI 也拿得到，數字旁邊會顯示全班有幾組拿到。"],
+    ["上面的時間是什麼？", "從你登入那一刻開始算。建議 90 分鐘內走完構想、製作、發表三關，頂端會提示現在大概該在哪一關。"],
+    ["沒有手機或電腦怎麼辦？", "用紙本版，同樣三關、同樣能做出第一版。拍照上傳或拿給老師看都可以。"],
+    ["我的暱稱別人看得到嗎？", "同組、作品牆和老師的看板會看到暱稱，不會看到本名。暱稱不要用本名或學號。"]
+  ];
   function openSheet(w) { sheet = sheet === w ? "" : w; renderSheet(); }
   function renderSheet() {
     var a = $("sheet"); a.hidden = !sheet; clear(a); if (!sheet) return;
@@ -459,7 +481,17 @@
       ["nb", "idea", "make", "remix", "check", "stage", "help"].forEach(function (id) { inn.appendChild(groupBox(id)); });
     } else {
       var ans = h("div", { class: "ans", text: "點一個問題。（這裡是寫好的提示，不是真人，也不是 AI）" });
-      TC.ask(Math.max(1, step), TC.gaps(DOC)).forEach(function (q) { inn.appendChild(h("button", { class: "qb", type: "button", text: q[0], on: { click: function () { ans.textContent = q[1]; } } })); });
+      var here = TC.ask(Math.max(1, step), TC.gaps(DOC)), every = [], seenQ = {};
+      [1, 2, 3].forEach(function (n) { TC.ask(n, TC.gaps(DOC)).forEach(function (q) { if (!seenQ[q[0]]) { seenQ[q[0]] = 1; every.push(q); } }); });
+      FAQ.forEach(function (q) { if (!seenQ[q[0]]) { seenQ[q[0]] = 1; every.push(q); } });
+      var qs = h("input", { type: "search", class: "qsearch", placeholder: "🔍 輸入關鍵字找答案（例：出處、Canvas、上牆）", "aria-label": "搜尋助教問答" });
+      var qlist = h("div", { class: "qlist" });
+      function drawQ() { var k = qs.value.trim(); clear(qlist);
+        var list = k ? every.filter(function (q) { return (q[0] + q[1]).indexOf(k) >= 0; }) : here;
+        if (!list.length) qlist.appendChild(h("p", { class: "hint", text: "找不到「" + k + "」。換個字試試，或直接舉手問。" }));
+        list.forEach(function (q) { qlist.appendChild(h("button", { class: "qb", type: "button", text: q[0], on: { click: function () { ans.textContent = q[1]; mylog("問助教：" + q[0]); } } })); }); }
+      qs.addEventListener("input", drawQ); drawQ();
+      inn.appendChild(qs); inn.appendChild(qlist);
       inn.appendChild(ans); inn.appendChild(accountBox());
     }
     a.appendChild(inn);
