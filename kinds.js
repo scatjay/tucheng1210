@@ -95,7 +95,7 @@
     var btnB = h("button", { class: "ghost sm", type: "button", text: "照著錄（60 秒）", on: { click: function () { timer && fast === 1 ? stop() : run(1); } } });
     mark(-1);
     host.appendChild(h("div", { class: "wk wk-video" }, [h("div", { class: "reel" }, [h("div", { class: "film" }, [cd, h("small", { text: "秒" })]), h("div", { class: "screen" }, [title(c), prompter])]),
-      list, h("div", { class: "row" }, [btnA, btnB]), h("p", { class: "note", text: "成品＝這張分鏡表。用手機照著念、錄下來，貼連結或拍張照就好。" })]));
+      list, h("div", { class: "row" }, [btnA, btnB]), h("p", { class: "note", text: "成品是這張分鏡表：用手機照著念、錄下來，拍張照或貼連結。" })]));
     host._stop = stop;
   }
 
@@ -112,7 +112,7 @@
       idx = -1; bars.classList.add("on"); btn.textContent = "■ 停";
       timer = setInterval(function () { idx++; els.forEach(function (e, j) { e.classList.toggle("now", j === idx); }); if (idx >= els.length) { stop(); els.forEach(function (e) { e.classList.remove("now"); }); } }, 1400);
     });
-    host.appendChild(h("div", { class: "wk wk-voice" }, [h("div", { class: "player" }, [btn, bars]), h("ul", { class: "vlines" }, els), h("p", { class: "note", text: "這裡用文字波形示範，不放真人聲音。成品＝這份講稿，自己念、錄下來。" })]));
+    host.appendChild(h("div", { class: "wk wk-voice" }, [h("div", { class: "player" }, [btn, bars]), h("ul", { class: "vlines" }, els), h("p", { class: "note", text: "成品是這份講稿：自己念、錄下來就完成了。" })]));
     host._stop = stop;
   }
 
@@ -149,7 +149,7 @@
   function map(host, c) {
     var P = pts(c).slice(0, 3), places = (c.extra && c.extra.places) || [];
     var xy = [[70, 190], [170, 110], [270, 60]], cur = -1;
-    var s = '<svg viewBox="0 0 340 240" class="mapsvg" role="img" aria-label="示意地圖，三個點"><path d="M0 0h96q-26 40 4 80t-14 80 22 80H0z" fill="var(--sea)" opacity=".9"/><path d="M14 40q12-8 24 0t24 0" fill="none" stroke="var(--paper)" stroke-width="2" opacity=".6"/><path d="M14 120q12-8 24 0t24 0" fill="none" stroke="var(--paper)" stroke-width="2" opacity=".6"/>' +
+    var s = '<svg viewBox="0 0 340 240" class="mapsvg" role="img" aria-label="三個地點"><path d="M0 0h96q-26 40 4 80t-14 80 22 80H0z" fill="var(--sea)" opacity=".9"/><path d="M14 40q12-8 24 0t24 0" fill="none" stroke="var(--paper)" stroke-width="2" opacity=".6"/><path d="M14 120q12-8 24 0t24 0" fill="none" stroke="var(--paper)" stroke-width="2" opacity=".6"/>' +
       '<path d="M70 190 L170 110 L270 60" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="7 6"/></svg>';
     var stage = h("div", { class: "mapbox" });
     stage.innerHTML = s;
@@ -167,7 +167,7 @@
     }
     var nextB = h("button", { class: "sm", type: "button", text: "從第一站出發", on: { click: function () { go(cur >= P.length - 1 ? 0 : cur + 1); } } });
     story.appendChild(h("p", { class: "hint", text: "走到那一站，才看得到那一站的事。" }));
-    host.appendChild(h("div", { class: "wk wk-map" }, [title(c), stage, story, nextB, h("p", { class: "note", text: "示意圖，不是實際位置。" })]));
+    host.appendChild(h("div", { class: "wk wk-map" }, [title(c), stage, story, nextB, h("p", { class: "note", text: "位置畫出遠近和方向就好。" })]));
   }
 
   /* ========== 6 小展覽：一面牆、一件展品、一張說明卡 ========== */
@@ -228,7 +228,7 @@
       var p = people[Number(card.dataset.i)]; var right = say === p.ok; score.n++; if (right) score.ok++;
       clear(res); res.appendChild(h("b", { class: right ? "good" : "bad", text: (right ? "答對了" : "再看一次") + "：" + (p.ok ? "他有資格" : "他沒有資格") }));
       res.appendChild(h("p", { text: p.ok ? "年齡、性別、居住、年繳稅都對得上。" : p.why + "。" }));
-      res.appendChild(srcLine("學長姐報告速記；報導寫法不一，法規原文未讀")); yes.disabled = no.disabled = true; nxt.hidden = false; tally.textContent = "答對 " + score.ok + " / " + score.n;
+      res.appendChild(srcLine("學長姐的報告；法規原文還沒查")); yes.disabled = no.disabled = true; nxt.hidden = false; tally.textContent = "答對 " + score.ok + " / " + score.n;
     }
     yes.addEventListener("click", function () { answer(true); }); no.addEventListener("click", function () { answer(false); });
     nxt.addEventListener("click", function () { pos++; draw(); });

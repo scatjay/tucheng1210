@@ -47,7 +47,7 @@
     if (T(d.blk.own)) lines.push("・" + T(d.blk.own));
     var task = d.kind && TC.KINDS[d.kind].deliver === "script" ? "請直接在 Canvas 寫成文件。" : "請直接在 Canvas 做成一個網頁。";
     return "請幫我們把一張探究海報，做成「" + v.kind + "」。" + v.gem + task + "\n\n" + pack(v) + (lines.length ? "\n\n我們還要：\n" + lines.join("\n") : "") +
-      "\n\n守則：" + RULE + "頁尾列「資料來源」與「這裡還不確定」。不畫真人的臉，不取笑受苦的人。不要加任何需要 AI 或登入才能用的功能。";
+      "\n\n守則：" + RULE + "頁尾列「資料來源」與「這裡還不確定」。人物用簡單的剪影或圖示，不拿受苦的人開玩笑。不要加任何需要 AI 或登入才能用的功能。";
   }
 
   /* ---------- 指令庫 ---------- */
@@ -79,11 +79,11 @@
       P("m3", "五張圖卡", function (v) { return "請直接在 Canvas 做 5 張方形圖卡（封面、三個重點、出處），可以左右滑，每張字不超過 30 字。\n" + pack(v) + "\n" + RULE; }),
       P("m4", "一分鐘分鏡", function (v) { return "請在 Canvas 寫一份 60 秒直式短片分鏡表：秒數、畫面要拍什麼、旁白要念的話、字幕。只用手機就能拍，不拍到別人的臉。\n" + pack(v) + "\n" + RULE; }),
       P("m5", "聲音故事講稿", function (v) { return "請在 Canvas 寫 1 分鐘聲音故事講稿，兩個人念，標出停頓和一個音效提示。不要替真實人物編台詞。\n" + pack(v) + "\n" + RULE; }),
-      P("m6", "四頁小繪本", function (v) { return "請直接在 Canvas 做四頁可翻頁的小繪本網頁，插圖用簡單圖形，不畫真人的臉。\n" + pack(v) + "\n" + RULE; }),
-      P("m7", "三點導覽", function (v) { return "請直接在 Canvas 做三個點的導覽網頁，走到那一點才看到內容；地圖用示意圖，不用定位、不用真實地圖。\n" + pack(v) + "\n" + RULE; }),
+      P("m6", "四頁小繪本", function (v) { return "請直接在 Canvas 做四頁可翻頁的小繪本網頁，插圖用簡單的圖形和剪影。\n" + pack(v) + "\n" + RULE; }),
+      P("m7", "三點導覽", function (v) { return "請直接在 Canvas 做三個點的導覽網頁，走到那一點才看到內容；地圖畫出三個點的相對位置就好，不用定位、不用放 Google 地圖。\n" + pack(v) + "\n" + RULE; }),
       P("m8", "展覽說明卡", function (v) { return "請直接在 Canvas 做三張展覽說明卡（A6 大小可列印）：標題、50 字內說明、出處。\n" + pack(v) + "\n" + RULE; }),
       P("m9", "倡議信", function (v) { return "請在 Canvas 寫一封一頁的信：一個清楚的請求、三個理由各附出處、有禮貌、不指控個人。\n" + pack(v) + "\n" + RULE; }),
-      P("m10", "只畫一張主視覺", function (v) { return "請畫一張主視覺插圖，主題：" + v.line + "。風格是扁平版畫、不出現真人臉、不要任何文字。這是示意圖，不是歷史照片。"; })
+      P("m10", "只畫一張主視覺", function (v) { return "請畫一張主視覺插圖，主題：" + v.line + "。風格是扁平版畫，人物用剪影，不要任何文字，畫成插畫、不要像老照片。"; })
     ] },
     { id: "remix", tool: "gm", act: 2, name: "改一改（黑客區）", where: "Gemini：接在做好的作品後面貼。一次只貼一則，看哪裡變了。", items: [
       P("r1", "只改一處", function () { return "只改一處：（寫你想改的那一處）。其他一律不動。改完用一句話告訴我改了哪裡。"; }),
