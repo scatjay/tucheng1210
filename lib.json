@@ -133,6 +133,7 @@
    "read": "全文",
    "point": "把視角拉大：殖民地臺灣的娼妓制度裡，臺灣人、日本人、朝鮮人各在什麼位置。可以用來理解「新町遊廓」是個什麼樣的地方。",
    "suite": {
+    "audio": "lib/tc_korean_prostitution_taiwan/audio.m4a",
     "slides": "lib/tc_korean_prostitution_taiwan/slides.pdf",
     "info": "lib/tc_korean_prostitution_taiwan/info.jpg"
    }
