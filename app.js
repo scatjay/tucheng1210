@@ -8,7 +8,7 @@
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function docKey(g) { return "tc3doc:" + (ST.demo ? "demo" : ST.sess) + ":" + g; }
-  var V = "202612092350";
+  var V = "202612100000";
 
   /* ---------- 存檔與成就提示 ---------- */
   var saveT = null;
@@ -216,7 +216,7 @@
       li.classList.toggle("open", on); li.classList.toggle("chosen", DOC.kind === k); li.querySelector("button.head").setAttribute("aria-expanded", on ? "true" : "false");
       if (on) {
         var wh = h("div"), use = h("button", { class: "use", type: "button", text: DOC.kind === k ? "✓ 就用這種" : "就用這種", on: { click: function () { DOC.kind = k; save(); use.textContent = "✓ 就用這種"; Array.prototype.forEach.call(document.querySelectorAll(".kind"), function (x) { x.classList.toggle("chosen", x.getAttribute("data-k") === k); }); renderBar(); } } });
-        var body = h("div", { class: "body" }, [wh, use]); body._host = wh; li.appendChild(body); K.mount(wh, k, TC.sampleContent(k));
+        var mg = video("kind_" + k, ""); mg.querySelector("summary").textContent = "▶ 30 秒看懂「" + TC.KINDS[k].name + "」（有聲音）"; var body = h("div", { class: "body" }, [mg, wh, use]); body._host = wh; li.appendChild(body); K.mount(wh, k, TC.sampleContent(k));
       }
     });
     var o = document.querySelector(".kind.open"); if (o) o.scrollIntoView({ block: "nearest" });
