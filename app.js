@@ -8,7 +8,7 @@
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function docKey(g) { return "tc3doc:" + (ST.demo ? "demo" : ST.sess) + ":" + g; }
-  var V = "202612100000";
+  var V = "202612100020";
 
   /* ---------- 存檔與成就提示 ---------- */
   var saveT = null;
