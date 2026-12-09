@@ -62,7 +62,7 @@
     var btn = h("button", { class: "cp-btn", type: "button", text: "📋 複製" + (o.short || "") });
     btn.addEventListener("click", function () {
       var t = o.get(); pre.textContent = t;
-      copyText(t, function () { btn.textContent = "✓ 已複製，貼過去"; if (o.flag) { DOC.used[o.flag] = true; save(); } setTimeout(function () { btn.textContent = "📋 複製" + (o.short || ""); }, 2200); },
+      copyText(t, function () { mylog("複製指令：" + o.name); btn.textContent = "✓ 已複製，貼過去"; if (o.flag) { DOC.used[o.flag] = true; save(); } setTimeout(function () { btn.textContent = "📋 複製" + (o.short || ""); }, 2200); },
         function () { box.open = true; sel(pre); btn.textContent = "已選起來，請長按複製"; });
     });
     var box = h("details", { class: "pbox" }, [h("summary", { text: "看全文（" + o.get().length + " 字）" }), pre]);
@@ -140,7 +140,8 @@
     for (var i = 0; i < 87; i++) { var c = 13 + (start - 13 + i) % 87; if (!used[c]) { g = c; break; } }
     if (!g) { toast("個人位置滿了，請先選一組。"); return; } pickGroup(g);
   }
-  function pickGroup(g) { G = g; lsSet(KEYME, String(g)); DOC = loadDoc(g); had = null; checkBadges(); step = DOC.posted ? 3 : Math.max(1, DOC.step); sub = DOC.posted ? "b" : "a"; openKind = ""; render(); window.scrollTo(0, 0); }
+  function pickGroup(g) { if (Number(lsGet(KEYME)) !== g) setTimeout(function () { mylog(g <= 12 ? "加入第 " + g + " 組" : "不分組，自己做"); }, 0); pickGroup0(g); }
+  function pickGroup0(g) { G = g; lsSet(KEYME, String(g)); DOC = loadDoc(g); had = null; checkBadges(); step = DOC.posted ? 3 : Math.max(1, DOC.step); sub = DOC.posted ? "b" : "a"; openKind = ""; render(); window.scrollTo(0, 0); }
 
   /* ---------- 三格 ---------- */
   function buildCells(onChange) {
@@ -188,7 +189,7 @@
       openLink("nb", "開 NotebookLM"), video("v2_copy", "複製指令、貼過去"), groupBox("nb"), groupBox("idea"),
       noai("組員一人念海報，一人當第一次聽到的人，問三個問題。答不出來的，就是「還不確定」。")]));
     v.appendChild(mission("1C", "搬三樣東西過來", 10, [h("p", { class: "task", text: "AI 的回答只是參考。填你們自己決定的內容。" }), buildCells(), photoCell(),
-      h("button", { class: "linkb", type: "button", text: "🎲 隨機抽一個範例試手感", on: { click: function () { var s = TC.randomSample(DOC.kind || "info", DOC.line); if (DOC.line && DOC.line !== lastSample && !window.__tcForce) { toast("你們已經寫了內容；要換成範例，先清空「一句話」。"); return; } lastSample = s.line; toast("範例：" + s.line + "（再按一次換一個）"); DOC.kind = DOC.kind || "info"; DOC.line = s.line; DOC.aud = s.aud; DOC.pts = s.pts.map(function (p) { return { t: p.t, s: p.s }; }); save(); render(); } } })]));
+      h("button", { class: "linkb", type: "button", text: "🎲 隨機抽一個範例試手感", on: { click: function () { var s = TC.randomSample(DOC.kind || "info", DOC.line); if (DOC.line && DOC.line !== lastSample && !window.__tcForce) { toast("你們已經寫了內容；要換成範例，先清空「一句話」。"); return; } lastSample = s.line; mylog("抽範例：" + s.line); toast("範例：" + s.line + "（再按一次換一個）"); DOC.kind = DOC.kind || "info"; DOC.line = s.line; DOC.aud = s.aud; DOC.pts = s.pts.map(function (p) { return { t: p.t, s: p.s }; }); save(); render(); } } })]));
   }
   function toggleKind(id) {
     openKind = openKind === id ? "" : id;
@@ -326,7 +327,7 @@
       var seg = h("div", { class: "seg", role: "group", "aria-label": "你看完的感覺" });
       TC.REACTS.forEach(function (r) { seg.appendChild(h("button", { type: "button", text: r.t, "aria-pressed": c === r.id ? "true" : "false", on: { click: function () { c = r.id; Array.prototype.forEach.call(seg.children, function (b) { b.setAttribute("aria-pressed", b.textContent === r.t ? "true" : "false"); }); } } })); });
       var ta = h("textarea", { rows: "2", maxlength: String(TC.LIM.react), "aria-label": "一句話", placeholder: "一句話：哪裡好看、哪裡看不懂" }); ta.value = mine.s || "";
-      var send = h("button", { class: "ghost", type: "button", text: cur ? "送出給" + gn(viewG) : "我們當面跟他們說了", on: { click: function () { if (!c) { toast("先點一個感覺。"); return; } if (cur) ST.react(viewG, G, { c: c, s: TC.clamp(ta.value, TC.LIM.react), t: Date.now() }); DOC.gave[viewG] = true; save(true); toast("記下來了。"); render(); } } });
+      var send = h("button", { class: "ghost", type: "button", text: cur ? "送出給" + gn(viewG) : "我們當面跟他們說了", on: { click: function () { if (!c) { toast("先點一個感覺。"); return; } mylog("留言給" + gn(viewG)); if (cur) ST.react(viewG, G, { c: c, s: TC.clamp(ta.value, TC.LIM.react), t: Date.now() }); DOC.gave[viewG] = true; save(true); toast("記下來了。"); render(); } } });
       kids.push(h("div", { class: "cell" }, [h("span", { class: "lab", text: "給" + gn(viewG) }), seg, ta, send]));
     }
     v.appendChild(mission("3B", "當別組的觀眾", 7, kids));
@@ -370,6 +371,10 @@
       case "post": return "上牆了 🖼️"; case "react": return "留言給第 " + e.to + " 組 💬"; case "fix": return "照回饋改了一處 ✏️"; } return n; }
   function hm(t) { var d = new Date(t); return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
   function gn(g) { return TC.gname(g, ST.names ? ST.names(ST.all().groups[g] || {}) : []); }
+  /* 我的實作紀錄：存在這台手機、跟著暱稱 */
+  function logKey() { return "tc3log:" + (ST.demo ? "demo" : ST.sess) + ":" + ((ST.nick && ST.nick()) || "我"); }
+  function myLogs() { try { return JSON.parse(lsGet(logKey()) || "[]"); } catch (e) { return []; } }
+  function mylog(t) { var a = myLogs(); if (a.length && a[a.length - 1].x === t && Date.now() - a[a.length - 1].t < 5000) return; a.push({ t: Date.now(), x: String(t).slice(0, 80) }); if (a.length > 200) a = a.slice(-200); lsSet(logKey(), JSON.stringify(a)); var z = $("gzone"); if (z) fillZone(z); }
   function fillZone(z) {
     if (!z || !G) return; var d = TC.normalize(Object.assign({}, ST.all().groups[G] || DOC || {}, { g: G })), names = ST.names ? ST.names(ST.all().groups[G] || {}) : [];
     var me = ST.nick ? ST.nick() : ""; if (me && names.indexOf(me) < 0) names.unshift(me);
@@ -388,6 +393,9 @@
     var ck = TC.CHECKS.map(function (t, i) { return (d.ck && d.ck[i] ? "☑ " : "☐ ") + t; }); body.appendChild(h("p", { class: "hint", text: ck.join("　") }));
     if (d.chg && d.chg.what) body.appendChild(h("p", {}, [h("b", { text: "照回饋改了：" }), document.createTextNode(d.chg.what + "：「" + (d.chg.before || "") + "」→「" + (d.chg.after || "") + "」")]));
     var mine = FEED.filter(function (e) { return e.g === G || e.to === G; }).slice(-5).reverse();
+    var lg = myLogs();
+    body.appendChild(h("details", { class: "zmine" }, [h("summary", { text: "📒 我的實作紀錄（" + ((ST.nick && ST.nick()) || "我") + "・" + lg.length + " 筆）" }),
+      lg.length ? h("ol", { class: "zpts" }, lg.slice().reverse().map(function (e) { return h("li", { text: hm(e.t) + "　" + e.x }); })) : h("p", { class: "hint", text: "還沒有紀錄。複製指令、試做、過關都會記在這裡。" })]));
     if (mine.length) body.appendChild(h("ul", { class: "zfeed" }, mine.map(function (e) { return h("li", { text: hm(e.t) + "　" + (e.to === G && e.g !== G ? "第 " + e.g + " 組留言給你們 💬" : evTxt(e)) }); })));
   }
   function zone() {
@@ -407,13 +415,13 @@
     var hasOwn = !!(DOC.line || (DOC.pts || []).some(function (p) { return p.t; })), own = trk.own && hasOwn;
     inn.appendChild(h("div", { class: "trk" }, [
       h("button", { type: "button", class: "ghost sm" + (own ? " on" : ""), text: "用我們的內容", on: { click: function () { if (!hasOwn) { toast("還沒填內容，先用示範資料練習。"); return; } trk.own = true; renderSheet(); } } }),
-      h("button", { type: "button", class: "ghost sm" + (!own ? " on" : ""), text: own ? "用示範資料" : "🎲 換一個範例", on: { click: function () { trk.smp = TC.randomSample(trk.kind, trk.smp && trk.smp.line); trk.own = false; renderSheet(); } } })]));
+      h("button", { type: "button", class: "ghost sm" + (!own ? " on" : ""), text: own ? "用示範資料" : "🎲 換一個範例", on: { click: function () { trk.smp = TC.randomSample(trk.kind, trk.smp && trk.smp.line); trk.own = false; mylog("換路線試做：" + TC.KINDS[trk.kind].name + "（範例）"); renderSheet(); } } })]));
     if (!own && (!trk.smp || trk.smpK !== trk.kind)) { trk.smp = TC.randomSample(trk.kind, trk.smp && trk.smp.line); trk.smpK = trk.kind; }
     var kd = TC.KINDS[trk.kind], tmp = TC.normalize(Object.assign({}, own ? DOC : trk.smp, { g: G, kind: trk.kind, blk: own ? DOC.blk : {} }));
     inn.appendChild(h("p", { class: "hint", text: kd.name + "：適合「" + kd.from + "」的探究，大約 " + kd.mins + " 分鐘。" + (own ? "" : "（示範：" + trk.smp.line + "）") }));
     var wh = h("div", { class: "trk-prev" }); inn.appendChild(wh); K.mount(wh, trk.kind, own ? TC.content(tmp) : trk.smp);
     kindBox(inn, tmp, trk.kind, false);
-    if (DOC.kind !== trk.kind) inn.appendChild(h("button", { class: "main", type: "button", text: "改用這個樣子", on: { click: function () { DOC.kind = trk.kind; save(true); toast("換成「" + kd.name + "」了，原本填的內容都還在。"); sheet = ""; render(); } } }));
+    if (DOC.kind !== trk.kind) inn.appendChild(h("button", { class: "main", type: "button", text: "改用這個樣子", on: { click: function () { DOC.kind = trk.kind; save(true); mylog("改用樣子：" + kd.name); toast("換成「" + kd.name + "」了，原本填的內容都還在。"); sheet = ""; render(); } } }));
   }
   /* 專屬這種樣子的指令（kindprompts.js） */
   function kindBox(inn, d, k, open) {
@@ -458,7 +466,7 @@
     var label, can = true, act;
     if (step === 1) { var g = TC.gaps(DOC); can = !g.length; label = can ? "去第 2 關" : (!DOC.kind ? "先挑一種" : "還差" + g.length + "樣"); act = function () { go(2); }; }
     else if (step === 2) { can = !TC.gaps(DOC).length; label = "去第 3 關"; act = function () { sub = "a"; go(3); }; }
-    else if (sub === "a") { can = TC.canPost(DOC); label = DOC.posted ? "已上牆，去看別組" : (can ? "上牆" : "打勾才能上牆"); act = function () { if (!DOC.posted) { DOC.posted = true; save(true); toast("上牆了。"); } sub = "b"; render(); window.scrollTo(0, 0); }; }
+    else if (sub === "a") { can = TC.canPost(DOC); label = DOC.posted ? "已上牆，去看別組" : (can ? "上牆" : "打勾才能上牆"); act = function () { if (!DOC.posted) { DOC.posted = true; save(true); mylog("上牆"); toast("上牆了。"); } sub = "b"; render(); window.scrollTo(0, 0); }; }
     else if (sub === "b") { label = "改一處、上台"; act = function () { sub = "c"; render(); window.scrollTo(0, 0); }; }
     else { label = "看成就"; act = function () { openSheet("badge"); }; }
     var inn = h("div", { class: "in" }, [
@@ -469,7 +477,7 @@
     var main = h("button", { class: "main", type: "button", text: label, on: { click: function () { act(); } } }); main.disabled = !can; inn.appendChild(main);
     bar.appendChild(inn);
   }
-  function go(n) { step = n; if (!TC.gaps(DOC).length || n === 1) DOC.step = Math.max(DOC.step, n); save(); sheet = ""; render(); window.scrollTo(0, 0); }
+  function go(n) { if (n > (DOC.step || 1)) mylog("進到第 " + n + " 關「" + TC.STEPS[n - 1].t + "」"); step = n; if (!TC.gaps(DOC).length || n === 1) DOC.step = Math.max(DOC.step, n); save(); sheet = ""; render(); window.scrollTo(0, 0); }
 
   function render() {
     if (pitchT) { clearInterval(pitchT); pitchT = null; }
