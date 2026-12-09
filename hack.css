@@ -69,3 +69,16 @@ details.vid video{display:block;width:100%;max-height:70vh;border-radius:10px;ba
 .bgrid .bi{font-size:1.6rem;line-height:1.2}.bgrid small{font-size:.8rem;line-height:1.4}
 .toast{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:20;max-width:520px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;font-weight:700;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35);pointer-events:none}
 .toast[hidden]{display:none}
+
+/* 組別專區（12-09） */
+.gzone{background:var(--surface);border:2px solid var(--sea);border-radius:14px;margin:0 0 12px;padding:0 14px}
+.gzone summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--sea);cursor:pointer}
+.gzone .zb{padding:0 0 12px;display:flex;flex-direction:column;gap:6px}
+.gzone .zb p{margin:0}
+.gzone .zpts{margin:0;padding-left:1.4em}
+.gzone .zfeed{list-style:none;margin:4px 0 0;padding:8px 10px;background:var(--soft);border-radius:10px;font-size:.95em}
+/* 換路線練習 */
+.asst .trk{display:flex;flex-wrap:wrap;gap:8px}
+.asst .trk .on{background:var(--sea);color:#fff;border-color:var(--sea)}
+.asst .trk-prev{border:2px dashed var(--line);border-radius:12px;padding:8px;max-height:52vh;overflow:auto}
+.asst{max-height:88vh;overflow-y:auto}

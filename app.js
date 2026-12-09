@@ -8,7 +8,7 @@
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function docKey(g) { return "tc3doc:" + (ST.demo ? "demo" : ST.sess) + ":" + g; }
-  var V = "202612090145";
+  var V = "202612092010";
 
   /* ---------- 存檔與成就提示 ---------- */
   var saveT = null;
@@ -36,13 +36,14 @@
 
   /* ---------- 90 分鐘計時（只在這台裝置） ---------- */
   function clk() { var c = null; try { c = JSON.parse(lsGet("tc3clk") || "null"); } catch (e) {} return c || { run: 0, acc: 0 }; }
-  function used() { var c = clk(); return (c.acc + (c.run ? Date.now() - c.run : 0)) / 1000; }
-  function clockToggle() { var c = clk(); if (c.run) { c.acc += Date.now() - c.run; c.run = 0; } else c.run = Date.now(); lsSet("tc3clk", JSON.stringify(c)); clockPaint(); }
+  /* 計時＝從這位同學通過入口（登入）那一刻起算，不能暫停 */
+  function used() { var t = ST.loginAt ? ST.loginAt() : 0; return t ? Math.max(0, (Date.now() - t) / 1000) : 0; }
+  function clockToggle() { var t = ST.loginAt ? ST.loginAt() : 0; toast(t ? "從你 " + hm(t) + " 登入開始算，建議 90 分鐘內走完三關。" : "登入後開始計時。"); }
   function clockReset() { lsSet("tc3clk", JSON.stringify({ run: 0, acc: 0 })); clockPaint(); }
   function clockText() {
-    var u = used(), c = clk(); if (!u && !c.run) return "⏱ 開始 90 分";
-    var left = Math.max(0, 5400 - u), m = Math.floor(left / 60), s = Math.floor(left % 60);
-    return (c.run ? "⏱ " : "⏸ ") + m + ":" + (s < 10 ? "0" : "") + s;
+    var u = used(); if (!u) return "⏱ 登入後計時";
+    var m = Math.floor(u / 60), s = Math.floor(u % 60);
+    return "⏱ 已進來 " + m + ":" + (s < 10 ? "0" : "") + s;
   }
   function pace() { var u = used() / 60; if (!u) return ""; return u < 30 ? "現在應該在：1 想" : u < 65 ? "現在應該在：2 做" : u < 90 ? "現在應該在：3 檢" : "時間到：把現在的版本放上牆"; }
   function clockPaint() { var b = $("clock"); if (b) b.textContent = clockText(); var p = $("pace"); if (p) p.textContent = pace(); }
@@ -92,7 +93,7 @@
   function renderTop() {
     var top = $("top"); clear(top);
     var row = h("div", { class: "trow" }, [h("span", { class: "brand", text: "海報變作品" }),
-      h("button", { class: "gchip", id: "clock", type: "button", text: clockText(), "aria-label": "90 分鐘計時，點一下開始或暫停", on: { click: clockToggle } }),
+      h("button", { class: "gchip", id: "clock", type: "button", text: clockText(), "aria-label": "從登入開始累計的時間", on: { click: clockToggle } }),
       G ? h("button", { class: "gchip", type: "button", text: "第" + G + "組", "aria-label": "換組", on: { click: function () { step = 0; sheet = ""; render(); } } }) : null]);
     top.appendChild(row);
     if (step >= 1) {
@@ -117,7 +118,7 @@
     v.appendChild(video("v1_overview", "整個流程怎麼走"));
     v.appendChild(accountBox());
     var q = location.search;
-    v.appendChild(h("nav", { class: "foot", "aria-label": "其他頁面" }, [h("a", { href: "wall.html" + q, text: "作品牆" }), h("a", { href: "paper.html", text: "紙本版" }), h("a", { href: "teacher.html" + q, text: "老師後台" })]));
+    v.appendChild(h("nav", { class: "foot", "aria-label": "其他頁面" }, [h("a", { href: "wall.html" + q, text: "作品牆" }), h("a", { href: "paper.html", text: "紙本版" })]));
   }
   function accountBox() {
     return h("details", { class: "acct" }, [h("summary", { text: "帳號打得開嗎？（先看這裡）" }),
@@ -350,11 +351,57 @@
   }
 
   /* ---------- 抽屜：成就、指令庫、助教 ---------- */
+  /* ---------- 組別專區：同組的人、進度、構想、動態（即時） ---------- */
+  var FEED = [], zoneOpen = false;
+  function evTxt(e) { var n = e.n || "有人";
+    switch (e.a) { case "join": return n + " 進來了"; case "group": return n + " 加入了"; case "step2": return n + " 帶大家進到第 2 關「做」"; case "step3": return n + " 帶大家進到第 3 關「檢」";
+      case "post": return "上牆了 🖼️"; case "react": return "留言給第 " + e.to + " 組 💬"; case "fix": return "照回饋改了一處 ✏️"; } return n; }
+  function hm(t) { var d = new Date(t); return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
+  function fillZone(z) {
+    if (!z || !G) return; var d = TC.normalize(Object.assign({}, ST.all().groups[G] || DOC || {}, { g: G })), names = ST.names ? ST.names(ST.all().groups[G] || {}) : [];
+    var me = ST.nick ? ST.nick() : ""; if (me && names.indexOf(me) < 0) names.unshift(me);
+    var k = TC.KINDS[d.kind], c = TC.content(d), body = z.querySelector(".zb"); clear(body);
+    z.querySelector("summary").textContent = "👥 第 " + G + " 組專區・" + (names.length || 1) + " 人・第 " + (d.step || 1) + " 關" + (d.posted ? "・已上牆" : "");
+    body.appendChild(h("p", {}, [h("b", { text: "組員：" }), document.createTextNode(names.length ? names.join("、") : "（還沒有人留暱稱）")]));
+    body.appendChild(h("p", {}, [h("b", { text: "做到：" }), document.createTextNode("第 " + (d.step || 1) + " 關「" + TC.STEPS[Math.max(0, (d.step || 1) - 1)].t + "」・🏅 " + TC.badgeCount(d) + (d.posted ? "・已上牆" : ""))]));
+    body.appendChild(h("p", {}, [h("b", { text: "樣子：" }), document.createTextNode(k ? k.name : "還沒挑")]));
+    body.appendChild(h("p", {}, [h("b", { text: "一句話：" }), document.createTextNode(d.line || "還沒寫")]));
+    var pts = (d.pts || []).filter(function (p) { return p.t; });
+    if (pts.length) body.appendChild(h("ol", { class: "zpts" }, pts.map(function (p) { return h("li", { text: p.t + (p.s ? "（出處：" + p.s + "）" : "") }); })));
+    if (d.unsure) body.appendChild(h("p", {}, [h("b", { text: "還不確定：" }), document.createTextNode(d.unsure)]));
+    if (d.runs && d.runs.length) { var r = d.runs[d.runs.length - 1]; body.appendChild(h("p", {}, [h("b", { text: "最近一次改版：" }), document.createTextNode((r.what || "") + (r.diff ? "→" + r.diff : ""))])); }
+    var mine = FEED.filter(function (e) { return e.g === G || e.to === G; }).slice(-5).reverse();
+    if (mine.length) body.appendChild(h("ul", { class: "zfeed" }, mine.map(function (e) { return h("li", { text: hm(e.t) + "　" + (e.to === G && e.g !== G ? "第 " + e.g + " 組留言給你們 💬" : evTxt(e)) }); })));
+  }
+  function zone() {
+    var z = h("details", { class: "gzone", id: "gzone" }, [h("summary", { text: "第 " + G + " 組專區" }), h("div", { class: "zb" })]);
+    z.open = zoneOpen; z.addEventListener("toggle", function () { zoneOpen = z.open; }); fillZone(z); return z;
+  }
+
+  /* ---------- 換路線練習：試做別種樣子，不動到組裡的作品 ---------- */
+  var trk = { fam: "", kind: "", own: true };
+  function famOf(k) { var f = TC.FAMS.filter(function (x) { return x.kinds.indexOf(k) >= 0; })[0]; return f ? f.id : TC.FAMS[0].id; }
+  function trackSheet(inn) {
+    if (!trk.fam) trk.fam = famOf(DOC.kind || "video");
+    var fam = TC.FAMS.filter(function (x) { return x.id === trk.fam; })[0]; if (fam.kinds.indexOf(trk.kind) < 0) trk.kind = fam.kinds[0];
+    inn.appendChild(h("p", { class: "hint", text: "隨時可以換一條路線試試看。這裡只是練習，不會改到你們組的作品；喜歡的話再按「改用這個樣子」。" }));
+    inn.appendChild(h("div", { class: "trk", role: "group", "aria-label": "選路線" }, TC.FAMS.map(function (f) { return h("button", { type: "button", class: "gchip" + (f.id === trk.fam ? " on" : ""), "aria-pressed": f.id === trk.fam ? "true" : "false", text: f.name, on: { click: function () { trk.fam = f.id; trk.kind = ""; renderSheet(); } } }); })));
+    inn.appendChild(h("div", { class: "trk" }, fam.kinds.map(function (k) { return h("button", { type: "button", class: "ghost sm" + (k === trk.kind ? " on" : ""), "aria-pressed": k === trk.kind ? "true" : "false", text: TC.KINDS[k].name + (DOC.kind === k ? "（你們現在用的）" : ""), on: { click: function () { trk.kind = k; renderSheet(); } } }); })));
+    var hasOwn = !!(DOC.line || (DOC.pts || []).some(function (p) { return p.t; })), own = trk.own && hasOwn;
+    inn.appendChild(h("div", { class: "trk" }, [
+      h("button", { type: "button", class: "ghost sm" + (own ? " on" : ""), text: "用我們的內容", on: { click: function () { if (!hasOwn) { toast("還沒填內容，先用示範資料練習。"); return; } trk.own = true; renderSheet(); } } }),
+      h("button", { type: "button", class: "ghost sm" + (!own ? " on" : ""), text: "用示範資料", on: { click: function () { trk.own = false; renderSheet(); } } })]));
+    var kd = TC.KINDS[trk.kind], tmp = TC.normalize(Object.assign({}, own ? DOC : TC.sampleContent(trk.kind), { g: G, kind: trk.kind, blk: own ? DOC.blk : {} }));
+    inn.appendChild(h("p", { class: "hint", text: kd.name + "：適合「" + kd.from + "」的探究，大約 " + kd.mins + " 分鐘。" + (own ? "" : "（示範資料）") }));
+    var wh = h("div", { class: "trk-prev" }); inn.appendChild(wh); K.mount(wh, trk.kind, own ? TC.content(tmp) : TC.sampleContent(trk.kind));
+    inn.appendChild(copyCard({ id: "trk-" + trk.kind, name: "這個樣子的指令（貼到 Gemini Canvas）", tool: "gm", get: function () { return P.assemble(tmp); } }));
+    if (DOC.kind !== trk.kind) inn.appendChild(h("button", { class: "main", type: "button", text: "改用這個樣子", on: { click: function () { DOC.kind = trk.kind; save(true); toast("換成「" + kd.name + "」了，原本填的內容都還在。"); sheet = ""; render(); } } }));
+  }
   function openSheet(w) { sheet = sheet === w ? "" : w; renderSheet(); }
   function renderSheet() {
     var a = $("sheet"); a.hidden = !sheet; clear(a); if (!sheet) return;
     var inn = h("div", { class: "in" });
-    inn.appendChild(h("div", { class: "sh-hd" }, [h("b", { text: sheet === "badge" ? "成就" : sheet === "lib" ? "指令庫" : "問助教" }), h("button", { class: "ghost sm", type: "button", text: "收起來", on: { click: function () { sheet = ""; renderSheet(); } } })]));
+    inn.appendChild(h("div", { class: "sh-hd" }, [h("b", { text: sheet === "badge" ? "成就" : sheet === "lib" ? "指令庫" : sheet === "trk" ? "換路線練習" : "問助教" }), h("button", { class: "ghost sm", type: "button", text: "收起來", on: { click: function () { sheet = ""; renderSheet(); } } })]));
     if (sheet === "badge") {
       var list = TC.badges(DOC), n = TC.badgeCount(DOC);
       inn.appendChild(h("p", { class: "rank" }, [h("b", { text: TC.rank(n) }), document.createTextNode("　" + n + " / " + list.length)]));
@@ -363,7 +410,9 @@
         inn.appendChild(h("b", { class: "actname", text: s.n + " " + s.long }));
         inn.appendChild(h("ul", { class: "bgrid" }, list.filter(function (b) { return b.act === s.n; }).map(function (b) { return h("li", { class: b.got ? "got" : "", "data-b": b.id }, [h("span", { class: "bi", "aria-hidden": "true", text: b.got ? b.icon : "🔒" }), h("b", { text: b.name + (b.got ? " ✓" : "") }), h("small", { text: b.how + (b.core ? "" : "（要用工具）") })]); })));
       });
-      inn.appendChild(h("button", { class: "ghost sm", type: "button", text: "計時歸零", on: { click: function () { clockReset(); toast("計時歸零了。"); } } }));
+
+    } else if (sheet === "trk") {
+      trackSheet(inn);
     } else if (sheet === "lib") {
       inn.appendChild(h("p", { class: "hint", text: "每一則會自動帶入你們填的內容。複製後可以自己改。" }));
       ["nb", "idea", "make", "remix", "check", "stage", "help"].forEach(function (id) { inn.appendChild(groupBox(id)); });
@@ -387,6 +436,7 @@
     var inn = h("div", { class: "in" }, [
       h("button", { class: "ghost sm", id: "bcount", type: "button", text: "🏅 " + TC.badgeCount(DOC), "aria-label": "成就", on: { click: function () { openSheet("badge"); } } }),
       h("button", { class: "ghost sm", type: "button", text: "指令", on: { click: function () { openSheet("lib"); } } }),
+      h("button", { class: "ghost sm", type: "button", text: "換路線", "aria-label": "換路線練習", on: { click: function () { openSheet("trk"); } } }),
       h("button", { class: "ghost sm", type: "button", text: "助教", "aria-label": "問助教", on: { click: function () { openSheet("ask"); } } })]);
     var main = h("button", { class: "main", type: "button", text: label, on: { click: function () { act(); } } }); main.disabled = !can; inn.appendChild(main);
     bar.appendChild(inn);
@@ -396,6 +446,7 @@
   function render() {
     if (pitchT) { clearInterval(pitchT); pitchT = null; }
     K.stopAll(); renderTop(); var v = $("view"); clear(v);
+    if (step >= 1 && G) v.appendChild(zone());
     if (step === 0) viewJoin(v); else if (step === 1) viewThink(v); else if (step === 2) viewMake(v); else viewCheck(v);
     document.title = "海報變作品1206";
     renderBar(); renderSheet();
@@ -405,6 +456,8 @@
     var q = new URLSearchParams(location.search), g = Number(lsGet(KEYME)), qg = Number(q.get("g"));
     var last = "";
     ST.watch(function () { if (step === 3 && sub === "b" && !(document.activeElement && document.activeElement.matches("textarea,input"))) { var key = JSON.stringify(Object.keys(ST.all().groups).filter(function (k) { return ST.all().groups[k].posted; })); if (last && key !== last) render(); last = key; } });
+    if (ST.onFeed) ST.onFeed(function (a) { FEED = a; fillZone($("gzone")); });
+    ST.watch(function () { fillZone($("gzone")); });
     if (qg >= 1 && qg <= 12) pickGroup(qg); else if (g >= 1 && g <= 12) pickGroup(g); else render();
   });
   window.__tc = { get doc() { return DOC; }, get step() { return step; }, render: render };

@@ -54,6 +54,7 @@
     next();
   }
   var QRMODE = q.get("qr") === "1", rosterT = 0;
+  function stampLogin() { try { var k = "tc3login:" + SESS; if (!localStorage.getItem(k)) localStorage.setItem(k, String(Date.now())); } catch (e) {} }
   function myG() { try { return Number(localStorage.getItem("tc3myg:" + SESS)) || 0; } catch (e) { return 0; } }
   function setMyG(g) { try { localStorage.setItem("tc3myg:" + SESS, String(g)); } catch (e) {} }
   function roster(g, force) {
@@ -99,7 +100,7 @@
         function askCode(done) {
           var c = codeGet();
           var shown = false;
-          function close() { var b = document.getElementById("tc-code"); if (b) b.remove(); if (shown && NEEDNICK) logEv("join", myG()); roster(myG(), true); done(); }
+          function close() { var b = document.getElementById("tc-code"); if (b) b.remove(); if (shown && NEEDNICK) logEv("join", myG()); if (NEEDNICK) stampLogin(); roster(myG(), true); done(); }
           function tryCode(c, ok, fail) {
             DBSESS = dbSess(c);
             ref("groups").once("value").then(function () { try { localStorage.setItem(CODEKEY, c); } catch (e) {} ok(); },
@@ -189,7 +190,7 @@
               if (!api) throw 0; var sb = w.querySelector("#sfx-btn"); if (sb) sb.remove(); var cv = api.canvas || w.querySelector("canvas"); if (cv) { cv.style.margin = "0 auto"; cv.style.display = "block"; cv.style.maxWidth = "100%"; w.insertBefore(cv, hint); }
             } catch (e) { try { var q2 = qrcode(0, "M"); q2.addData(location.origin + location.pathname.replace(/[^/]*$/, "")); q2.make(); w.insertAdjacentHTML("afterbegin", q2.createSvgTag({ cellSize: 6, margin: 2 })); w.querySelector("#tc-morph-hint").textContent = "掃這個就能進來"; } catch (e2) { w.style.display = "none"; } }
           }
-          function afterCode() { if (NEEDNICK && !nickGet()) show(false); else { roster(myG(), true); done(); } }
+          function afterCode() { if (NEEDNICK && !nickGet()) show(false); else { if (NEEDNICK) stampLogin(); roster(myG(), true); done(); } }
           if (QRMODE) return projector();
           if (SESS === "test") return afterCode();
           if (c) tryCode(c, afterCode, function () { try { localStorage.removeItem(CODEKEY); } catch (e) {} show(true); }); else show(true);
@@ -220,6 +221,8 @@
     hide: function (g, on) { if (on) mem.hidden[g] = true; else delete mem.hidden[g]; lsSet(); fire(); var r = ref("hidden/" + g); if (r) (on ? r.set(true) : r.remove()).catch(function () {}); },
     photo: function (g, data) { if (data === undefined) return mem.photos[g] || ""; try { mem.photos[g] = data; lsSet(); } catch (e) {} fire(); var r = ref("photos/" + g); if (r) r.set(data).catch(function () {}); },
     nick: nickGet,
+    loginAt: function () { try { return Number(localStorage.getItem("tc3login:" + SESS)) || 0; } catch (e) { return 0; } },
+    onFeed: function (cb) { var r = ref("feed"); if (!r) return; r.orderByChild("t").limitToLast(40).on("value", function (s) { var a = []; s.forEach(function (c) { a.push(c.val()); }); cb(a); }, function () {}); },
     names: function (d) { var w = (d && d.who) || {}; return Object.keys(w).map(function (k) { return w[k]; }).filter(Boolean); },
     mine: function (g) { return mem.groups[g] || null; }
   };
