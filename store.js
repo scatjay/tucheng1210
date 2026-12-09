@@ -102,7 +102,7 @@
               (needCode && SESS !== "test" ? '<label style="display:block;margin-bottom:4px">課堂代碼（寫在黑板上）</label><input id="tc-code-in" inputmode="numeric" autocomplete="off" maxlength="12" style="' + inp + ';letter-spacing:6px">' : '') +
               (NEEDNICK && !nickGet() ? '<label style="display:block;margin:8px 0 4px">你的暱稱（大家會看到，不用寫本名）</label><input id="tc-nick-in" autocomplete="off" maxlength="12" style="' + inp + '">' : '') +
               '<div id="tc-code-msg" style="min-height:24px;color:#b3261e;margin:8px 0"></div>' +
-              '<button style="width:100%;min-height:48px;font-size:20px;border:0;border-radius:10px;background:#1f6f6a;color:#fff">進入</button></form>';
+              '<button id="tc-go" type="submit" style="width:100%;min-height:48px;font-size:20px;border:0;border-radius:10px;background:#1f6f6a;color:#fff">進入</button></form>';
             document.body.appendChild(b);
             mountMorph(b.querySelector("#tc-morph"));
             var msg = b.querySelector("#tc-code-msg");
@@ -125,7 +125,7 @@
               if (!window.qrcode || !window.WalkMorph3D || !WalkMorph3D.supported()) throw 0;
               var url = location.origin + location.pathname.replace(/[^/]*$/, ""), hint = w.querySelector("#tc-morph-hint");
               var api = WalkMorph3D.mount(w, url, false, { onToggle: function (toQR) { hint.textContent = toQR ? "掃這個就能進來・再點一下回場景" : "點一下變成 QR，掃了就能進來"; } }, null);
-              if (!api) throw 0; var cv = api.canvas || w.querySelector("canvas"); if (cv) { cv.style.margin = "0 auto"; cv.style.display = "block"; cv.style.maxWidth = "100%"; w.insertBefore(cv, hint); }
+              if (!api) throw 0; var sb = w.querySelector("#sfx-btn"); if (sb) sb.remove(); var cv = api.canvas || w.querySelector("canvas"); if (cv) { cv.style.margin = "0 auto"; cv.style.display = "block"; cv.style.maxWidth = "100%"; w.insertBefore(cv, hint); }
             } catch (e) { try { var q2 = qrcode(0, "M"); q2.addData(location.origin + location.pathname.replace(/[^/]*$/, "")); q2.make(); w.insertAdjacentHTML("afterbegin", q2.createSvgTag({ cellSize: 6, margin: 2 })); w.querySelector("#tc-morph-hint").textContent = "掃這個就能進來"; } catch (e2) { w.style.display = "none"; } }
           }
           function afterCode() { if (NEEDNICK && !nickGet()) show(false); else done(); }
