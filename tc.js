@@ -100,7 +100,7 @@
     o.posted = !!d.posted; o.t = Number(d.t) || 0; o.html = typeof d.html === "string" ? d.html.slice(0, LIM.html) : "";
     o.use = d.use === "html" ? "html" : "base";
     if (d.chg && d.chg.what) o.chg = { what: clamp(d.chg.what, 8), before: clamp(d.chg.before, LIM.pt), after: clamp(d.chg.after, LIM.pt) };
-    o.seen = flags(d.seen, ORDER); o.unsure = clamp(d.unsure, LIM.unsure); o.mine = clamp(d.mine, LIM.own); o.pitched = !!d.pitched; o.hand = !!d.hand;
+    o.seen = flags(d.seen, ORDER); o.unsure = clamp(d.unsure, LIM.unsure); o.mine = clamp(d.mine, LIM.own); o.pitched = !!d.pitched; o.hand = !!d.hand; if (d.who && typeof d.who === "object") { o.who = {}; Object.keys(d.who).slice(0, 12).forEach(function (k) { if (/^[a-z0-9]{8,16}$/.test(k) && typeof d.who[k] === "string") o.who[k] = clamp(d.who[k], 12); }); }
     var b = d.blk || {}; Object.keys(b).forEach(function (k) { if (/^[a-z]{1,8}$/.test(k) && typeof b[k] === "string") o.blk[k] = clamp(b[k], k === "own" ? 200 : 40); });
     var u = d.used || {}; ["nb", "gm", "blk", "mine", "check"].forEach(function (k) { if (u[k]) o.used[k] = true; });
     (Array.isArray(d.runs) ? d.runs : []).slice(0, 6).forEach(function (r) { if (r && (r.what || r.diff)) o.runs.push({ what: clamp(r.what, LIM.diff), diff: clamp(r.diff, LIM.diff) }); });
