@@ -8,7 +8,7 @@
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function docKey(g) { return "tc3doc:" + (ST.demo ? "demo" : ST.sess) + ":" + g; }
-  var V = "202612092200";
+  var V = "202612092230";
 
   /* ---------- 存檔與成就提示 ---------- */
   var saveT = null;
@@ -124,7 +124,7 @@
     v.appendChild(video("v1_overview", "整個流程怎麼走"));
     v.appendChild(accountBox());
     var q = location.search;
-    v.appendChild(h("nav", { class: "foot", "aria-label": "其他頁面" }, [h("a", { href: "wall.html" + q, text: "作品牆" }), h("a", { href: "paper.html", text: "紙本版" })]));
+    v.appendChild(h("nav", { class: "foot", "aria-label": "其他頁面" }, [h("a", { href: "wall.html" + q, text: "作品牆" }), h("a", { href: "slides.html" + q, text: "九種樣子簡報" }), h("a", { href: "paper.html", text: "紙本版" })]));
   }
   function accountBox() {
     return h("details", { class: "acct" }, [h("summary", { text: "帳號打得開嗎？（先看這裡）" }),
@@ -198,7 +198,7 @@
       });
       kinds.appendChild(ul);
     });
-    v.appendChild(mission("1A", "逛樣子，挑一種", 8, [h("p", { class: "task", text: "點開至少 3 種小作品玩玩看，再按「就用這種」。" }), kinds]));
+    v.appendChild(mission("1A", "逛樣子，挑一種", 8, [h("p", { class: "task", text: "點開至少 3 種小作品玩玩看，再按「就用這種」。" }), h("a", { class: "go", href: "slides.html" + location.search, target: "_blank", rel: "noopener", text: "先翻九種樣子簡報（一頁一種）↗" }), kinds]));
     v.appendChild(mission("1B", "問自己的資料", 12, [
       h("p", { class: "task", text: "把海報的文字或報告放進 NotebookLM，挑指令問它。回答要點引用，回原文核對。" }),
       howto(["打開 NotebookLM，建立一本新的筆記本。", "在「來源」貼上文字，或上傳你們自己的報告檔。", "按下面的「複製」，貼到對話框送出。", "點回答旁的引用數字，看原文是不是真的這樣寫。", "想看整體架構可以點「心智圖」；想用聽的可以做「語音摘要」。沒看到按鈕就跳過。"]),
