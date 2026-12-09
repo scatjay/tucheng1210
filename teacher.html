@@ -35,7 +35,7 @@ th{font-family:var(--serif);background:var(--salt)}
 </div>
 <script src="tc.js?v=202612090145"></script>
 <script src="kinds.js?v=202612090145"></script>
-<script src="store.js?v=202612090145"></script>
+<script src="store.js?v=202612091930"></script>
 <script>
 (function () {
   "use strict";
@@ -69,7 +69,7 @@ th{font-family:var(--serif);background:var(--salt)}
     var raw = ST.all().groups[sel], host = $("pvh"); if (!raw || !raw.kind) { if (shown) clear(host); shown = ""; return; }
     var sig = JSON.stringify([sel, raw.t, raw.kind, raw.chg]); if (sig === shown) return; shown = sig;
     var d = TC.normalize(Object.assign({}, raw, { g: sel })); clear(host); var w = h("div");
-    host.appendChild(h("p", { class: "hint", text: "第 " + sel + " 組：" + (d.line || "（一句話還沒寫）") })); host.appendChild(w); K.mount(w, d.kind, TC.content(d));
+    host.appendChild(h("p", { class: "hint", text: "第 " + sel + " 組" + (ST.names && ST.names(d).length ? "（" + ST.names(d).join("、") + "）" : "") + "：" + (d.line || "（一句話還沒寫）") })); host.appendChild(w); K.mount(w, d.kind, TC.content(d));
     if (d.chg) host.appendChild(h("div", { class: "ba" }, [h("div", {}, [h("small", { text: "改前：" + d.chg.what }), h("span", { text: d.chg.before })]), h("div", {}, [h("small", { text: "改後" }), h("span", { text: d.chg.after })])]));
   }
   ST.init(function () { ST.watch(function () { render(); }); ST.who(function (m) { $("who").textContent = m ? "已登入 " + m : ""; $("lg").hidden = !!m; }); });

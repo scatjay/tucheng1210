@@ -16,6 +16,15 @@
   var CFG = { apiKey: "AIzaSyBwPR0oE5VK0eBlqq8JY1B56UXy3R9cyng", authDomain: "gen-lang-client-0929530380.firebaseapp.com",
     databaseURL: "https://gen-lang-client-0929530380-default-rtdb.asia-southeast1.firebasedatabase.app", projectId: "gen-lang-client-0929530380" };
   var KEY = "tc3:" + (DEMO ? "demo" : SESS);
+  /* 課堂代碼：資料庫位置＝場次-代碼，代碼只存在資料庫規則裡；輸入後先試讀一次，讀得到才算對 */
+  var CODEKEY = "tc3code";
+  function codeGet() { var k = (q.get("k") || "").trim(); if (k) return k; try { return localStorage.getItem(CODEKEY) || ""; } catch (e) { return ""; } }
+  function dbSess(c) { return SESS === "test" ? "test" : SESS + "-" + c; }
+  var DBSESS = dbSess(codeGet());
+  var NICKKEY = "tc3nick", DEVKEY = "tc3dev";
+  var NEEDNICK = !/(wall|teacher|paper)\.html$/.test(location.pathname);
+  function nickGet() { try { return localStorage.getItem(NICKKEY) || ""; } catch (e) { return ""; } }
+  function devId() { try { var d = localStorage.getItem(DEVKEY); if (!d) { d = Math.random().toString(36).slice(2, 12).replace(/[^a-z0-9]/g, "x"); while (d.length < 8) d += "x"; localStorage.setItem(DEVKEY, d); } return d; } catch (e) { return "nostore01"; } }
   var mem = { groups: {}, hidden: {}, photos: {} }, subs = [], db = null, ready = false;
 
   function lsGet() { try { var s = localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
@@ -44,7 +53,7 @@
     }
     next();
   }
-  function ref(p) { return db ? db.ref("tucheng1203/" + SESS + "/v3" + (p ? "/" + p : "")) : null; }
+  function ref(p) { return db ? db.ref("tucheng1203/" + DBSESS + "/v3" + (p ? "/" + p : "")) : null; }
 
   var API = {
     demo: DEMO, sess: SESS, live: false, online: ONLINE,
@@ -63,18 +72,74 @@
           if (ok && root.firebase) {
             if (!firebase.apps.length) firebase.initializeApp(CFG);
             db = firebase.database(); if (EMU) db.useEmulator("127.0.0.1", Number(q.get("emuport")) || 9000);
-            ref("groups").on("value", function (s) { var v = s.val() || {}; Object.keys(v).forEach(function (g) { mem.groups[g] = tidy(v[g]); }); API.live = true; lsSet(); fire(); open(); }, function () { API.live = false; open(); });
-            ref("hidden").on("value", function (s) { mem.hidden = s.val() || {}; fire(); }, function () {});
+            return askCode(function () { start(); });
           }
         } catch (e) { db = null; }
-        if (!db) open(); else setTimeout(open, 6000);
+        if (!db) open();
+        function start() {
+          try {
+            ref("groups").on("value", function (s) { var v = s.val() || {}; Object.keys(v).forEach(function (g) { mem.groups[g] = tidy(v[g]); }); API.live = true; lsSet(); fire(); open(); }, function () { API.live = false; open(); });
+            ref("hidden").on("value", function (s) { mem.hidden = s.val() || {}; fire(); }, function () {});
+          } catch (e) { db = null; open(); }
+          setTimeout(open, 6000);
+        }
+        function askCode(done) {
+          var c = codeGet();
+          function close() { var b = document.getElementById("tc-code"); if (b) b.remove(); done(); }
+          function tryCode(c, ok, fail) {
+            DBSESS = dbSess(c);
+            ref("groups").once("value").then(function () { try { localStorage.setItem(CODEKEY, c); } catch (e) {} ok(); },
+              function () { DBSESS = dbSess(""); fail(); });
+          }
+          function show(needCode) {
+            var b = document.createElement("div"); b.id = "tc-code";
+            b.setAttribute("style", "position:fixed;inset:0;z-index:9999;background:#f3ead8;display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto");
+            var inp = "width:100%;box-sizing:border-box;font-size:24px;text-align:center;padding:10px;border:2px solid #c9b48f;border-radius:10px;min-height:52px;margin-bottom:6px;color:#2b2118;background:#fff";
+            b.innerHTML = '<form style="background:#fffaf0;color:#2b2118;border-radius:16px;padding:20px;max-width:360px;width:100%;font-size:18px;box-shadow:0 8px 30px rgba(0,0,0,.18);margin:auto 0">' +
+              '<div style="font-weight:700;font-size:24px;color:#b03a2e;text-align:center">海報變作品</div>' +
+              '<div style="text-align:center;margin:2px 0 6px;color:#6b5a45;font-size:15px">土城高中・探究與實作的成果視覺化展示</div>' +
+              (NEEDNICK ? '<div id="tc-morph" style="text-align:center;margin:4px 0 10px"><div id="tc-morph-hint" style="color:#6b5a45;font-size:14px">點一下變成 QR，掃了就能進來</div></div>' : '') +
+              (needCode && SESS !== "test" ? '<label style="display:block;margin-bottom:4px">課堂代碼（寫在黑板上）</label><input id="tc-code-in" inputmode="numeric" autocomplete="off" maxlength="12" style="' + inp + ';letter-spacing:6px">' : '') +
+              (NEEDNICK && !nickGet() ? '<label style="display:block;margin:8px 0 4px">你的暱稱（大家會看到，不用寫本名）</label><input id="tc-nick-in" autocomplete="off" maxlength="12" style="' + inp + '">' : '') +
+              '<div id="tc-code-msg" style="min-height:24px;color:#b3261e;margin:8px 0"></div>' +
+              '<button style="width:100%;min-height:48px;font-size:20px;border:0;border-radius:10px;background:#1f6f6a;color:#fff">進入</button></form>';
+            document.body.appendChild(b);
+            mountMorph(b.querySelector("#tc-morph"));
+            var msg = b.querySelector("#tc-code-msg");
+            b.querySelector("form").addEventListener("submit", function (e) {
+              e.preventDefault();
+              var ni = b.querySelector("#tc-nick-in"), nk = ni ? ni.value.trim() : "";
+              if (ni && !nk) { msg.textContent = "請寫一個暱稱"; ni.focus(); return; }
+              function saveNick() { if (ni) { try { localStorage.setItem(NICKKEY, nk.slice(0, 12)); } catch (e) {} } }
+              var ci = b.querySelector("#tc-code-in");
+              if (!ci) { saveNick(); return close(); }
+              var v = ci.value.trim(); if (!v) { msg.textContent = "請輸入課堂代碼"; ci.focus(); return; }
+              msg.textContent = "確認中…";
+              tryCode(v, function () { saveNick(); close(); }, function () { msg.textContent = "代碼不對，再看一次黑板"; ci.focus(); });
+            });
+            setTimeout(function () { var i = b.querySelector("input"); if (i) i.focus(); }, 50);
+          }
+          function mountMorph(w) {
+            if (!w) return;
+            try {
+              if (!window.qrcode || !window.WalkMorph3D || !WalkMorph3D.supported()) throw 0;
+              var url = location.origin + location.pathname.replace(/[^/]*$/, ""), hint = w.querySelector("#tc-morph-hint");
+              var api = WalkMorph3D.mount(w, url, false, { onToggle: function (toQR) { hint.textContent = toQR ? "掃這個就能進來・再點一下回場景" : "點一下變成 QR，掃了就能進來"; } }, null);
+              if (!api) throw 0; var cv = api.canvas || w.querySelector("canvas"); if (cv) { cv.style.margin = "0 auto"; cv.style.display = "block"; cv.style.maxWidth = "100%"; w.insertBefore(cv, hint); }
+            } catch (e) { try { var q2 = qrcode(0, "M"); q2.addData(location.origin + location.pathname.replace(/[^/]*$/, "")); q2.make(); w.insertAdjacentHTML("afterbegin", q2.createSvgTag({ cellSize: 6, margin: 2 })); w.querySelector("#tc-morph-hint").textContent = "掃這個就能進來"; } catch (e2) { w.style.display = "none"; } }
+          }
+          function afterCode() { if (NEEDNICK && !nickGet()) show(false); else done(); }
+          if (SESS === "test" && q.get("qr") !== "1") return afterCode();
+          if (q.get("qr") === "1") { DBSESS = dbSess(""); return show(true); }
+          if (c) tryCode(c, afterCode, function () { try { localStorage.removeItem(CODEKEY); } catch (e) {} show(true); }); else show(true);
+        }
       });
     },
     watch: function (f) { subs.push(f); f(mem); },
     all: function () { return mem; },
     saveGroup: function (g, doc) {
       var d = clone(doc); mem.groups[g] = d; lsSet(); fire();
-      var r = ref("groups/" + g), d2 = clone(d); delete d2.reacts; if (r && d2.kind) { r.update(d2).catch(function () {}); } /* 還沒挑樣子時資料庫不收，先只存這台 */
+      var r = ref("groups/" + g), d2 = clone(d); delete d2.reacts; if (r && d2.kind) { delete d2.who; r.update(d2).then(function () { var nk = nickGet(); if (nk) ref("groups/" + g + "/who/" + devId()).set(nk).catch(function () {}); }).catch(function () {}); } /* 還沒挑樣子時資料庫不收，先只存這台 */
     },
     react: function (toG, fromG, r) {
       var d = mem.groups[toG]; if (!d) return; d.reacts = d.reacts || {}; d.reacts[fromG] = r; lsSet(); fire();
@@ -84,6 +149,8 @@
     who: function (cb) { if (db && firebase.auth) firebase.auth().onAuthStateChanged(function (u) { cb(u ? u.email : ""); }); },
     hide: function (g, on) { if (on) mem.hidden[g] = true; else delete mem.hidden[g]; lsSet(); fire(); var r = ref("hidden/" + g); if (r) (on ? r.set(true) : r.remove()).catch(function () {}); },
     photo: function (g, data) { if (data === undefined) return mem.photos[g] || ""; try { mem.photos[g] = data; lsSet(); } catch (e) {} fire(); var r = ref("photos/" + g); if (r) r.set(data).catch(function () {}); },
+    nick: nickGet,
+    names: function (d) { var w = (d && d.who) || {}; return Object.keys(w).map(function (k) { return w[k]; }).filter(Boolean); },
     mine: function (g) { return mem.groups[g] || null; }
   };
   root.TCStore = API;

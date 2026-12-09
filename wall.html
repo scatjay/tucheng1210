@@ -35,7 +35,7 @@ body{padding-bottom:24px}
 </div>
 <script src="tc.js?v=202612090145"></script>
 <script src="kinds.js?v=202612090145"></script>
-<script src="store.js?v=202612090145"></script>
+<script src="store.js?v=202612091930"></script>
 <script>
 (function () {
   "use strict";
@@ -66,7 +66,7 @@ body{padding-bottom:24px}
       el.style.setProperty("--c", "var(--fam-" + TC.KINDS[d.kind].fam + ")"); el.classList.toggle("big", big === d.g);
       if (sig[id] !== s) {
         clear(el);
-        el.appendChild(h("header", {}, [h("b", { text: "第 " + d.g + " 組" }), h("span", { class: "badges", title: "成就數", text: "🏅 " + TC.badgeCount(d) }), h("span", { class: "hint", text: TC.KINDS[d.kind].name }), (gs[d.g] || {}).demo ? h("span", { class: "demo", text: "示範" }) : null, h("span", { class: "rc", text: rcText(rc) })]));
+        el.appendChild(h("header", {}, [h("b", { text: "第 " + d.g + " 組" + (ST.names && ST.names(d).length ? "・" + ST.names(d).join("、") : "") }), h("span", { class: "badges", title: "成就數", text: "🏅 " + TC.badgeCount(d) }), h("span", { class: "hint", text: TC.KINDS[d.kind].name }), (gs[d.g] || {}).demo ? h("span", { class: "demo", text: "示範" }) : null, h("span", { class: "rc", text: rcText(rc) })]));
         var host = h("div", { class: "host" }); el.appendChild(host); mountWork(host, d);
         el.appendChild(h("button", { class: "ghost sm zoom", type: "button", text: big === d.g ? "縮小" : "放大", on: { click: function () { big = big === d.g ? 0 : d.g; sig = {}; render(); } } }));
         sig[id] = s;
