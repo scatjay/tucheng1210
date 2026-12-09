@@ -75,7 +75,7 @@ h+='</div><span class="no">0 / 9</span></section>';
 S.forEach(function(s,i){
   h+='<section class="sl" style="--k:var(--fam-'+s.fam+')" hidden><div class="hd">'+ic(s)+'<div><span class="chip">'+esc(s.fn)+'</span><h2>'+esc(s.n)+'</h2></div></div><div class="body"><div>'+
   '<ol class="flow"><li><small>材料</small><span>'+esc(s.frm)+'</span></li><li><small>做成</small><span>'+esc(s.how)+'</span></li><li><small>觀眾</small><span>'+esc(s.aud)+'</span></li></ol>'+
-  '<div class="meta"><div class="bar"><small>大約 '+s.mins+' 分鐘</small><div class="track"><i style="width:'+Math.round(s.mins/15*100)+'%"></i></div></div><div><small>成品</small><span class="out">'+esc(s.out)+'</span></div></div>'+
+  '<div class="meta"><div class="bar"><small>做出第一版：大約 '+s.mins+' 分鐘</small><div class="track"><i style="width:'+Math.round(s.mins/15*100)+'%"></i></div></div><div><small>成品</small><span class="out">'+esc(s.out)+'</span></div></div>'+
   '<div class="war">注意：'+esc(s.war)+'</div></div>'+
   '<div class="vid" data-yt="'+s.yt+'"><button type="button" aria-label="播放：'+esc(s.yttitle)+'" style="background-image:url(https://i.ytimg.com/vi/'+s.yt+'/hqdefault.jpg)"></button><p><span>'+esc(s.yttitle)+'</span><span>'+esc(s.ytlen)+'</span></p></div>'+
   '</div><span class="no">'+(i+1)+' / 9</span></section>';
