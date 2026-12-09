@@ -10,6 +10,7 @@
    "read": "全文",
    "point": "最重要的一篇。把新聞、漢詩、五種歌仔冊、1956 年的台語片放在一起比：同一個故事，1930 年代講藝妓與自由戀愛，1950 年代改成講「養女」。也整理了 1927、1929、1932 三種年份說法。",
    "suite": {
+    "audio": "lib/tc_canal_romance_tsai2015/audio.m4a",
     "slides": "lib/tc_canal_romance_tsai2015/slides.pdf",
     "info": "lib/tc_canal_romance_tsai2015/info.jpg"
    }
