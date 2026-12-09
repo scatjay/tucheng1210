@@ -40,6 +40,7 @@
    "read": "部分全文",
    "point": "官方版本的講法：歌仔冊「臺灣四大奇案」之一，詩人楊宜綠寫詞悼念金快。注意：它說最早的文字版是 1957 年，跟研究者的說法不一樣。",
    "suite": {
+    "audio": "lib/tc_canal_lit_encyclopedia/audio.m4a",
     "slides": "lib/tc_canal_lit_encyclopedia/slides.pdf",
     "info": "lib/tc_canal_lit_encyclopedia/info.jpg"
    }
