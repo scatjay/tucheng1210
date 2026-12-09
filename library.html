@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>運河文獻閱讀器1209</title>
+<link rel="stylesheet" href="style.css?v=202612100030">
+<style>
+body{background:var(--bg);color:var(--ink);font-family:var(--font);margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.top a{color:var(--sea);font-weight:700}
+h1{font-family:var(--serif);font-size:clamp(26px,5vw,40px);margin:10px 0 4px;text-wrap:balance}
+h2{font-family:var(--serif);font-size:clamp(20px,3.4vw,28px);margin:28px 0 10px;border-left:8px solid var(--k,var(--brick));padding-left:10px}
+.lead{font-size:clamp(16px,2.2vw,19px);line-height:1.7;max-width:46em}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.how div{background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-weight:700}
+.how small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
+.cards{display:grid;gap:12px}
+.card{background:var(--surface);border:2px solid var(--line);border-left:8px solid var(--k,var(--sea));border-radius:14px;padding:12px 16px;min-width:0}
+.card h3{margin:0 0 4px;font-size:clamp(17px,2.4vw,20px);line-height:1.4}
+.card .meta{font-size:14px;color:var(--muted)}
+.card .pt{margin:8px 0 0;line-height:1.6}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:1px 8px;margin-right:4px;border:1.5px solid currentColor}
+.full{color:var(--ok)}.abs{color:var(--warn)}.none{color:var(--muted)}
+.suite{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.suite audio{width:min(100%,340px)}
+.suite a,.suite summary{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-weight:700;text-decoration:none;cursor:pointer}
+.suite details{width:100%}.suite details[open] summary{margin-bottom:8px}
+.suite img{max-width:100%;border-radius:10px;border:2px solid var(--line)}
+.wait{font-size:14px;color:var(--muted)}
+.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:4px solid var(--sea);display:grid;gap:12px}
+.tl li{position:relative;background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:8px 12px}
+.tl li::before{content:"";position:absolute;left:-29px;top:14px;width:14px;height:14px;border-radius:50%;background:var(--sea);border:3px solid var(--bg)}
+.tl b{font-family:var(--serif);color:var(--sea);margin-right:6px}
+.tl small{display:block;color:var(--muted);font-size:13px}
+.forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.forms .card{border-left-color:var(--k)}
+.pk{margin-top:10px}.pk summary{cursor:pointer;font-weight:700;color:var(--sea);min-height:40px;display:flex;align-items:center}
+.src{font-size:15px;line-height:1.6;border-top:1px dashed var(--line);padding:8px 0}
+.src a{color:var(--sea);word-break:break-all}
+.empty{color:var(--muted)}
+@media (max-width:640px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><b>延伸資料</b><a id="back" href="index.html">← 回學習單</a></div>
+  <h1>運河的故事：文獻閱讀器</h1>
+  <p class="lead">一九二六年，臺南運河開通，到今年剛好一百年。運河邊發生過的事，後來被寫成新聞、編成戲、拍成電影。這一頁把相關的文獻放在一起：同一篇資料，可以讀原文、聽語音、翻簡報、看一張圖。你也可以照這個樣子，整理自己組的文獻。</p>
+  <div class="how"><div>讀原文<small>點標題開出處</small></div><div>聽語音<small>約五分鐘的導讀</small></div><div>翻簡報<small>重點一頁一張</small></div><div>看一張圖<small>資訊圖</small></div></div>
+  <h2 style="--k:var(--sea)">運河的時間軸</h2><ol class="tl" id="tl"></ol>
+  <h2 style="--k:var(--brick)">運河的文獻</h2><div class="cards" id="canal"></div>
+  <h2 style="--k:var(--plum)">這個題目可以做成哪幾種樣子</h2><div class="forms" id="forms"></div>
+  <h2 style="--k:var(--sun)">同學筆記裡的相關資料包</h2><div class="cards" id="packs"></div>
+  <p class="wait" style="margin-top:24px">語音、簡報、資訊圖由 NotebookLM 根據文獻整理而成，可能有錯；引用時一律回原文核對。</p>
+</div>
+<script>
+(function(){
+function el(t,a,c){var e=document.createElement(t);for(var k in a||{}){if(k==="text")e.textContent=a[k];else e.setAttribute(k,a[k]);}(c||[]).forEach(function(x){if(x)e.appendChild(typeof x==="string"?document.createTextNode(x):x);});return e;}
+function readTag(r){r=r||"";var c=/全文/.test(r)?"full":/摘要/.test(r)?"abs":"none";return el("span",{class:"tag "+c,text:/全文/.test(r)?"有全文":/摘要/.test(r)?"只讀到摘要":"還沒讀"});}
+function suite(s){var w=el("div",{class:"suite"});s=s||{};var any=false;
+  if(s.audio){any=true;var a=el("audio",{controls:"",preload:"none",src:s.audio});w.appendChild(a);}
+  if(s.slides){any=true;w.appendChild(el("a",{href:s.slides,target:"_blank",rel:"noopener",text:"翻簡報 ↗"}));}
+  if(s.info){any=true;var d=el("details",{},[el("summary",{text:"看資訊圖"})]);d.addEventListener("toggle",function(){if(d.open&&!d.querySelector("img"))d.appendChild(el("img",{src:s.info,alt:"資訊圖",loading:"lazy"}));});w.appendChild(d);}
+  if(!any)w.appendChild(el("span",{class:"wait",text:"語音、簡報、資訊圖整理中，稍後會出現在這裡。"}));return w;}
+document.getElementById("back").href="index.html"+location.search;
+fetch("lib.json?v="+Date.now()).then(function(r){return r.json();}).then(function(L){
+  var tl=document.getElementById("tl");(L.timeline||[]).forEach(function(t){tl.appendChild(el("li",{},[el("b",{text:t.date||""}),t.text||"",t.src?el("small",{text:"出處："+t.src}):null]));});if(!(L.timeline||[]).length)tl.appendChild(el("li",{class:"empty",text:"整理中。"}));
+  var c=document.getElementById("canal");(L.canal||[]).forEach(function(x){c.appendChild(el("article",{class:"card"},[el("h3",{},[x.url?el("a",{href:x.url,target:"_blank",rel:"noopener",text:x.title}):x.title]),el("div",{class:"meta"},[readTag(x.read),[x.author,x.year,x.source].filter(Boolean).join("・")]),x.point?el("p",{class:"pt",text:x.point}):null,suite(x.suite)]));});if(!(L.canal||[]).length)c.appendChild(el("p",{class:"empty",text:"文獻整理中，稍後會出現在這裡。"}));
+  var f=document.getElementById("forms");(L.forms||[]).forEach(function(x){f.appendChild(el("article",{class:"card",style:"--k:var(--fam-"+(x.fam||"say")+")"},[el("h3",{text:x.name}),el("p",{class:"pt",text:x.how})]));});
+  var p=document.getElementById("packs");(L.packs||[]).forEach(function(x){var d=el("details",{class:"pk"},[el("summary",{text:"看這一包的 "+x.sources.length+" 筆資料"})]);x.sources.forEach(function(s){d.appendChild(el("div",{class:"src"},[el("span",{class:"tag",text:s.kind}),readTag(s.read),el("a",{href:s.url,target:"_blank",rel:"noopener",text:s.title}),el("div",{class:"meta",text:[s.org,s.date].filter(Boolean).join("・")}),s.excerpt?el("div",{text:"「"+s.excerpt+"」"}):null]));});p.appendChild(el("article",{class:"card",style:"--k:var(--sun)"},[el("h3",{text:x.title}),suite(x.suite),d]));});
+}).catch(function(){document.getElementById("canal").textContent="資料載入失敗，請重新整理。";});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+{
+ "canal": [],
+ "timeline": [],
+ "forms": [],
+ "packs": [
+  {
+   "key": "taijiang",
+   "title": "臺江：一片海怎麼變成你腳下的土地？",
+   "suite": {},
+   "sources": [
+    {
+     "id": "P1",
+     "kind": "原始資料",
+     "title": "姚瑩《東槎紀略》卷一〈籌建鹿耳門砲臺〉",
+     "org": "維基文庫轉錄（《東槎紀略》卷一）",
+     "date": "清道光年間（成書年待核）",
+     "url": "https://zh.wikisource.org/wiki/%E6%9D%B1%E6%A7%8E%E7%B4%80%E7%95%A5/%E5%8D%B7%E4%B8%80",
+     "read": "全文（該段與前後）",
+     "excerpt": "道光三年七月，臺灣大風雨，鹿耳門內，海沙驟長，變為陸地。"
+    },
+    {
+     "id": "P2",
+     "kind": "原始資料",
+     "title": "臺江中州寮陸浮地開墾印照（2017年捐贈臺史博）",
+     "org": "國立臺灣歷史博物館特展頁",
+     "date": "1888、1904",
+     "url": "https://the.nmth.gov.tw/nmth/zh-tw/Special/SpecialDetail/1f317b78-c5dd-4ae3-bf83-65bfd7c585a7",
+     "read": "全文（展覽頁，非印照原件）",
+     "excerpt": "一張光緒14年（1888年）的崇文書院印照，上面有著佃戶邱和尚"
+    },
+    {
+     "id": "P3",
+     "kind": "原始資料",
+     "title": "臺南運河碼頭照片（1959）",
+     "org": "國家文化記憶庫／臺南市政府文化局建檔",
+     "date": "1959",
+     "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Object&id=112605",
+     "read": "全文（平台頁）",
+     "excerpt": "清道光3年（1823），曾文溪改道入臺江遂漸淤積使其失去通航水運之便"
+    },
+    {
+     "id": "S1",
+     "kind": "研究與整理",
+     "title": "「扛厝走溪流：臺江風土與自然」特展",
+     "org": "國立臺灣歷史博物館",
+     "date": "2017-05-02 至 10-15",
+     "url": "https://the.nmth.gov.tw/nmth/zh-tw/Special/SpecialDetail/1f317b78-c5dd-4ae3-bf83-65bfd7c585a7",
+     "read": "全文",
+     "excerpt": ""
+    },
+    {
+     "id": "S2",
+     "kind": "研究與整理",
+     "title": "台江國家公園全球資訊網",
+     "org": "內政部國家公園署台江國家公園管理處",
+     "date": "未載",
+     "url": "https://www.tjnp.gov.tw/",
+     "read": "僅摘要（首頁）",
+     "excerpt": ""
+    },
+    {
+     "id": "S3",
+     "kind": "研究與整理",
+     "title": "臺灣西南部臺南海岸平原地形變遷之研究",
+     "org": "師大地理研究報告第26期，張瑞津等",
+     "date": "1996-11",
+     "url": null,
+     "read": "未讀",
+     "excerpt": ""
+    }
+   ]
+  },
+  {
+   "key": "changhua-women",
+   "title": "1925年的女性：想站上講臺的人，台下怎麼看她？",
+   "suite": {},
+   "sources": [
+    {
+     "id": "P1",
+     "kind": "原始資料",
+     "title": "張麗雲婚宴邀請函的聲明（1929）",
+     "org": "引自陳翠蓮專文；原件待查",
+     "date": "1929-02-03",
+     "url": "https://www.storm.mg/article/2913332",
+     "read": "全文（引用段）",
+     "excerpt": "我們的結婚不用聘金；不用賀禮；不注重一切形式。"
+    },
+    {
+     "id": "P2",
+     "kind": "原始資料",
+     "title": "張麗雲〈我所希望於臺灣女界者〉，《臺灣民報》",
+     "org": "臺灣民報",
+     "date": "1925-06",
+     "url": null,
+     "read": "未讀",
+     "excerpt": ""
+    },
+    {
+     "id": "P3",
+     "kind": "原始資料",
+     "title": "葉綠雲（筆名玉鵑）〈猛醒吧！黑甜鄉裡的女青年們〉，《臺灣民報》",
+     "org": "臺灣民報",
+     "date": "1926-02",
+     "url": null,
+     "read": "未讀",
+     "excerpt": ""
+    },
+    {
+     "id": "S1",
+     "kind": "研究與整理",
+     "title": "陳翠蓮專文：臺灣女性在公開場合演講的第一人",
+     "org": "風傳媒（陳翠蓮，春山出版《自治之夢》相關）",
+     "date": "2020-08-09",
+     "url": "https://www.storm.mg/article/2913332",
+     "read": "僅摘要（讀第1頁，第2頁沒讀）",
+     "excerpt": ""
+    },
+    {
+     "id": "S2",
+     "kind": "研究與整理",
+     "title": "思想坦克：百年之夢，文協精神的實踐與失落",
+     "org": "Newtalk新聞",
+     "date": "2021-11-03",
+     "url": "https://newtalk.tw/news/view/2021-11-03/660659",
+     "read": "僅摘要（讀到彰化共勵會一段）",
+     "excerpt": ""
+    }
+   ]
+  },
+  {
+   "key": "jianan-canal",
+   "title": "嘉南大圳：誰得到水，誰付了錢？",
+   "suite": {},
+   "sources": [
+    {
+     "id": "P1",
+     "kind": "原始資料",
+     "title": "殉工碑（烏山頭，1930立）",
+     "org": "文化部文化資產局：烏山頭水庫暨嘉南大圳水利系統（文化景觀）",
+     "date": "1930",
+     "url": "https://nchdb.boch.gov.tw/assets/overview/culturalLandscape/20091005000001",
+     "read": "全文（登錄資料）",
+     "excerpt": "殉工碑哀悼工程期間死傷的134人（《南瀛探索》的寫法）"
+    },
+    {
+     "id": "P2",
+     "kind": "原始資料",
+     "title": "《臺灣民報》《臺灣新民報》對大圳的不滿報導",
+     "org": "報紙",
+     "date": "1920s–1930s",
+     "url": null,
+     "read": "未讀",
+     "excerpt": ""
+    },
+    {
+     "id": "P3",
+     "kind": "原始資料",
+     "title": "臺南州地主會的決議文（1931）",
+     "org": "地主會",
+     "date": "1931-02",
+     "url": null,
+     "read": "未讀",
+     "excerpt": ""
+    },
+    {
+     "id": "S1",
+     "kind": "研究與整理",
+     "title": "南瀛探索：第八章第三節 嘉南大圳的興建",
+     "org": "維基文庫轉錄（南瀛探索，臺南縣政府系列）",
+     "date": "未載",
+     "url": "https://zh.wikisource.org/wiki/%E5%8D%97%E7%80%9B%E6%8E%A2%E7%B4%A2/%E7%AC%AC%E5%85%AB%E7%AB%A0/%E7%AC%AC%E4%B8%89%E7%AF%80",
+     "read": "全文",
+     "excerpt": ""
+    },
+    {
+     "id": "S2",
+     "kind": "研究與整理",
+     "title": "烏山頭水庫暨嘉南大圳水利系統",
+     "org": "文化部文化資產局 國家文化資產網",
+     "date": "2009登錄",
+     "url": "https://nchdb.boch.gov.tw/assets/overview/culturalLandscape/20091005000001",
+     "read": "全文",
+     "excerpt": ""
+    },
+    {
+     "id": "S3",
+     "kind": "研究與整理",
+     "title": "宣傳與抵抗：嘉南大圳事業論述的文本縫隙",
+     "org": "臺灣文學學報23期，陳淑容、柳書琴",
+     "date": "2013-12",
+     "url": "https://doi.org/10.30381/BTL.201312_(23).0006",
+     "read": "僅摘要",
+     "excerpt": ""
+    }
+   ]
+  }
+ ]
+}
