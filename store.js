@@ -53,6 +53,19 @@
     }
     next();
   }
+  var QRMODE = q.get("qr") === "1", rosterT = 0;
+  function myG() { try { return Number(localStorage.getItem("tc3myg:" + SESS)) || 0; } catch (e) { return 0; } }
+  function setMyG(g) { try { localStorage.setItem("tc3myg:" + SESS, String(g)); } catch (e) {} }
+  function roster(g, force) {
+    var nk = nickGet(); if (!db || !nk || QRMODE || !NEEDNICK) return;
+    if (!force && Date.now() - rosterT < 60000) return; rosterT = Date.now();
+    ref("roster/" + devId()).set({ n: nk.slice(0, 12), g: Number(g) || 0, t: Date.now() }).catch(function () {});
+  }
+  function logEv(a, g, to) {
+    var nk = nickGet(); if (!db || QRMODE || !NEEDNICK) return;
+    var e = { n: (nk || "").slice(0, 12), a: a, t: Date.now() }; if (g) e.g = Number(g); if (to) e.to = Number(to);
+    ref("feed").push(e).catch(function () {});
+  }
   function ref(p) { return db ? db.ref("tucheng1203/" + DBSESS + "/v3" + (p ? "/" + p : "")) : null; }
 
   var API = {
@@ -85,14 +98,15 @@
         }
         function askCode(done) {
           var c = codeGet();
-          function close() { var b = document.getElementById("tc-code"); if (b) b.remove(); done(); }
+          var shown = false;
+          function close() { var b = document.getElementById("tc-code"); if (b) b.remove(); if (shown && NEEDNICK) logEv("join", myG()); roster(myG(), true); done(); }
           function tryCode(c, ok, fail) {
             DBSESS = dbSess(c);
             ref("groups").once("value").then(function () { try { localStorage.setItem(CODEKEY, c); } catch (e) {} ok(); },
               function () { DBSESS = dbSess(""); fail(); });
           }
           function show(needCode) {
-            var b = document.createElement("div"); b.id = "tc-code";
+            shown = true; var b = document.createElement("div"); b.id = "tc-code";
             b.setAttribute("style", "position:fixed;inset:0;z-index:9999;background:#f3ead8;display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto");
             var inp = "width:100%;box-sizing:border-box;font-size:24px;text-align:center;padding:10px;border:2px solid #c9b48f;border-radius:10px;min-height:52px;margin-bottom:6px;color:#2b2118;background:#fff";
             b.innerHTML = '<form style="background:#fffaf0;color:#2b2118;border-radius:16px;padding:20px;max-width:360px;width:100%;font-size:18px;box-shadow:0 8px 30px rgba(0,0,0,.18);margin:auto 0">' +
@@ -119,6 +133,53 @@
             });
             setTimeout(function () { var i = b.querySelector("input"); if (i) i.focus(); }, 50);
           }
+          function projector() {
+            var b = document.createElement("div"); b.id = "tc-code";
+            b.setAttribute("style", "position:fixed;inset:0;z-index:9999;background:#f3ead8;color:#2b2118;overflow-y:auto;padding:16px");
+            var card = "background:#fffaf0;border-radius:16px;padding:20px;box-shadow:0 8px 30px rgba(0,0,0,.12);min-width:0";
+            b.innerHTML = '<div style="display:flex;flex-wrap:wrap;gap:16px;max-width:1200px;margin:0 auto;align-items:flex-start">' +
+              '<section style="' + card + ';flex:1 1 320px;text-align:center">' +
+                '<div style="font-weight:700;font-size:28px;color:#b03a2e">海報變作品</div>' +
+                '<div style="margin:2px 0 8px;color:#6b5a45">土城高中・探究與實作的成果視覺化展示</div>' +
+                '<div id="tc-morph"><div id="tc-morph-hint" style="color:#6b5a45;font-size:14px">點一下變成 QR，掃了就能進來</div></div>' +
+                '<ol style="text-align:left;font-size:20px;line-height:1.6;margin:12px 0 0;padding-left:1.4em"><li>手機掃 QR</li><li>輸入黑板上的課堂代碼</li><li>取一個暱稱，選你們的組</li></ol>' +
+                '<form id="tc-pform" style="margin-top:12px" hidden><input id="tc-code-in" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="老師：輸入代碼顯示看板" style="width:100%;box-sizing:border-box;font-size:18px;text-align:center;padding:8px;border:2px solid #c9b48f;border-radius:10px;min-height:44px"><div id="tc-code-msg" style="min-height:22px;color:#b3261e;margin-top:4px"></div><button id="tc-go" type="submit" style="width:100%;min-height:44px;font-size:18px;border:0;border-radius:10px;background:#1f6f6a;color:#fff">顯示看板</button></form>' +
+              '</section>' +
+              '<section id="tc-live" style="' + card + ';flex:2 1 420px">' +
+                '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><div style="font-weight:700;font-size:24px">已進來 <span id="tc-n">0</span> 人</div><div id="tc-st" style="color:#6b5a45;font-size:14px">還沒連上看板</div></div>' +
+                '<div id="tc-roster" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px;min-height:44px"></div>' +
+                '<div style="font-weight:700;font-size:20px;margin-bottom:6px">最新動態</div>' +
+                '<ol id="tc-feed" style="list-style:none;margin:0;padding:0;font-size:18px;line-height:1.5"></ol>' +
+              '</section></div>';
+            document.body.appendChild(b);
+            mountMorph(b.querySelector("#tc-morph"));
+            var f = b.querySelector("#tc-pform"), msg = b.querySelector("#tc-code-msg");
+            f.addEventListener("submit", function (e) { e.preventDefault(); var v = b.querySelector("#tc-code-in").value.trim(); if (!v) return; msg.textContent = "確認中…";
+              tryCode(v, function () { f.hidden = true; live(b); }, function () { msg.textContent = "代碼不對"; }); });
+            var c = SESS === "test" ? "x" : codeGet();
+            if (c) tryCode(c, function () { live(b); }, function () { f.hidden = false; }); else f.hidden = false;
+          }
+          function live(b) {
+            var R = {}, F = [], st = b.querySelector("#tc-st");
+            function chip(t, dim) { var s = document.createElement("span"); s.textContent = t; s.setAttribute("style", "padding:6px 12px;border-radius:999px;font-size:18px;background:" + (dim ? "#ece3d2;color:#8a7a66" : "#d8ece9;color:#174f4b")); return s; }
+            function txt(e) { var n = e.n || "有人", g = e.g ? "第 " + e.g + " 組" : "";
+              switch (e.a) { case "join": return n + " 進來了"; case "group": return n + " 加入" + g; case "step2": return g + "（" + n + "）進到第 2 關「做」";
+                case "step3": return g + "（" + n + "）進到第 3 關「檢」"; case "post": return g + " 上牆了 🖼️"; case "react": return g + " 留言給第 " + e.to + " 組 💬"; case "fix": return g + " 照回饋改了一處 ✏️"; } return n; }
+            function hm(t) { var d = new Date(t); return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
+            function draw() {
+              var box = b.querySelector("#tc-roster"), ks = Object.keys(R).sort(function (a, c) { return ((R[a].g || 99) - (R[c].g || 99)) || (R[a].t - R[c].t); }); box.textContent = "";
+              b.querySelector("#tc-n").textContent = ks.length;
+              ks.forEach(function (k) { var r = R[k]; box.appendChild(chip((r.g ? r.g + "・" : "") + r.n, Date.now() - r.t > 300000)); });
+              if (!ks.length) box.appendChild(chip("還沒有人進來", true));
+              var ol = b.querySelector("#tc-feed"); ol.textContent = "";
+              F.slice().reverse().forEach(function (e) { var li = document.createElement("li"); li.setAttribute("style", "padding:6px 0;border-bottom:1px dashed #e2d6bf"); var tm = document.createElement("span"); tm.textContent = hm(e.t) + "　"; tm.setAttribute("style", "color:#8a7a66;font-variant-numeric:tabular-nums"); li.appendChild(tm); li.appendChild(document.createTextNode(txt(e))); ol.appendChild(li); });
+              if (!F.length) { var li = document.createElement("li"); li.textContent = "等第一位同學進來…"; li.style.color = "#8a7a66"; ol.appendChild(li); }
+            }
+            st.textContent = "即時更新中"; draw();
+            ref("roster").on("value", function (s) { R = {}; var v = s.val() || {}; Object.keys(v).forEach(function (k) { if (v[k] && v[k].n) R[k] = v[k]; }); draw(); }, function () { st.textContent = "看板讀不到"; });
+            ref("feed").orderByChild("t").limitToLast(15).on("value", function (s) { F = []; s.forEach(function (c) { F.push(c.val()); }); F.sort(function (a, c) { return a.t - c.t; }); draw(); }, function () { st.textContent = "看板讀不到"; });
+            setInterval(draw, 30000);
+          }
           function mountMorph(w) {
             if (!w) return;
             try {
@@ -128,9 +189,9 @@
               if (!api) throw 0; var sb = w.querySelector("#sfx-btn"); if (sb) sb.remove(); var cv = api.canvas || w.querySelector("canvas"); if (cv) { cv.style.margin = "0 auto"; cv.style.display = "block"; cv.style.maxWidth = "100%"; w.insertBefore(cv, hint); }
             } catch (e) { try { var q2 = qrcode(0, "M"); q2.addData(location.origin + location.pathname.replace(/[^/]*$/, "")); q2.make(); w.insertAdjacentHTML("afterbegin", q2.createSvgTag({ cellSize: 6, margin: 2 })); w.querySelector("#tc-morph-hint").textContent = "掃這個就能進來"; } catch (e2) { w.style.display = "none"; } }
           }
-          function afterCode() { if (NEEDNICK && !nickGet()) show(false); else done(); }
-          if (SESS === "test" && q.get("qr") !== "1") return afterCode();
-          if (q.get("qr") === "1") { DBSESS = dbSess(""); return show(true); }
+          function afterCode() { if (NEEDNICK && !nickGet()) show(false); else { roster(myG(), true); done(); } }
+          if (QRMODE) return projector();
+          if (SESS === "test") return afterCode();
           if (c) tryCode(c, afterCode, function () { try { localStorage.removeItem(CODEKEY); } catch (e) {} show(true); }); else show(true);
         }
       });
@@ -138,12 +199,21 @@
     watch: function (f) { subs.push(f); f(mem); },
     all: function () { return mem; },
     saveGroup: function (g, doc) {
-      var d = clone(doc); mem.groups[g] = d; lsSet(); fire();
+      var prev = mem.groups[g] || {}, d = clone(doc); mem.groups[g] = d; lsSet(); fire();
+      try {
+        if (db) {
+          if (myG() !== Number(g)) { setMyG(g); roster(g, true); logEv("group", g); } else roster(g);
+          var ps = Number(prev.step) || 1, ns = Number(d.step) || 1;
+          if (ps < 2 && ns >= 2) logEv("step2", g); if (ps < 3 && ns >= 3) logEv("step3", g);
+          if (!prev.posted && d.posted) logEv("post", g);
+          var pw = prev.chg && prev.chg.what, nw = d.chg && d.chg.what; if (nw && nw !== pw) logEv("fix", g);
+        }
+      } catch (e) {}
       var r = ref("groups/" + g), d2 = clone(d); delete d2.reacts; if (r && d2.kind) { delete d2.who; r.update(d2).then(function () { var nk = nickGet(); if (nk) ref("groups/" + g + "/who/" + devId()).set(nk).catch(function () {}); }).catch(function () {}); } /* 還沒挑樣子時資料庫不收，先只存這台 */
     },
     react: function (toG, fromG, r) {
       var d = mem.groups[toG]; if (!d) return; d.reacts = d.reacts || {}; d.reacts[fromG] = r; lsSet(); fire();
-      var rf = ref("groups/" + toG + "/reacts/" + fromG); if (rf) rf.set(r).catch(function () {});
+      var rf = ref("groups/" + toG + "/reacts/" + fromG); if (rf) { rf.set(r).catch(function () {}); logEv("react", fromG, toG); }
     },
     login: function (cb) { if (!db || !firebase.auth) return cb(null, "還沒連上"); firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(function (r) { cb(r.user.email); }).catch(function (e) { cb(null, e.code || "登入失敗"); }); },
     who: function (cb) { if (db && firebase.auth) firebase.auth().onAuthStateChanged(function (u) { cb(u ? u.email : ""); }); },
