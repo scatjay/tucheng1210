@@ -4,62 +4,343 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
-<title>紙本版1206</title>
+<title>紙本版1209</title>
 <style>
-:root{--ink:#1d2a2e;--brick:#b43c26;--line:#b8a98a;--sea:#1d6f7a;--sun:#e0a633;--paper:#fffdf6}
+:root{--ink:#1d2a2e;--brick:#b43c26;--line:#9d9078;--sea:#1d6f7a;--sun:#e0a633;--paper:#fffdf6;--mute:#566468;--tint:#f1ece0;--tint2:#e4ddcb}
 *{box-sizing:border-box}
-body{margin:0;background:#ddd;font:13.5px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink)}
-.sheet{width:210mm;min-height:290mm;page-break-after:always;margin:12px auto;background:var(--paper);padding:9mm 11mm 8mm;border:1px solid #bbb;display:flex;flex-direction:column;gap:3.5mm}
-h1{margin:0;font-family:"Noto Serif TC","PMingLiU",serif;font-size:24px;color:var(--brick);display:flex;justify-content:space-between;align-items:baseline}
-h1 small{font:14px system-ui;color:var(--ink)}
-.step{border:2px solid var(--ink);border-radius:8px;padding:2.5mm 4mm;display:flex;flex-direction:column;gap:1.5mm}
-.step>b{font-family:"Noto Serif TC","PMingLiU",serif;font-size:15.5px}
-.step>b i{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--brick);color:#fff;text-align:center;font-style:normal;line-height:26px;margin-right:6px}
-.kinds{display:flex;flex-direction:column;gap:1.5mm}.fr{display:flex;gap:4mm;align-items:center;flex-wrap:wrap}.fr b{min-width:34mm;color:var(--sea)}
-.kinds span{display:flex;gap:6px;align-items:center}
-.kinds .bx{width:16px;height:16px;border:2px solid var(--ink);border-radius:3px;flex:none}
-.kinds em{font-style:normal;color:#566468;font-size:12px}
-.ln{border-bottom:1.5px solid var(--line);min-height:7.5mm;display:flex;align-items:flex-end;color:#566468;font-size:12px}
-.two{display:grid;grid-template-columns:2fr 1fr;gap:4mm}
-.aud{display:flex;gap:6mm;flex-wrap:wrap}
-.chk{display:flex;gap:6px;align-items:center}
-.chk .bx{width:16px;height:16px;border:2px solid var(--ink);border-radius:3px}
-.box{border:2px dashed var(--line);border-radius:6px;min-height:34mm;display:flex;align-items:center;justify-content:center;color:#889;font-size:13px}
-.note{font-size:12px;color:#566468}
-.btn{margin:8px auto;display:block;font:inherit;padding:8px 18px;border-radius:10px;border:2px solid var(--brick);background:var(--brick);color:#fff;cursor:pointer}
-@media print{body{background:#fff}.sheet{margin:0;border:0;width:auto;min-height:auto}.btn,.np{display:none}}
+body{margin:0;background:#ddd;font:12.5px/1.45 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink)}
+svg.ic{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.sheet{width:210mm;height:296.4mm;margin:12px auto;background:var(--paper);padding:8mm 10mm 7mm;border:1px solid #bbb;display:flex;flex-direction:column;gap:3mm;overflow:hidden;position:relative}
+h1{margin:0;font-family:"Noto Serif TC","PMingLiU",serif;font-size:25px;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:6mm;line-height:1.1}
+h1 .t{display:flex;align-items:center;gap:2.5mm}
+h1 .t b{background:var(--ink);color:#fff;border-radius:6px;padding:1mm 3mm;font-size:23px}
+h1 .id{font:12.5px system-ui,"Microsoft JhengHei";display:flex;gap:4mm;align-items:flex-end;font-weight:400}
+h1 .id span{display:flex;align-items:flex-end;gap:1mm}
+h1 .id i{display:inline-block;border-bottom:1.5px solid var(--ink);height:5.5mm}
+h1 .pg{font-size:11px;color:var(--mute)}
+.tl{display:grid;grid-template-columns:12mm 1fr 5mm 1fr 5mm 1fr 12mm;align-items:stretch;gap:0}
+.flag{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;gap:1mm;text-align:center;line-height:1.2}
+.arr{display:flex;align-items:center;justify-content:center}.arr svg{width:5mm;height:8mm}
+.gate{border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.gate .gh{background:var(--ink);color:#fff;display:flex;align-items:center;gap:2mm;padding:1.2mm 2.5mm}
+.gate .gh i{width:7mm;height:7mm;border-radius:50%;background:#fff;color:var(--ink);font:700 14px/7mm "Noto Serif TC",serif;text-align:center;font-style:normal}
+.gate .gh b{font:700 17px "Noto Serif TC",serif}
+.gate .gh em{margin-left:auto;font-style:normal;font-weight:700;font-size:14px}
+.gate p{margin:0;padding:1.5mm 2.5mm;font-size:11px;line-height:1.4}
+.tbar{display:grid;grid-template-columns:30fr 35fr 25fr;height:6mm;border:2px solid var(--ink);border-radius:5px;overflow:hidden;margin:1.2mm 12mm 0 12mm;font-size:10.5px;font-weight:700}
+.tbar div{display:flex;align-items:center;justify-content:center}
+.tbar .a{background:var(--ink);color:#fff}.tbar .b{background:#8c999c;color:#fff}.tbar .c{background:var(--tint2);color:var(--ink)}
+.sec{display:flex;align-items:center;gap:2mm;font:700 14.5px "Noto Serif TC",serif}
+.sec i{width:7mm;height:7mm;border-radius:50%;background:var(--ink);color:#fff;font:700 14px/7mm "Noto Serif TC",serif;text-align:center;font-style:normal;flex:none}
+.sec small{font:400 11px "Noto Sans TC",system-ui;color:var(--mute);margin-left:2mm}
+.kinds{display:flex;flex-direction:column;gap:2mm}
+.rowf{display:grid;grid-template-columns:24mm 1fr 1fr;gap:2.2mm}
+.fam{background:var(--ink);color:#fff;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:12.5px;line-height:1.25;padding:1mm 1.5mm;gap:.8mm}
+.fam small{font-size:10px;font-weight:400;opacity:.9}
+.fam b{background:#fff;color:var(--ink);border-radius:50%;width:6mm;height:6mm;font-size:11.5px;line-height:6mm}
+.kc{border:2px solid var(--ink);border-radius:8px;display:flex;gap:2.5mm;align-items:center;padding:1mm 2.5mm;background:#fff;position:relative}
+.kc .pic{flex:none;width:13.5mm;height:13.5mm;background:var(--tint);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.kc .pic svg{width:10mm;height:10mm}
+.kc .tx{display:flex;flex-direction:column;gap:.5mm;min-width:0;flex:1}
+.kc .nm{font:700 14px "Noto Serif TC",serif;display:flex;align-items:center;gap:1.5mm}
+.kc .nm em{font:700 10px system-ui;font-style:normal;border:1.5px solid var(--ink);border-radius:20px;padding:0 1.8mm;margin-left:auto;white-space:nowrap}
+.kc .fit{font-size:10.8px;line-height:1.35;color:var(--mute)}.kc .fit b{color:var(--ink)}
+.bx{display:inline-block;width:5mm;height:5mm;border:2px solid var(--ink);border-radius:3px;flex:none;background:#fff}
+.kc.tip{border-style:dashed;border-color:var(--line);background:transparent;font-size:11px;color:var(--mute);line-height:1.5;display:block;grid-column:span 1}
+.kc.tip b{color:var(--ink)}
+.step{border:2px solid var(--ink);border-radius:9px;background:#fff;padding:2mm 3.5mm 2.5mm;display:flex;flex-direction:column;gap:1.8mm}
+.ln{border-bottom:1.5px solid var(--line);min-height:7.5mm;display:flex;align-items:flex-end;color:var(--mute);font-size:11px;gap:2mm}
+.ln b{color:var(--ink);font-size:11.5px;white-space:nowrap}
+.cap{font-size:11px;color:var(--mute)}
+.q3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5mm}
+.qc{border:1.5px solid var(--line);border-radius:7px;padding:1.5mm 2.5mm;display:flex;flex-direction:column;gap:1mm;background:var(--paper)}
+.qc b{font-size:12px}
+.qc .yn{display:flex;gap:3mm;font-size:11px;align-items:center;color:var(--mute)}.qc .yn span{display:flex;gap:1.2mm;align-items:center}.qc .yn .bx{width:4mm;height:4mm}
+.three{display:grid;grid-template-columns:1fr;gap:2.5mm}
+.tcard{border:2px solid var(--ink);border-radius:9px;background:#fff;overflow:hidden}
+.tcard .th{background:var(--tint2);border-bottom:2px solid var(--ink);padding:1mm 3mm;font-weight:700;display:flex;align-items:center;gap:2mm;font-size:12.5px}
+.tcard .th svg{width:6mm;height:6mm}
+.tcard .th small{font-weight:400;color:var(--mute);font-size:10.5px}
+.tcard .tb{padding:1.5mm 3mm 2mm}
+.sentence{border:2.5px solid var(--ink);border-radius:10px;min-height:20mm;padding:2mm 3mm 1mm;position:relative;background:var(--paper)}
+.sentence .qm{position:absolute;left:2.5mm;top:1mm;font:700 30px/1 "Noto Serif TC",serif;color:var(--line)}
+.sentence .ln{margin-left:9mm;min-height:11mm}
+.pts{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5mm}
+.pt{border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.pt .ph{background:var(--ink);color:#fff;font-weight:700;padding:.8mm 2.5mm;display:flex;gap:2mm;align-items:center;font-size:12px}
+.pt .ph i{width:5mm;height:5mm;background:#fff;color:var(--ink);border-radius:50%;text-align:center;line-height:5mm;font-style:normal;font-size:11px}
+.pt .pb{padding:1mm 2.5mm 1.5mm;display:flex;flex-direction:column;gap:.3mm}
+.pt .ln{min-height:10mm}
+.pt .src{border-top:2px dashed var(--ink);margin-top:.5mm;padding:1.2mm 2.5mm 1.5mm;background:var(--tint);display:flex;flex-direction:column}
+.pt .src b{display:flex;align-items:center;gap:1.2mm;font-size:11px}.pt .src svg{width:4.5mm;height:4.5mm}
+.pt .src span.h{font-size:9.5px;color:var(--mute);line-height:1.3}
+.aud{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm}
+.au{border:2px solid var(--ink);border-radius:8px;display:flex;align-items:center;gap:1.5mm;padding:1mm 2mm;background:#fff;font-weight:700;font-size:11.5px}
+.au svg{width:9mm;height:9mm;flex:none}
+.au .bx{margin-left:auto}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm}
+.unsure{border:2px dashed var(--ink);border-radius:9px;padding:1.5mm 3mm;display:flex;gap:2.5mm;align-items:flex-start;background:var(--paper)}
+.unsure .qb{flex:none;width:9mm;height:9mm;border-radius:50%;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font:700 18px "Noto Serif TC",serif;margin-top:1mm}
+.chips{display:flex;gap:2.5mm;padding:.8mm 0;align-items:center;flex-wrap:wrap}
+.chips>b{width:24mm;font-size:11.5px;flex:none}
+.chip{display:flex;align-items:center;gap:1.2mm;border:1.5px solid var(--ink);border-radius:20px;padding:.3mm 2.6mm .3mm 1.5mm;font-size:11px;background:#fff}
+.chip .bx{width:3.8mm;height:3.8mm;border-width:1.7px}
+.drafts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.5mm}
+.dp{border:2px solid var(--ink);border-radius:9px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.dp .dh{background:var(--tint2);border-bottom:2px solid var(--ink);padding:1mm 2.5mm;display:flex;gap:1.8mm;align-items:center;font-weight:700;font-size:12px;line-height:1.2}
+.dp .dh svg{width:6.5mm;height:6.5mm;flex:none}
+.dp .dh small{display:block;font-weight:400;font-size:9.5px;color:var(--mute)}
+.dp .db{padding:1.8mm 2.2mm;display:flex;flex-direction:column;gap:1.8mm;flex:1}
+.fr{border:2px dashed var(--ink);background:var(--paper);border-radius:3px;position:relative}
+.fr em{position:absolute;left:1mm;top:.5mm;font-style:normal;font-weight:700;color:var(--ink);font-size:10px}
+.scene{display:flex;flex-direction:column;gap:.8mm}
+.scene .fr{height:33mm}
+.scene .ln{min-height:6.3mm;font-size:10px}
+.sec4{display:grid;grid-template-columns:1fr 1fr;gap:2mm}
+.sec4 .scene .fr{height:42mm}.sec4 .scene .ln{min-height:6.5mm}
+.mapbox{border:2px dashed var(--ink);border-radius:6px;background:var(--paper);height:88mm}
+.mapbox svg{width:100%;height:100%;display:block}
+.dnote{font-size:10.5px;color:var(--mute);line-height:1.4}
+.log{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm}
+.lg{display:flex;gap:2mm;align-items:center;border:1.5px solid var(--line);border-radius:8px;padding:1mm 2.5mm;background:var(--paper)}
+.lg>i{flex:none;width:6mm;height:6mm;border-radius:50%;background:var(--ink);color:#fff;font:700 12px/6mm system-ui;text-align:center;font-style:normal}
+.lg>div{flex:1;display:flex;flex-direction:column}.lg .ln{min-height:6.5mm}
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5mm}
+.ck{border:2px solid var(--ink);border-radius:9px;padding:1.5mm 2.5mm;display:flex;align-items:center;gap:2.2mm;font-weight:700;font-size:12px;background:#fff;line-height:1.3}
+.ck svg{width:8mm;height:8mm;flex:none}
+.ck .bx{width:7mm;height:7mm;margin-left:auto;border-width:2.5px;border-radius:5px}
+.fb{display:grid;grid-template-columns:1.25fr 1fr;gap:2.5mm;align-items:stretch}
+.bub{border:2px solid var(--ink);border-radius:12px 12px 12px 2px;padding:1.5mm 3mm;display:flex;flex-direction:column;background:#fff}
+.bub b{font-size:11.5px;display:flex;align-items:center;gap:1.5mm}.bub b svg{width:5.5mm;height:5.5mm}
+.ba{display:grid;grid-template-columns:1fr 6mm 1fr;gap:1mm;align-items:center}
+.ba .bb{border:1.5px solid var(--line);border-radius:7px;padding:1mm 2mm;background:var(--paper);display:flex;flex-direction:column}
+.ba .bb small{font-weight:700;color:var(--ink);font-size:10.5px}.ba .bb .ln{min-height:6.3mm}
+.ba svg{width:6mm;height:6mm}
+.stage{border:2px solid var(--ink);border-radius:9px;background:#fff;padding:1.5mm 3mm;display:grid;grid-template-columns:12mm 1fr 1fr 1fr;gap:2.5mm;align-items:center}
+.stage .clock{width:11mm;height:11mm}
+.stage .ln{min-height:7mm}
+.bg3{display:grid;grid-template-columns:4fr 4fr 5fr;gap:2.5mm}
+.bgp{border:2px solid var(--ink);border-radius:9px;background:#fff;overflow:hidden}
+.bgp .bh{background:var(--ink);color:#fff;font-weight:700;padding:.8mm 2.5mm;font-size:11.5px;display:flex;gap:1.5mm;align-items:center}
+.bgp .bh i{width:4.8mm;height:4.8mm;background:#fff;color:var(--ink);border-radius:50%;text-align:center;line-height:4.8mm;font-style:normal;font-size:10.5px}
+.bgl{display:grid;grid-template-columns:1fr;padding:.8mm 1.5mm 1mm;gap:.2mm}
+.bgp.w2 .bgl{grid-template-columns:1fr 1fr;column-gap:2mm}
+.bd{display:flex;align-items:center;gap:1.5mm;padding:.6mm 0}
+.bd .ico{flex:none;width:7.5mm;height:7.5mm;border:2px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--tint)}
+.bd .ico svg{width:5mm;height:5mm}
+.bd .t{display:flex;flex-direction:column;line-height:1.2;min-width:0;flex:1}.bd .t b{font-size:11px}.bd .t span{font-size:9px;color:var(--mute)}
+.bd .bx{width:4.2mm;height:4.2mm;border-radius:50%}
+.note{font-size:10.5px;color:var(--mute);display:flex;gap:2mm;align-items:center;justify-content:space-between}
+.btn{margin:8px auto;display:block;font:inherit;font-size:14px;padding:8px 18px;border-radius:10px;border:2px solid var(--brick);background:var(--brick);color:#fff;cursor:pointer}
 @page{size:A4;margin:0}
+@media print{
+ html,body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sheet{margin:0;border:0;page-break-after:always;break-after:page}
+ .sheet:last-of-type{page-break-after:auto;break-after:auto}
+ .btn,.np{display:none}
+}
 </style>
 </head>
 <body>
-<button class="btn" type="button" id="pr">印出來（A4 兩張）</button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-video" viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="26" rx="4"/><path d="M20 16l11 6-11 6z"/><path d="M14 42h20"/></symbol>
+<symbol id="i-voice" viewBox="0 0 48 48"><rect x="18" y="5" width="12" height="22" rx="6"/><path d="M11 22a13 13 0 0 0 26 0M24 35v8M17 43h14M5 14v8M43 14v8"/></symbol>
+<symbol id="i-info" viewBox="0 0 48 48"><rect x="8" y="4" width="32" height="40" rx="3"/><path d="M14 12h20"/><rect x="14" y="26" width="5" height="11"/><rect x="22" y="19" width="5" height="18"/><rect x="30" y="23" width="5" height="14"/></symbol>
+<symbol id="i-book" viewBox="0 0 48 48"><path d="M24 12c-5-4-12-4-18-2v28c6-2 13-2 18 2 5-4 12-4 18-2V10c-6-2-13-2-18 2zM24 12v28"/></symbol>
+<symbol id="i-map" viewBox="0 0 48 48"><path d="M24 4c-6 0-10 4.5-10 10 0 7 10 17 10 17s10-10 10-17c0-5.5-4-10-10-10z"/><circle cx="24" cy="14" r="3.5"/><path d="M6 43c8-5 12 1 20-3s10 2 16-1" stroke-dasharray="3 3.5"/></symbol>
+<symbol id="i-expo" viewBox="0 0 48 48"><rect x="4" y="6" width="25" height="19" rx="1.5"/><path d="M8 21l6-7 4 4 3-3 4 6"/><circle cx="38" cy="15" r="4"/><rect x="32" y="22" width="12" height="6"/><path d="M34 28v14M42 28v14M30 42h16"/></symbol>
+<symbol id="i-slide" viewBox="0 0 48 48"><path d="M5 26h38"/><circle cx="19" cy="26" r="6" fill="#fffdf6"/><path d="M13 9l-6 6 6 6M35 9l6 6-6 6M5 38v5M24 38v5M43 38v5"/></symbol>
+<symbol id="i-pick" viewBox="0 0 48 48"><path d="M24 40V28M24 28L10 14M24 28V12M24 28L38 14"/><circle cx="10" cy="10" r="4.5"/><circle cx="24" cy="7" r="4.5"/><circle cx="38" cy="10" r="4.5"/><circle cx="24" cy="42" r="3"/></symbol>
+<symbol id="i-letter" viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="28" rx="3"/><path d="M6 12l18 14L42 12"/></symbol>
+<symbol id="p-peer" viewBox="0 0 40 40"><circle cx="13" cy="13" r="5"/><circle cx="27" cy="13" r="5"/><path d="M3 35c0-7 4-11 10-11s10 4 10 11M17 35c0-7 4-11 10-11s10 4 10 11"/></symbol>
+<symbol id="p-family" viewBox="0 0 40 40"><circle cx="14" cy="11" r="5"/><path d="M4 35c0-8 4-13 10-13s10 5 10 13"/><circle cx="31" cy="21" r="4"/><path d="M25 35c0-5 3-9 6-9s6 4 6 9"/></symbol>
+<symbol id="p-town" viewBox="0 0 40 40"><path d="M3 20l11-9 11 9v15H3z"/><path d="M9 35V26h8v9"/><circle cx="32" cy="15" r="4"/><path d="M26 35c0-6 3-10 6-10s6 4 6 10"/></symbol>
+<symbol id="p-who" viewBox="0 0 40 40"><circle cx="15" cy="13" r="5"/><path d="M5 35c0-8 4-12 10-12s10 4 10 12"/><path d="M29 10c0-4 7-4 7 0 0 3-4 3-4 7M32 22v1"/></symbol>
+<symbol id="i-quote" viewBox="0 0 48 48"><path d="M8 10h32v22H22l-8 8v-8H8z"/><path d="M15 18h18M15 25h10"/></symbol>
+<symbol id="i-find" viewBox="0 0 48 48"><circle cx="21" cy="21" r="12"/><path d="M30 30l12 12"/></symbol>
+<symbol id="i-flag" viewBox="0 0 48 48"><path d="M12 6v38M12 8h26l-6 8 6 8H12"/></symbol>
+<symbol id="i-chev" viewBox="0 0 20 32"><path d="M4 4l12 12L4 28"/></symbol>
+<symbol id="i-clock" viewBox="0 0 48 48"><circle cx="24" cy="26" r="16"/><path d="M24 15v11l7 5M18 5h12"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h16M13 6l6 6-6 6"/></symbol>
+<symbol id="i-ear" viewBox="0 0 48 48"><path d="M17 38c-3 0-5-2-5-5 0-4 6-5 6-10 0-6 4-11 10-11s10 5 10 11c0 8-6 8-6 14M23 38c0 3 3 5 6 5"/></symbol>
+<symbol id="b-look" viewBox="0 0 48 48"><path d="M4 24c6-10 14-14 20-14s14 4 20 14c-6 10-14 14-20 14S10 34 4 24z"/><circle cx="24" cy="24" r="6"/></symbol>
+<symbol id="b-three" viewBox="0 0 48 48"><path d="M10 12h28M10 24h28M10 36h28"/></symbol>
+<symbol id="b-honest" viewBox="0 0 48 48"><path d="M16 17c0-9 16-9 16 0 0 6-8 6-8 12M24 38v2"/></symbol>
+<symbol id="b-first" viewBox="0 0 48 48"><path d="M24 42V24M24 28c-10 0-14-6-14-14 10 0 14 6 14 14zM24 24c0-8 4-12 14-12 0 8-4 12-14 12z"/></symbol>
+<symbol id="b-mine" viewBox="0 0 48 48"><path d="M8 40l2-9L33 8l7 7-23 23zM29 12l7 7"/></symbol>
+<symbol id="b-hack" viewBox="0 0 48 48"><path d="M10 22a14 14 0 0 1 24-8M38 8v8h-8M38 26a14 14 0 0 1-24 8M10 40v-8h8"/></symbol>
+<symbol id="b-hand" viewBox="0 0 48 48"><path d="M14 26V12a3 3 0 0 1 6 0v10M20 22V8a3 3 0 0 1 6 0v14M26 22V12a3 3 0 0 1 6 0v18c0 8-5 13-11 13-5 0-8-3-11-8l-5-9a3 3 0 0 1 5-3l4 5"/></symbol>
+<symbol id="b-gate" viewBox="0 0 48 48"><rect x="15" y="4" width="18" height="40" rx="7"/><circle cx="24" cy="14" r="3"/><circle cx="24" cy="24" r="3"/><circle cx="24" cy="34" r="3"/></symbol>
+<symbol id="b-post" viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="28" rx="2"/><path d="M11 31l9-10 6 6 4-4 7 8M24 36v7"/></symbol>
+</defs></svg>
+
+<button class="btn" type="button" id="pr">印出來（A4 三張）</button>
 <p class="np" style="text-align:center;font-size:14px"><a href="index.html">回學生頁</a></p>
+
+<!-- 第 1 頁：關卡地圖＋挑樣子 -->
 <section class="sheet">
-  <h1>海報變作品 <small>第 ____ 組　紙本版 1／2</small></h1>
-  <div class="step"><b><i>1</i>想（30 分）：挑一種樣子（圈起來）</b>
-    <div class="kinds">
-      <div class="fr"><b>說給人聽</b><span><i class="bx"></i>一分鐘短片 <em>15分</em></span><span><i class="bx"></i>聲音故事 <em>12分</em></span></div>
-      <div class="fr"><b>畫給人看</b><span><i class="bx"></i>一張圖看懂 <em>10分</em></span><span><i class="bx"></i>小繪本 <em>12分</em></span></div>
-      <div class="fr"><b>讓人走一趟</b><span><i class="bx"></i>地圖導覽 <em>12分</em></span><span><i class="bx"></i>小展覽 <em>10分</em></span></div>
-      <div class="fr"><b>讓人想一想、動一下</b><span><i class="bx"></i>拉一拉比比看 <em>8分</em></span><span><i class="bx"></i>做選擇 <em>像遊戲</em></span></div>
-      <div class="fr"><b>寫給管這件事的人</b><span><i class="bx"></i>一封信 <em>8分</em></span></div>
+  <h1><span class="t"><b>海報變作品</b><span class="pg">紙本版 1／3</span></span>
+    <span class="id"><span>第 <i style="width:14mm"></i> 組</span><span>暱稱 <i style="width:40mm"></i></span></span></h1>
+
+  <div>
+  <div class="tl">
+    <div class="flag"><svg class="ic" style="width:9mm;height:9mm"><use href="#i-flag"/></svg>海報<br>做好了</div>
+    <div class="gate"><div class="gh"><i>1</i><b>構想</b><em>30 分</em></div><p>挑樣子，整理材料：搬三樣東西過來，寫下一件還不確定的事。</p></div>
+    <div class="arr"><svg class="ic" viewBox="0 0 20 32" style="stroke-width:4"><use href="#i-chev"/></svg></div>
+    <div class="gate"><div class="gh"><i>2</i><b>製作</b><em>35 分</em></div><p>做出第一版，再改一版，記下改了什麼、差在哪。</p></div>
+    <div class="arr"><svg class="ic" viewBox="0 0 20 32" style="stroke-width:4"><use href="#i-chev"/></svg></div>
+    <div class="gate"><div class="gh"><i>3</i><b>發表</b><em>25 分</em></div><p>檢查打勾、上牆、互看給回饋、照回饋改一處、一分鐘上台。</p></div>
+    <div class="flag"><svg class="ic" style="width:9mm;height:9mm"><use href="#b-post"/></svg>作品上牆<br>共 90 分</div>
+  </div>
+  <div class="tbar"><div class="a">構想 30</div><div class="b">製作 35</div><div class="c">發表 25</div></div>
+  </div>
+
+  <div class="sec"><i>1</i>構想：先挑一種樣子<small>在方格打勾，也可以圈起來。九種分五條路線。</small></div>
+  <div class="kinds">
+    <div class="rowf"><div class="fam"><b>1</b>說給人聽<small>耳朵＋眼睛</small></div>
+      <div class="kc"><div class="pic"><svg class="ic"><use href="#i-video"/></svg></div><div class="tx"><div class="nm">一分鐘短片<em>15 分</em></div><div class="fit"><b>適合「來龍去脈」</b><br>一件事怎麼一步步發生</div></div><i class="bx"></i></div>
+      <div class="kc"><div class="pic"><svg class="ic"><use href="#i-voice"/></svg></div><div class="tx"><div class="nm">聲音故事<em>12 分</em></div><div class="fit"><b>適合「說法不同」</b><br>不同的人怎麼說同一件事</div></div><i class="bx"></i></div></div>
+    <div class="rowf"><div class="fam"><b>2</b>畫給人看<small>一眼看懂</small></div>
+      <div class="kc"><div class="pic"><svg class="ic"><use href="#i-info"/></svg></div><div class="tx"><div class="nm">一張圖看懂<em>10 分</em></div><div class="fit"><b>適合「幾個重點」</b><br>重點不多，想讓人一眼懂</div></div><i class="bx"></i></div>
+      <div class="kc"><div class="pic"><svg class="ic"><use href="#i-book"/></svg></div><div class="tx"><div class="nm">小繪本<em>12 分</em></div><div class="fit"><b>適合「慢慢發生」</b><br>有先後，一頁一個畫面</div></div><i class="bx"></i></div></div>
+    <div class="rowf"><div class="fam"><b>3</b>讓人走一趟<small>一站一站</small></div>
+      <div class="kc"><div class="pic"><svg class="ic"><use href="#i-map"/></svg></div><div class="tx"><div class="nm">地圖導覽<em>12 分</em></div><div class="fit"><b>適合「有地點」</b><br>事情發生在不同的地方</div></div><i class="bx"></i></div>
+      <div class="kc"><div class="pic"><svg class="ic"><use href="#i-expo"/></svg></div><div class="tx"><div class="nm">小展覽<em>10 分</em></div><div class="fit"><b>適合「有東西」</b><br>有照片、老東西可以擺出來</div></div><i class="bx"></i></div></div>
+    <div class="rowf"><div class="fam"><b>4</b>讓人想一想<small>動一下手</small></div>
+      <div class="kc"><div class="pic"><svg class="ic"><use href="#i-slide"/></svg></div><div class="tx"><div class="nm">拉一拉比比看<em>8 分</em></div><div class="fit"><b>適合「兩種說法」</b><br>兩邊都講得通，讓人自己拉</div></div><i class="bx"></i></div>
+      <div class="kc"><div class="pic"><svg class="ic"><use href="#i-pick"/></svg></div><div class="tx"><div class="nm">做選擇<em>10 分</em></div><div class="fit"><b>適合「要做決定」</b><br>選一個，看到後果（像遊戲）</div></div><i class="bx"></i></div></div>
+    <div class="rowf"><div class="fam"><b>5</b>倡議信<small>想改變什麼</small></div>
+      <div class="kc"><div class="pic"><svg class="ic"><use href="#i-letter"/></svg></div><div class="tx"><div class="nm">倡議信<em>8 分</em></div><div class="fit"><b>適合「想改變」</b><br>一封一頁的信：想請對方做什麼</div></div><i class="bx"></i></div>
+      <div class="kc tip"><b>還在猜？看你的海報：</b><br>有先後 → 短片、繪本　有地點 → 地圖<br>有兩種說法 → 拉一拉　想改變 → 一封信</div></div>
+  </div>
+  <div style="display:flex;gap:4mm;align-items:center;font-size:12px;border:2px solid var(--ink);border-radius:9px;padding:1.5mm 3mm;background:#fff"><b>我們選了：</b><span style="flex:1;border-bottom:1.5px solid var(--line);height:6mm"></span><b>因為：</b><span style="flex:2;border-bottom:1.5px solid var(--line);height:6mm"></span></div>
+
+  <div class="step">
+    <div class="sec"><i>?</i>先問自己的海報：組員扮第一次聽到的人，問三個問題</div>
+    <div class="q3">
+      <div class="qc"><b>問題 1</b><div class="ln"></div><div class="ln"></div><div class="yn"><span>答得出來嗎</span><span><i class="bx"></i>可以</span><span><i class="bx"></i>卡住</span></div></div>
+      <div class="qc"><b>問題 2</b><div class="ln"></div><div class="ln"></div><div class="yn"><span>答得出來嗎</span><span><i class="bx"></i>可以</span><span><i class="bx"></i>卡住</span></div></div>
+      <div class="qc"><b>問題 3</b><div class="ln"></div><div class="ln"></div><div class="yn"><span>答得出來嗎</span><span><i class="bx"></i>可以</span><span><i class="bx"></i>卡住</span></div></div>
     </div>
   </div>
-  <div class="step"><b>問自己的海報：組員扮第一次聽到的人，問三個問題</b><div class="two"><div class="ln">問題 1</div><div class="ln">答得出來嗎</div></div><div class="two"><div class="ln">問題 2</div><div class="ln">答得出來嗎</div></div><div class="two"><div class="ln">問題 3</div><div class="ln">答得出來嗎</div></div></div>
-  <div class="step"><b>搬三樣東西過來</b><span>最想讓人記得的一句</span><div class="ln"></div><span>重點與出處（至少 1 個；找不到寫「還不確定」）</span><div class="two"><div class="ln">重點 1</div><div class="ln">出處</div></div><div class="two"><div class="ln">重點 2</div><div class="ln">出處</div></div><div class="two"><div class="ln">重點 3</div><div class="ln">出處</div></div><span>給誰看</span><div class="aud"><span class="chk"><i class="bx"></i>同學</span><span class="chk"><i class="bx"></i>家人</span><span class="chk"><i class="bx"></i>社區的人</span><span class="chk"><i class="bx"></i>不認識的人</span></div><div class="ln">還不確定的一件事</div></div>
+  <div class="sec"><i>★</i>成就（做到就塗黑圓圈）<small>最後拍一張照，就能放上作品牆。</small></div>
+  <div class="bg3">
+    <div class="bgp"><div class="bh"><i>1</i>構想</div><div class="bgl">
+      <div class="bd"><span class="ico"><svg class="ic"><use href="#b-look"/></svg></span><span class="t"><b>逛樣子</b><span>看過 3 種樣子</span></span><i class="bx"></i></div>
+      <div class="bd"><span class="ico"><svg class="ic"><use href="#b-three"/></svg></span><span class="t"><b>三樣到齊</b><span>一句話、重點、給誰看</span></span><i class="bx"></i></div>
+      <div class="bd"><span class="ico"><svg class="ic"><use href="#i-find"/></svg></span><span class="t"><b>出處偵探</b><span>三個重點都有出處</span></span><i class="bx"></i></div>
+      <div class="bd"><span class="ico"><svg class="ic"><use href="#b-honest"/></svg></span><span class="t"><b>敢說不確定</b><span>寫下還不確定的事</span></span><i class="bx"></i></div></div></div>
+    <div class="bgp"><div class="bh"><i>2</i>製作</div><div class="bgl">
+      <div class="bd"><span class="ico"><svg class="ic"><use href="#b-first"/></svg></span><span class="t"><b>第一版</b><span>畫出第一版</span></span><i class="bx"></i></div>
+      <div class="bd"><span class="ico"><svg class="ic"><use href="#b-mine"/></svg></span><span class="t"><b>自己下指令</b><span>設計要求四件事都寫</span></span><i class="bx"></i></div>
+      <div class="bd"><span class="ico"><svg class="ic"><use href="#b-hack"/></svg></span><span class="t"><b>改版黑客</b><span>記下 2 次改了什麼</span></span><i class="bx"></i></div>
+      <div class="bd"><span class="ico"><svg class="ic"><use href="#b-hand"/></svg></span><span class="t"><b>手作派</b><span>畫在紙上也算</span></span><i class="bx"></i></div></div></div>
+    <div class="bgp w2"><div class="bh"><i>3</i>發表</div><div class="bgl">
+      <div class="bd"><span class="ico"><svg class="ic"><use href="#b-gate"/></svg></span><span class="t"><b>過三關</b><span>三個都打勾</span></span><i class="bx"></i></div>
+      <div class="bd"><span class="ico"><svg class="ic"><use href="#b-post"/></svg></span><span class="t"><b>上牆</b><span>拍照放上牆</span></span><i class="bx"></i></div>
+      <div class="bd"><span class="ico"><svg class="ic"><use href="#i-quote"/></svg></span><span class="t"><b>好觀眾</b><span>給別組留話</span></span><i class="bx"></i></div>
+      <div class="bd"><span class="ico"><svg class="ic"><use href="#i-ear"/></svg></span><span class="t"><b>聽進去了</b><span>照回饋改一處</span></span><i class="bx"></i></div>
+      <div class="bd"><span class="ico"><svg class="ic"><use href="#i-voice"/></svg></span><span class="t"><b>一分鐘上台</b><span>練完一次</span></span><i class="bx"></i></div></div></div>
+  </div>
+  <p class="note" style="margin:0"><span>沒有電腦或手機也能做完。</span><span>13 個成就，你拿了 ____ 個。</span></p>
 </section>
+
+<!-- 第 2 頁：搬三樣東西＋設計要求 -->
 <section class="sheet">
-  <h1>海報變作品 <small>第 ____ 組　紙本版 2／2</small></h1>
-  <div class="step"><b><i>2</i>做（35 分）：挑積木，寫成自己的設計要求</b>
-    <span>口氣</span><div class="aud"><span class="chk"><i class="bx"></i>朋友聊天</span><span class="chk"><i class="bx"></i>博物館解說</span><span class="chk"><i class="bx"></i>新聞快報</span><span class="chk"><i class="bx"></i>說給阿嬤聽</span><span class="chk"><i class="bx"></i>偵探辦案</span></div>
-    <span>長相</span><div class="aud"><span class="chk"><i class="bx"></i>舊海報</span><span class="chk"><i class="bx"></i>車站告示</span><span class="chk"><i class="bx"></i>手帳拼貼</span><span class="chk"><i class="bx"></i>極簡大字</span><span class="chk"><i class="bx"></i>夜間地圖</span></div>
-    <span>看的人做什麼</span><div class="aud"><span class="chk"><i class="bx"></i>點開</span><span class="chk"><i class="bx"></i>拉一拉</span><span class="chk"><i class="bx"></i>先猜</span><span class="chk"><i class="bx"></i>一站一站</span><span class="chk"><i class="bx"></i>留一句</span></div>
-    <div class="ln">給誰看、做什麼：</div><div class="ln">不要什麼、怎樣算好：</div>
-    <div class="box">在這裡畫第一版（短片畫三格／繪本畫四頁／地圖畫三個點／展覽畫一件展品）</div>
-    <span>改版紀錄（一次只改一個地方）</span><div class="two"><div class="ln">第 1 次我改了</div><div class="ln">結果</div></div><div class="two"><div class="ln">第 2 次我改了</div><div class="ln">結果</div></div></div>
-  <div class="step"><b><i>3</i>檢（25 分）：打勾、給隔壁組看、改一處、上台</b><div class="aud"><span class="chk"><i class="bx"></i>每個重點都有出處</span><span class="chk"><i class="bx"></i>沒有多出來的事</span><span class="chk"><i class="bx"></i>沒有假圖、假引言</span></div><div class="ln">隔壁組說的一句話</div><div class="two"><div class="ln">改前</div><div class="ln">改後</div></div><div class="ln">上台一分鐘：給誰看／最意外的一件事／請大家看哪裡</div></div>
-  <div class="step"><b>成就（做到就塗黑）</b><div class="aud"><span class="chk"><i class="bx"></i>逛樣子</span><span class="chk"><i class="bx"></i>三樣到齊</span><span class="chk"><i class="bx"></i>出處偵探</span><span class="chk"><i class="bx"></i>敢說不確定</span><span class="chk"><i class="bx"></i>第一版</span><span class="chk"><i class="bx"></i>自己下指令</span><span class="chk"><i class="bx"></i>改版黑客</span><span class="chk"><i class="bx"></i>手作派</span><span class="chk"><i class="bx"></i>過三關</span><span class="chk"><i class="bx"></i>上牆</span><span class="chk"><i class="bx"></i>好觀眾</span><span class="chk"><i class="bx"></i>聽進去了</span><span class="chk"><i class="bx"></i>一分鐘上台</span></div></div>
-  <p class="note">沒有電腦或手機也能做完。最後拍一張照，就能放上作品牆。</p>
+  <h1><span class="t"><b>海報變作品</b><span class="pg">紙本版 2／3</span></span>
+    <span class="id"><span>第 <i style="width:14mm"></i> 組</span><span>暱稱 <i style="width:40mm"></i></span></span></h1>
+
+  <div class="sec"><i>1</i>構想：整理材料，從海報搬三樣東西過來<small>少一樣就不算到齊。</small></div>
+  <div class="three">
+    <div class="tcard"><div class="th"><svg class="ic"><use href="#i-quote"/></svg>① 最想讓人記得的一句話<small>越短越好，不超過一行</small></div>
+      <div class="tb"><div class="sentence"><span class="qm">“</span><div class="ln"></div><div class="ln"></div></div></div></div>
+
+    <div class="tcard"><div class="th"><svg class="ic"><use href="#i-find"/></svg>② 三個重點，每個都附出處<small>至少 1 個；找不到出處，就寫「還不確定」</small></div>
+      <div class="tb"><div class="pts">
+        <div class="pt"><div class="ph"><i>1</i>重點</div><div class="pb"><div class="ln"></div><div class="ln"></div><div class="ln"></div></div><div class="src"><b><svg class="ic"><use href="#i-find"/></svg>出處</b><div class="ln"></div><span class="h">書名、網站、人名＋日期</span></div></div>
+        <div class="pt"><div class="ph"><i>2</i>重點</div><div class="pb"><div class="ln"></div><div class="ln"></div><div class="ln"></div></div><div class="src"><b><svg class="ic"><use href="#i-find"/></svg>出處</b><div class="ln"></div><span class="h">書名、網站、人名＋日期</span></div></div>
+        <div class="pt"><div class="ph"><i>3</i>重點</div><div class="pb"><div class="ln"></div><div class="ln"></div><div class="ln"></div></div><div class="src"><b><svg class="ic"><use href="#i-find"/></svg>出處</b><div class="ln"></div><span class="h">書名、網站、人名＋日期</span></div></div>
+      </div></div></div>
+
+    <div class="tcard"><div class="th"><svg class="ic"><use href="#p-peer"/></svg>③ 給誰看<small>勾一個最主要的</small></div>
+      <div class="tb"><div class="aud">
+        <div class="au"><svg class="ic"><use href="#p-peer"/></svg>同學<i class="bx"></i></div>
+        <div class="au"><svg class="ic"><use href="#p-family"/></svg>家人<i class="bx"></i></div>
+        <div class="au"><svg class="ic"><use href="#p-town"/></svg>社區的人<i class="bx"></i></div>
+        <div class="au"><svg class="ic"><use href="#p-who"/></svg>不認識的人<i class="bx"></i></div>
+      </div></div></div>
+
+    <div class="unsure"><span class="qb">?</span><div style="flex:1"><b style="font-size:12.5px">還不確定的一件事</b> <span class="cap">（誠實寫下來，也算做到）</span><div class="ln"></div></div></div>
+  </div>
+
+  <div class="sec" style="margin-top:1mm"><i>2</i>製作：先寫設計要求，再動手<small>挑積木，用自己的話寫。</small></div>
+  <div class="step">
+    <div class="chips"><b>口氣</b>
+      <span class="chip"><i class="bx"></i>朋友聊天</span><span class="chip"><i class="bx"></i>博物館解說</span><span class="chip"><i class="bx"></i>新聞快報</span><span class="chip"><i class="bx"></i>說給阿嬤聽</span><span class="chip"><i class="bx"></i>偵探辦案</span></div>
+    <div class="chips"><b>長相</b>
+      <span class="chip"><i class="bx"></i>舊海報</span><span class="chip"><i class="bx"></i>車站告示</span><span class="chip"><i class="bx"></i>手帳拼貼</span><span class="chip"><i class="bx"></i>極簡大字</span><span class="chip"><i class="bx"></i>夜間地圖</span></div>
+    <div class="chips"><b>看的人做什麼</b>
+      <span class="chip"><i class="bx"></i>點開</span><span class="chip"><i class="bx"></i>拉一拉</span><span class="chip"><i class="bx"></i>先猜</span><span class="chip"><i class="bx"></i>一站一站</span><span class="chip"><i class="bx"></i>留一句</span></div>
+    <div class="row2">
+      <div class="ln"><b>給誰看、做什麼：</b></div><div class="ln"><b>不要什麼：</b></div></div>
+    <div class="ln"><b>怎樣算好：</b></div>
+  </div>
+  <p class="cap" style="margin:0">下一頁有大格子。依你選的樣子，挑一種格線畫第一版。</p>
+</section>
+
+<!-- 第 3 頁：第一版草稿＋改版＋發表＋成就 -->
+<section class="sheet">
+  <h1><span class="t"><b>海報變作品</b><span class="pg">紙本版 3／3</span></span>
+    <span class="id"><span>第 <i style="width:14mm"></i> 組</span><span>暱稱 <i style="width:40mm"></i></span></span></h1>
+
+  <div class="sec"><i>2</i>製作：畫第一版（挑一種格線）<small>先畫粗的，不用漂亮。</small></div>
+  <div class="drafts">
+    <div class="dp"><div class="dh"><svg class="ic"><use href="#i-video"/></svg><span>分鏡格<small>短片、聲音故事、拉一拉、做選擇</small></span></div>
+      <div class="db">
+        <div class="scene"><div class="fr"><em>畫面 1</em></div><div class="ln">要念的話　　　　　　　　　秒</div></div>
+        <div class="scene"><div class="fr"><em>畫面 2</em></div><div class="ln">要念的話　　　　　　　　　秒</div></div>
+        <div class="scene"><div class="fr"><em>畫面 3</em></div><div class="ln">要念的話　　　　　　　　　秒</div></div>
+      </div></div>
+    <div class="dp"><div class="dh"><svg class="ic"><use href="#i-book"/></svg><span>四格繪本<small>小繪本、一張圖看懂</small></span></div>
+      <div class="db"><div class="sec4">
+        <div class="scene"><div class="fr"><em>第 1 頁</em></div><div class="ln"></div><div class="ln"></div></div>
+        <div class="scene"><div class="fr"><em>第 2 頁</em></div><div class="ln"></div><div class="ln"></div></div>
+        <div class="scene"><div class="fr"><em>第 3 頁</em></div><div class="ln"></div><div class="ln"></div></div>
+        <div class="scene"><div class="fr"><em>第 4 頁</em></div><div class="ln"></div><div class="ln"></div></div>
+      </div></div></div>
+    <div class="dp"><div class="dh"><svg class="ic"><use href="#i-map"/></svg><span>三點地圖<small>地圖導覽、小展覽</small></span></div>
+      <div class="db">
+        <div class="mapbox"><svg viewBox="0 0 100 95" preserveAspectRatio="xMidYMid meet"><g fill="none" stroke="#1d2a2e" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 74C32 50 20 38 44 34S74 40 82 18" stroke-dasharray="5 5"/>
+          <circle cx="18" cy="74" r="9" fill="#fff"/><circle cx="46" cy="34" r="9" fill="#fff"/><circle cx="82" cy="18" r="9" fill="#fff"/></g>
+          <g font-family="Noto Serif TC,serif" font-weight="700" font-size="11" text-anchor="middle" fill="#1d2a2e"><text x="18" y="78">1</text><text x="46" y="38">2</text><text x="82" y="22">3</text></g>
+          <text x="50" y="90" text-anchor="middle" font-size="7" fill="#566468" font-family="Noto Sans TC,sans-serif">在圓點旁畫出那個地點或東西</text></svg></div>
+        <div class="ln"><b>點 1</b>走到這裡看到：</div>
+        <div class="ln"><b>點 2</b>走到這裡看到：</div>
+        <div class="ln"><b>點 3</b>走到這裡看到：</div>
+      </div></div>
+  </div>
+  <p class="dnote" style="margin:0"><b>其他樣子：</b>小展覽畫一面牆、一件展品；一封信寫一句想請對方做的事＋三個理由各附出處；拉一拉畫左右兩種說法。畫完拍一張照。</p>
+
+  <div class="sec"><i>2</i>製作：改一版，一次只改一個地方<small>記下改了什麼、差在哪。</small></div>
+  <div class="log">
+    <div class="lg"><i>1</i><div><div class="ln"><b>我改了</b></div><div class="ln"><b>差在哪</b></div></div></div>
+    <div class="lg"><i>2</i><div><div class="ln"><b>我改了</b></div><div class="ln"><b>差在哪</b></div></div></div>
+  </div>
+
+  <div class="sec"><i>3</i>發表：檢查打勾、互看、改一處、上台</div>
+  <div class="checks">
+    <div class="ck"><svg class="ic"><use href="#i-find"/></svg>每個重點<br>都有出處<i class="bx"></i></div>
+    <div class="ck"><svg class="ic"><use href="#b-three"/></svg>沒有多出來<br>的事<i class="bx"></i></div>
+    <div class="ck"><svg class="ic"><use href="#b-post"/></svg>沒有假圖、<br>假引言<i class="bx"></i></div>
+  </div>
+  <div class="fb">
+    <div class="bub"><b><svg class="ic"><use href="#i-quote"/></svg>隔壁組說的一句話（也請你留一句給別組）</b><div class="ln"></div><div class="ln"></div></div>
+    <div class="ba"><div class="bb"><small>改前</small><div class="ln"></div></div><svg class="ic"><use href="#i-arrow"/></svg><div class="bb"><small>改後</small><div class="ln"></div></div></div>
+  </div>
+  <div class="stage"><svg class="ic clock"><use href="#i-clock"/></svg>
+    <div class="ln"><b>給誰看</b></div><div class="ln"><b>最意外的一件事</b></div><div class="ln"><b>請大家看哪裡</b></div></div>
+
 </section>
 <script>document.getElementById("pr").addEventListener("click",function(){try{window.print()}catch(e){}});</script>
 </body>

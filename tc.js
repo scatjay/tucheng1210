@@ -11,7 +11,7 @@
     { id: "draw", name: "畫給人看", kinds: ["info", "book"] },
     { id: "walk", name: "讓人走一趟", kinds: ["map", "expo"] },
     { id: "think", name: "讓人想一想、動一下", kinds: ["slide", "pick"] },
-    { id: "other", name: "寫給管這件事的人", kinds: ["letter"] }
+    { id: "other", name: "公眾倡議", kinds: ["letter"] }
   ];
 
   /* from＝這種樣子適合哪種海報；mins＝大約要多久；deliver＝script 表示成品是講稿／分鏡，不是網頁 */
@@ -24,7 +24,7 @@
     expo:   { name: "小展覽",       from: "有東西",   mins: 10, fam: "walk",  deliver: "page",   gem: "請做成一面牆、一件展品、一張說明卡的展覽網頁，說明卡可以印出來擺。" },
     slide:  { name: "拉一拉比比看", from: "兩種說法", mins: 8,  fam: "think", deliver: "page",   gem: "請做成一條拉桿：拉到左邊看第一種說法，拉到右邊看第二種，兩邊都要講得通。" },
     pick:   { name: "做選擇",       from: "要做決定", mins: 10, fam: "think", deliver: "page",   gem: "請做成三選一的小互動：選一個，看到那一個的內容與出處，也能看到沒選的。（這一種比較像遊戲）" },
-    letter: { name: "寫給管事的人", from: "想改變", mins: 8,  fam: "other", deliver: "page",   gem: "請做成一封一頁的信：一句想請對方做的事，三個理由各附出處，可以印出來。" }
+    letter: { name: "倡議信", from: "想改變", mins: 8,  fam: "other", deliver: "page",   gem: "請做成一封一頁的信：一句想請對方做的事，三個理由各附出處，可以印出來。" }
   };
   var ORDER = ["video", "voice", "info", "book", "map", "expo", "slide", "pick", "letter"];
   var AUD = ["同學", "家人", "社區的人", "不認識的人"];
@@ -121,7 +121,7 @@
   /* 隨機範例：這種樣子的專屬範例＋各主題資料包，避開上一個 */
   function randomSample(kind, avoid) {
     var c = [], s = SAMPLES[kind]; if (s) c.push({ line: s.line, aud: s.aud, pts: s.pts, extra: s.extra || {} });
-    (root.TC_POOL || []).forEach(function (p) { c.push({ line: p.line, aud: AUD[Math.floor(Math.random() * AUD.length)], pts: p.pts, extra: {} }); });
+    ((typeof window !== "undefined" && window.TC_POOL) || []).forEach(function (p) { c.push({ line: p.line, aud: AUD[Math.floor(Math.random() * AUD.length)], pts: p.pts, extra: {} }); });
     var ok = c.filter(function (x) { return x.line !== avoid; }); if (!ok.length) ok = c;
     var r = ok[Math.floor(Math.random() * ok.length)]; return { line: r.line, aud: r.aud, pts: r.pts.map(function (p) { return { t: p.t, s: p.s }; }), extra: r.extra };
   }

@@ -8,7 +8,7 @@
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function docKey(g) { return "tc3doc:" + (ST.demo ? "demo" : ST.sess) + ":" + g; }
-  var V = "202612092020";
+  var V = "202612092040";
 
   /* ---------- 存檔與成就提示 ---------- */
   var saveT = null;
@@ -67,7 +67,9 @@
     });
     var box = h("details", { class: "pbox" }, [h("summary", { text: "看全文（" + o.get().length + " 字）" }), pre]);
     box.addEventListener("toggle", function () { if (box.open) pre.textContent = o.get(); });
-    return h("div", { class: "pcard tool-" + o.tool, "data-p": o.id }, [h("div", { class: "phd" }, [h("b", { text: o.name }), h("small", { text: TOOL[o.tool].tag })]), btn, box]);
+    var t0 = o.get(), prev = h("p", { class: "pprev", text: t0.length > 110 ? t0.slice(0, 110) + "…" : t0 });
+    box.addEventListener("toggle", function () { prev.hidden = box.open; });
+    return h("div", { class: "pcard tool-" + o.tool, "data-p": o.id }, [h("div", { class: "phd" }, [h("b", { text: o.name }), h("small", { text: TOOL[o.tool].tag })]), prev, btn, box]);
   }
   function libCard(g, it) { return copyCard({ id: it.id, name: it.name, tool: g.tool, flag: g.tool === "nb" ? "nb" : g.tool === "check" ? "check" : "gm", get: function () { return P.render(it, DOC); } }); }
   function group(id) { return P.GROUPS.filter(function (g) { return g.id === id; })[0]; }
@@ -410,8 +412,17 @@
     var kd = TC.KINDS[trk.kind], tmp = TC.normalize(Object.assign({}, own ? DOC : trk.smp, { g: G, kind: trk.kind, blk: own ? DOC.blk : {} }));
     inn.appendChild(h("p", { class: "hint", text: kd.name + "：適合「" + kd.from + "」的探究，大約 " + kd.mins + " 分鐘。" + (own ? "" : "（示範：" + trk.smp.line + "）") }));
     var wh = h("div", { class: "trk-prev" }); inn.appendChild(wh); K.mount(wh, trk.kind, own ? TC.content(tmp) : trk.smp);
-    inn.appendChild(copyCard({ id: "trk-" + trk.kind, name: "這個樣子的指令（貼到 Gemini Canvas）", tool: "gm", get: function () { return P.assemble(tmp); } }));
+    kindBox(inn, tmp, trk.kind, false);
     if (DOC.kind !== trk.kind) inn.appendChild(h("button", { class: "main", type: "button", text: "改用這個樣子", on: { click: function () { DOC.kind = trk.kind; save(true); toast("換成「" + kd.name + "」了，原本填的內容都還在。"); sheet = ""; render(); } } }));
+  }
+  /* 專屬這種樣子的指令（kindprompts.js） */
+  function kindBox(inn, d, k, open) {
+    var list = k && window.TCKP && window.TCKP[k];
+    if (!list) { inn.appendChild(h("p", { class: "hint", text: "先挑一種樣子，這裡會出現那種樣子專屬的指令。" })); return; }
+    var acts = ["", "構想", "製作", "發表"];
+    var box = h("details", { class: "kbox" }, [h("summary", { text: "「" + TC.KINDS[k].name + "」專屬指令（" + list.length + " 則）" })].concat(list.map(function (it) {
+      return copyCard({ id: it.id, name: acts[it.act] + "｜" + it.name, tool: TOOL[it.tool] ? it.tool : "gm", get: function () { return it.text(P.vars(d)); } }); })));
+    box.open = !!open; inn.appendChild(box);
   }
   function openSheet(w) { sheet = sheet === w ? "" : w; renderSheet(); }
   function renderSheet() {
@@ -430,6 +441,7 @@
     } else if (sheet === "trk") {
       trackSheet(inn);
     } else if (sheet === "lib") {
+      kindBox(inn, DOC, DOC.kind, true);
       inn.appendChild(h("p", { class: "hint", text: "每一則會自動帶入你們填的內容。複製後可以自己改。" }));
       ["nb", "idea", "make", "remix", "check", "stage", "help"].forEach(function (id) { inn.appendChild(groupBox(id)); });
     } else {
