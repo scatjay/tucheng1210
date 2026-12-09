@@ -8,7 +8,7 @@
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function docKey(g) { return "tc3doc:" + (ST.demo ? "demo" : ST.sess) + ":" + g; }
-  var V = "202612092330";
+  var V = "202612092350";
 
   /* ---------- 存檔與成就提示 ---------- */
   var saveT = null;
@@ -96,7 +96,7 @@
     var top = $("top"); clear(top);
     var row = h("div", { class: "trow" }, [h("span", { class: "brand", text: "海報變作品" }),
       h("button", { class: "gchip", id: "clock", type: "button", text: clockText(), "aria-label": "從登入開始累計的時間", on: { click: clockToggle } }),
-      G ? h("button", { class: "gchip", type: "button", text: G <= 12 ? "第" + G + "組" : "個人", "aria-label": "換組", on: { click: function () { step = 0; sheet = ""; render(); } } }) : null]);
+      G ? h("button", { class: "gchip", type: "button", text: (G <= 12 ? "第" + G + "組" : "個人") + (ST.nick && ST.nick() ? "・" + ST.nick() : ""), "aria-label": "換組", on: { click: function () { step = 0; sheet = ""; render(); } } }) : null]);
     top.appendChild(row);
     if (step >= 1) {
       var ul = h("ol", { class: "acts" });
@@ -221,8 +221,9 @@
     });
     var o = document.querySelector(".kind.open"); if (o) o.scrollIntoView({ block: "nearest" });
   }
+  function rerenderKeep() { if (document.activeElement && document.activeElement.matches("textarea,input")) return; var y = window.scrollY; render(); window.scrollTo(0, y); }
   function photoCell() {
-    if (ST.photoLoad) ST.photoLoad(G); var photo = ST.photo(G), file = h("input", { type: "file", accept: "image/*", class: "sr", "aria-label": "拍海報或作品" });
+    if (ST.photoLoad) ST.photoLoad(G, false, rerenderKeep); var photo = ST.photo(G), file = h("input", { type: "file", accept: "image/*", class: "sr", "aria-label": "拍海報或作品" });
     file.addEventListener("change", function () { shrink(file.files && file.files[0], function (data) { if (data) { ST.photo(G, data); render(); } else toast("這張照片放不進來，換一張。"); }); });
     return h("div", { class: "cell" }, [h("span", { class: "lab", text: "海報照片（可以不放；同組和作品牆都看得到）" }), h("div", { class: "photo" }, [photo ? h("img", { src: photo, alt: "海報照片" }) : null,
       h("button", { class: "ghost sm", type: "button", text: photo ? "換一張" : "拍海報貼上", on: { click: function () { file.click(); } } }),
@@ -398,7 +399,7 @@
     z.querySelector("summary").textContent = (G <= 12 ? "第 " + G + " 組專區・" + (names.length || 1) + " 人・第 " : "我的專區・第 ") + (d.step || 1) + " 關" + (d.posted ? "・已上牆" : "");
     body.appendChild(h("p", {}, [h("b", { text: "組員：" }), document.createTextNode(names.length ? names.join("、") : "（還沒有人留暱稱）")]));
     body.appendChild(h("p", {}, [h("b", { text: "做到：" }), document.createTextNode("第 " + (d.step || 1) + " 關「" + TC.STEPS[Math.max(0, (d.step || 1) - 1)].t + "」・🏅 " + TC.badgeCount(d) + (d.posted ? "・已上牆" : ""))]));
-    ST.photoLoad && ST.photoLoad(G); var zp = ST.photo(G);
+    ST.photoLoad && ST.photoLoad(G, false, rerenderKeep); var zp = ST.photo(G);
     body.appendChild(zp ? h("figure", { class: "zphoto" }, [h("img", { src: zp, alt: "我們的海報照片" }), h("figcaption", { text: "我們的海報（在第 1 關 1C 可以換）" })]) : h("p", { class: "hint", text: "還沒貼海報照片：到第 1 關 1C 按「拍海報貼上」，同組的人都看得到。" }));
     body.appendChild(h("p", {}, [h("b", { text: "樣子：" }), document.createTextNode(k ? k.name : "還沒挑")]));
     body.appendChild(h("p", {}, [h("b", { text: "一句話：" }), document.createTextNode(d.line || "還沒寫")]));
@@ -553,7 +554,7 @@
       if (!G || !DOC || step === 0) return;
       var r = ST.mine(G); if (!r || !((r.t || 0) > (DOC.t || 0))) return;
       var ae = document.activeElement; if (ae && ae.matches && ae.matches("textarea,input,select,[contenteditable]")) return;
-      var y = window.scrollY; if (ST.photoLoad) ST.photoLoad(G, true); DOC = loadDoc(G); lsSet(docKey(G), JSON.stringify(DOC)); render(); window.scrollTo(0, y);
+      var y = window.scrollY; if (ST.photoLoad) ST.photoLoad(G, true, rerenderKeep); DOC = loadDoc(G); lsSet(docKey(G), JSON.stringify(DOC)); render(); window.scrollTo(0, y);
     });
     if (qg >= 1 && qg <= 99) pickGroup(qg); else if (g >= 1 && g <= 99) pickGroup(g); else render();
   });

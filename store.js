@@ -223,8 +223,8 @@
     hide: function (g, on) { if (on) mem.hidden[g] = true; else delete mem.hidden[g]; lsSet(); fire(); var r = ref("hidden/" + g); if (r) (on ? r.set(true) : r.remove()).catch(function () {}); },
     photo: function (g, data) { if (data === undefined) return mem.photos[g] || ""; try { mem.photos[g] = data; lsSet(); } catch (e) {} fire(); var r = ref("photos/" + g); if (r) r.set(data).catch(function () {}); },
     /* 讀回某組的海報照片（每組每次載入只讀一次；force＝組員可能換過照片） */
-    photoLoad: function (g, force) { if (!g || (photoAsked[g] && !force)) return; photoAsked[g] = 1; var r = ref("photos/" + g); if (!r) return;
-      r.once("value").then(function (s) { var v = s.val() || ""; if (v !== (mem.photos[g] || "")) { mem.photos[g] = v; fire(); } }).catch(function () {}); },
+    photoLoad: function (g, force, cb) { if (!g || (photoAsked[g] && !force)) return; photoAsked[g] = 1; var r = ref("photos/" + g); if (!r) return;
+      r.once("value").then(function (s) { var v = s.val() || ""; if (v !== (mem.photos[g] || "")) { mem.photos[g] = v; fire(); if (cb) cb(v); } }).catch(function () {}); },
     nick: nickGet,
     loginAt: function () { try { return Number(localStorage.getItem("tc3login:" + SESS)) || 0; } catch (e) { return 0; } },
     onFeed: function (cb) { var r = ref("feed"); if (!r) return; r.orderByChild("t").limitToLast(40).on("value", function (s) { var a = []; s.forEach(function (c) { a.push(c.val()); }); cb(a); }, function () {}); },
