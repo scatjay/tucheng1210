@@ -93,6 +93,7 @@
    "read": "全文",
    "point": "「自由戀愛」這個想法怎麼傳進臺灣：知識分子在報紙上提倡，但私奔、殉情又常被當成擾亂社會的新聞。",
    "suite": {
+    "audio": "lib/tc_love_discourse_wu2013/audio.m4a",
     "slides": "lib/tc_love_discourse_wu2013/slides.pdf",
     "info": "lib/tc_love_discourse_wu2013/info.jpg"
    }
