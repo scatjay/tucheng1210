@@ -8,7 +8,7 @@
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function docKey(g) { return "tc3doc:" + (ST.demo ? "demo" : ST.sess) + ":" + g; }
-  var V = "202612092245";
+  var V = "202612092300";
 
   /* ---------- 存檔與成就提示 ---------- */
   var saveT = null;
@@ -89,7 +89,14 @@
     d.addEventListener("toggle", function () { if (d.open && !d.querySelector("video")) d.appendChild(h("video", { src: "video/" + file + ".mp4?v=" + V, poster: "video/" + file + ".jpg?v=" + V, controls: "", muted: "", playsinline: "", preload: "metadata" })); });
     return d;
   }
-  function mission(code, title, mins, kids) { return h("section", { class: "mis", id: "m" + code }, [h("div", { class: "mis-hd" }, [h("span", { class: "code", text: code }), h("h2", { text: title }), h("small", { text: "約 " + mins + " 分" })])].concat(kids)); }
+  /* 每關分兩群：上面是要做的事；示範影片、備案、不用 AI 的做法收在下方「需要時再打開」 */
+  function isAid(k) { return k && k.classList && (k.classList.contains("vid") || k.classList.contains("noai") || k.classList.contains("alt")); }
+  function mission(code, title, mins, kids) {
+    kids = kids.filter(Boolean); var main = kids.filter(function (k) { return !isAid(k); }), aid = kids.filter(isAid);
+    var body = [h("div", { class: "mis-hd" }, [h("span", { class: "code", text: code }), h("h2", { text: title }), h("small", { text: "約 " + mins + " 分" })])].concat(main);
+    if (aid.length) body.push(h("div", { class: "aid" }, [h("div", { class: "aid-hd", text: "需要時再打開" })].concat(aid)));
+    return h("section", { class: "mis", id: "m" + code }, body);
+  }
 
   /* ---------- 頂列 ---------- */
   function renderTop() {
@@ -204,7 +211,7 @@
       howto(["打開 NotebookLM，建立一本新的筆記本。", "在「來源」貼上文字，或上傳你們自己的報告檔。", "按下面的「複製」，貼到對話框送出。", "點回答旁的引用數字，看原文是不是真的這樣寫。", "想看整體架構可以點「心智圖」；想用聽的可以做「語音摘要」。沒看到按鈕就跳過。"]),
       openLink("nb", "開 NotebookLM"), h("a", { class: "go", href: "library.html" + location.search, target: "_blank", rel: "noopener", text: "看範例：運河文獻做成語音、簡報、資訊圖 ↗" }), video("v2_copy", "複製指令、貼過去"), groupBox("nb"), groupBox("idea"),
       noai("組員一人念海報，一人當第一次聽到的人，問三個問題。答不出來的，就是「還不確定」。")]));
-    v.appendChild(mission("1C", "搬三樣東西過來", 10, [h("p", { class: "task", text: "AI 的回答只是參考。填你們自己決定的內容。" }), buildCells(), photoCell(),
+    v.appendChild(mission("1C", "搬三樣東西過來", 10, [h("p", { class: "task", text: "AI 的回答只是參考。填你們自己決定的內容。" }), photoCell(), buildCells(),
       h("button", { class: "linkb", type: "button", text: "隨機抽一個範例", on: { click: function () { var s = TC.randomSample(DOC.kind || "info", DOC.line); if (DOC.line && DOC.line !== lastSample && !window.__tcForce) { toast("你們已經寫了內容；要換成範例，先清空「一句話」。"); return; } lastSample = s.line; mylog("抽範例：" + s.line); toast("範例：" + s.line + "（再按一次換一個）"); DOC.kind = DOC.kind || "info"; DOC.line = s.line; DOC.aud = s.aud; DOC.pts = s.pts.map(function (p) { return { t: p.t, s: p.s }; }); save(); render(); } } })]));
   }
   function toggleKind(id) {
