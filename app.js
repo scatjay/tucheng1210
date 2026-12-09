@@ -8,7 +8,7 @@
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function docKey(g) { return "tc3doc:" + (ST.demo ? "demo" : ST.sess) + ":" + g; }
-  var V = "202612092105";
+  var V = "202612092200";
 
   /* ---------- 存檔與成就提示 ---------- */
   var saveT = null;
@@ -134,7 +134,20 @@
         h("li", { text: "NotebookLM（畫面上可能叫 Gemini Notebook）：要用已確認年齡的 Google 帳號。" }),
         h("li", { text: "有些按鈕滿 18 歲才有，例如 NotebookLM 的「資訊圖表」「簡報」。沒看到是正常的，這份學習單不需要它們。" }),
         h("li", { text: "打不開就跟同組共看一台，或走「不用 AI」那條路。不要借別人的帳號，也不要改自己的生日。" })]),
+      altAI(),
       h("p", { class: "warn", text: "貼進 AI 之前，先拿掉姓名、電話、受訪者全名；不要上傳看得到臉的照片。" })]);
+  }
+  /* Gemini 登不進去時的替代：ChatGPT 免費版、Claude 免費版 */
+  function altAI() {
+    return h("details", { class: "acct alt" }, [h("summary", { text: "Gemini 登不進去？改用 ChatGPT 或 Claude 免費版" }),
+      h("p", { text: "這份學習單的指令都是一般文字，貼到別的 AI 也能用。挑一個你的帳號打得開的：" }),
+      h("ul", {}, [
+        h("li", {}, [h("b", { text: "ChatGPT 免費版（chatgpt.com）" }), h("span", { text: "：滿 13 歲可以用，未滿 18 歲要家長同意。不登入也能聊天；登入後才比較能用到「畫布（Canvas）」這類做作品的功能。要它做網頁時，在指令最後加一句「請寫成一個網頁，用畫布顯示」。" })]),
+        h("li", {}, [h("b", { text: "Claude 免費版（claude.ai）" }), h("span", { text: "：要滿 18 歲才能註冊。大部分高中生不能用；滿 18 歲的同學或老師可以用。貼上指令後，它常會在右邊直接做出可以看的作品。" })]),
+        h("li", { text: "NotebookLM 的工作（問自己的資料）換成 ChatGPT 或 Claude 時：把你們的資料文字直接貼在指令下面，並加一句「只能用我貼的資料回答，找不到就說找不到」。" }),
+        h("li", { text: "換了 AI，三個打勾照樣要做：每個重點有出處、沒有多出來的事、沒有假圖假引言。" })]),
+      h("p", { class: "warn", text: "一樣不要貼姓名、電話、受訪者全名；不要借別人的帳號，也不要改生日。三個都打不開就走「不用 AI」或紙本版。" }),
+      h("p", {}, [h("a", { class: "go", href: "https://chatgpt.com/", target: "_blank", rel: "noopener noreferrer", text: "開 ChatGPT ↗" }), " ", h("a", { class: "go", href: "https://claude.ai/", target: "_blank", rel: "noopener noreferrer", text: "開 Claude ↗" })])]);
   }
   function pickSolo() {
     var mine = Number(lsGet(KEYME)); if (mine >= 13 && mine <= 99) return pickGroup(mine);
@@ -258,7 +271,7 @@
     refresh();
     v.appendChild(mission("2B", "積木組指令", 10, [h("p", { class: "task", text: "一類挑一塊，疊成你們的指令。換一塊，做出來就不一樣。" }), slots, tower, asm,
       howto(["打開 Gemini，在輸入框下方按「＋」（新增檔案），選 Canvas。", "貼上指令，送出，等預覽出現。", "滿 18 歲才有的功能不用按（例如幫作品加 AI）。"]),
-      openLink("gm", "開 Gemini"), video("v3_blocks", "用積木組指令"),
+      openLink("gm", "開 Gemini"), altAI(), video("v3_blocks", "用積木組指令"),
       noai("把積木唸出來當作設計要求，在紙上畫三格草圖；上面的內建版作品就能上牆。")]));
 
     /* 自己寫 */
@@ -438,6 +451,8 @@
   /* 助教常見問題（搜尋用） */
   var FAQ = [
     ["帳號打不開、登不進 Gemini 或 NotebookLM 怎麼辦？", "先看底下「帳號打得開嗎？」的說明。學校帳號可能沒開這些服務；不要借別人的帳號、不要改生日。打不開就用「不登入、不用 AI 怎麼做」或紙本版，一樣能完成、一樣拿得到大部分成就。"],
+    ["Gemini 登不進去，可以改用 ChatGPT 或 Claude 嗎？", "可以。指令都是一般文字，貼過去就能用。ChatGPT 免費版滿 13 歲可用（未滿 18 要家長同意），不登入也能聊天；Claude 免費版要滿 18 歲，多數高中生不能用。展開「Gemini 登不進去？改用 ChatGPT 或 Claude 免費版」看做法。換了 AI，出處和三個打勾一樣要做。"],
+    ["ChatGPT 沒有 Canvas 怎麼辦？", "不登入時可能沒有。直接在對話裡貼指令，請它把內容寫出來也可以；要做網頁就加一句「請寫成一個網頁」。"],
     ["按「複製」沒反應？", "有些手機不讓網頁直接複製。按鈕會把文字選起來，長按選取的文字，再按「複製」。也可以展開「看全文」自己選。"],
     ["我們填的內容會不會不見？", "會自動存。同一組的其他手機也會看到最新的內容。重新整理也還在。只有清掉瀏覽器資料才會不見。"],
     ["選錯組了，怎麼換組？", "點上方的「第 N 組」或「個人」，就能回到選組畫面重選。"],
