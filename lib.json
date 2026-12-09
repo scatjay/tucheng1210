@@ -142,6 +142,7 @@
    "read": "全文",
    "point": "「新町」「永樂町」這些地名是誰取的、後來又怎麼被改掉。做地圖類作品時，地名本身就是一層故事。",
    "suite": {
+    "audio": "lib/tc_tainan_street_naming/audio.m4a",
     "slides": "lib/tc_tainan_street_naming/slides.pdf"
    }
   },
