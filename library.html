@@ -49,7 +49,7 @@ h2{font-family:var(--serif);font-size:clamp(20px,3.4vw,28px);margin:28px 0 10px;
   <div class="top"><b>延伸資料</b><a id="back" href="index.html">← 回學習單</a></div>
   <h1>運河的故事：文獻閱讀器</h1>
   <p class="lead">一九二六年，臺南運河開通，到今年剛好一百年。運河邊發生過的事，後來被寫成新聞、編成戲、拍成電影。這一頁把相關的文獻放在一起：同一篇資料，可以讀原文、聽語音、翻簡報、看一張圖。你也可以照這個樣子，整理自己組的文獻。</p>
-  <div class="how"><div>讀原文<small>點標題開出處</small></div><div>聽語音<small>約五分鐘的導讀</small></div><div>翻簡報<small>重點一頁一張</small></div><div>看一張圖<small>資訊圖</small></div></div>
+  <div class="how"><div>讀原文<small>點標題開出處</small></div><div>聽語音<small>十到二十分鐘的對談導讀</small></div><div>翻簡報<small>重點一頁一張</small></div><div>看一張圖<small>資訊圖</small></div></div>
   <h2 style="--k:var(--sea)">運河的時間軸</h2><ol class="tl" id="tl"></ol>
   <h2 style="--k:var(--brick)">運河的文獻</h2><div class="cards" id="canal"></div>
   <h2 style="--k:var(--plum)">這個題目可以做成哪幾種樣子</h2><div class="forms" id="forms"></div>
@@ -59,12 +59,12 @@ h2{font-family:var(--serif);font-size:clamp(20px,3.4vw,28px);margin:28px 0 10px;
 <script>
 (function(){
 function el(t,a,c){var e=document.createElement(t);for(var k in a||{}){if(k==="text")e.textContent=a[k];else e.setAttribute(k,a[k]);}(c||[]).forEach(function(x){if(x)e.appendChild(typeof x==="string"?document.createTextNode(x):x);});return e;}
-function readTag(r){r=r||"";var c=/全文/.test(r)?"full":/摘要/.test(r)?"abs":"none";return el("span",{class:"tag "+c,text:/全文/.test(r)?"有全文":/摘要/.test(r)?"只讀到摘要":"還沒讀"});}
-function suite(s){var w=el("div",{class:"suite"});s=s||{};var any=false;
+function readTag(r){r=r||"";var t=/部分/.test(r)?"讀了相關段落":/全文/.test(r)?"有全文":/標題/.test(r)?"只有報紙標題":/摘要/.test(r)?"只讀到摘要":"還沒讀";var c=/全文|段落/.test(t)?"full":/還沒讀/.test(t)?"none":"abs";return el("span",{class:"tag "+c,text:t});}
+function suite(s){var w=el("div",{class:"suite"});s=s||{};var any=false;if(s.note){w.appendChild(el("span",{class:"wait",text:s.note}));return w;}
   if(s.audio){any=true;var a=el("audio",{controls:"",preload:"none",src:s.audio});w.appendChild(a);}
   if(s.slides){any=true;w.appendChild(el("a",{href:s.slides,target:"_blank",rel:"noopener",text:"翻簡報 ↗"}));}
   if(s.info){any=true;var d=el("details",{},[el("summary",{text:"看資訊圖"})]);d.addEventListener("toggle",function(){if(d.open&&!d.querySelector("img"))d.appendChild(el("img",{src:s.info,alt:"資訊圖",loading:"lazy"}));});w.appendChild(d);}
-  if(!any)w.appendChild(el("span",{class:"wait",text:"語音、簡報、資訊圖整理中，稍後會出現在這裡。"}));return w;}
+  if(!any)w.appendChild(el("span",{class:"wait",text:"語音、簡報、資訊圖整理中，稍後會出現在這裡。"}));else if(!s.audio)w.appendChild(el("span",{class:"wait",text:"語音和資訊圖還在做，晚一點會出現。"}));return w;}
 document.getElementById("back").href="index.html"+location.search;
 fetch("lib.json?v="+Date.now()).then(function(r){return r.json();}).then(function(L){
   var tl=document.getElementById("tl");(L.timeline||[]).forEach(function(t){tl.appendChild(el("li",{},[el("b",{text:t.date||""}),t.text||"",t.src?el("small",{text:"出處："+t.src}):null]));});if(!(L.timeline||[]).length)tl.appendChild(el("li",{class:"empty",text:"整理中。"}));

@@ -1,12 +1,216 @@
 {
- "canal": [],
- "timeline": [],
+ "canal": [
+  {
+   "key": "tc_canal_romance_tsai2015",
+   "title": "「運河殉情記」：台南安平的羅曼史敘事與影像（1926–1956）",
+   "author": "蔡玫姿",
+   "year": "2015",
+   "source": "《逢甲人文社會學報》31期",
+   "url": "https://s3.ap-southeast-1.amazonaws.com/web-content.fcu.edu.tw/wp-content/uploads/sites/43/2023/10/25105925/%E4%BA%BA%E7%A4%BE%E5%AD%B8%E5%A0%B131%E6%9C%9F.pdf",
+   "read": "全文",
+   "point": "最重要的一篇。把新聞、漢詩、五種歌仔冊、1956 年的台語片放在一起比：同一個故事，1930 年代講藝妓與自由戀愛，1950 年代改成講「養女」。也整理了 1927、1929、1932 三種年份說法。",
+   "suite": {
+    "slides": "lib/tc_canal_romance_tsai2015/slides.pdf"
+   }
+  },
+  {
+   "key": "tc_canal_newspapers",
+   "title": "報紙裡的臺南運河（1929–1941）",
+   "author": "中研院臺史所「臺灣日治時期報紙」標題整理",
+   "year": "1929–1941",
+   "source": "《臺灣日日新報》《臺南新報》《臺灣新民報》等",
+   "url": "https://taicool.ith.sinica.edu.tw/",
+   "read": "標題",
+   "point": "21 則當年報紙標題。看看記者用了哪些字眼（「魔の運河」「又投身」「情海波瀾」），社會當時怎麼看待這些事件。只有標題，內文還沒讀。",
+   "suite": {
+    "audio": "lib/tc_canal_newspapers/audio.m4a",
+    "slides": "lib/tc_canal_newspapers/slides.pdf",
+    "info": "lib/tc_canal_newspapers/info.jpg"
+   }
+  },
+  {
+   "key": "tc_canal_lit_encyclopedia",
+   "title": "《臺南市文學小百科》「臺南運河奇案」「楊宜綠」條目",
+   "author": "臺南市政府文化局",
+   "year": "約2016",
+   "source": "官方公開 PDF",
+   "url": "https://culture.tainan.gov.tw/df_ufiles/105/臺南市文學小百科.pdf",
+   "read": "部分全文",
+   "point": "官方版本的講法：歌仔冊「臺灣四大奇案」之一，詩人楊宜綠寫詞悼念金快。注意：它說最早的文字版是 1957 年，跟研究者的說法不一樣。",
+   "suite": {
+    "slides": "lib/tc_canal_lit_encyclopedia/slides.pdf"
+   }
+  },
+  {
+   "key": "tc_canal_qian_ge_study",
+   "title": "《台南運河奇案歌》研究",
+   "author": "李美麗",
+   "year": "2005",
+   "source": "中山大學碩士論文",
+   "url": "https://ndltd.ncl.edu.tw/cgi-bin/gs32/gsweb.cgi?o=dnclcdr&s=id=%22093NSYS5045035%22.&searchmode=basic",
+   "read": "全文",
+   "point": "把歌仔冊《台南運河奇案歌》整本拆開來讀：故事怎麼安排、人物怎麼被描寫、唱的人想勸世人什麼。",
+   "suite": {
+    "note": "這篇是碩士論文，全文只開放個人閱讀，所以導讀不放上網。想讀全文，點標題到國圖「臺灣博碩士論文知識加值系統」。"
+   }
+  },
+  {
+   "key": "tc_canal_qian_ge_language",
+   "title": "台語歌仔冊《台南運河奇案歌》《乞食開藝旦歌》之語言研究",
+   "author": "徐志成",
+   "year": "2009",
+   "source": "臺灣師範大學碩士論文",
+   "url": "https://ndltd.ncl.edu.tw/cgi-bin/gs32/gsweb.cgi?o=dnclcdr&s=id=%22098NTNU5642033%22.&searchmode=basic",
+   "read": "全文",
+   "point": "從押韻和用字看歌仔冊：用台語唸起來才順的地方、漢字怎麼借音。想做聲音類作品（唸歌、Podcast）的可以先聽這一份。",
+   "suite": {
+    "note": "這篇是碩士論文，全文只開放個人閱讀，所以導讀不放上網。想讀全文，點標題到國圖「臺灣博碩士論文知識加值系統」。"
+   }
+  },
+  {
+   "key": "tc_gezaice_free_love",
+   "title": "日治時期台灣歌仔冊中的「自由戀愛」敘事研究",
+   "author": "高于雯",
+   "year": "2012",
+   "source": "中正大學碩士論文",
+   "url": "https://ndltd.ncl.edu.tw/cgi-bin/gs32/gsweb.cgi?o=dnclcdr&s=id=%22101CCU00625019%22.&searchmode=basic",
+   "read": "全文",
+   "point": "運河奇案不是唯一的戀愛悲劇。這份研究把日治時期歌仔冊裡的自由戀愛故事整理在一起，看當時社會怎麼又嚮往又害怕「自由戀愛」。",
+   "suite": {
+    "note": "這篇是碩士論文，全文只開放個人閱讀，所以導讀不放上網。想讀全文，點標題到國圖「臺灣博碩士論文知識加值系統」。"
+   }
+  },
+  {
+   "key": "tc_love_discourse_wu2013",
+   "title": "殖民地臺灣的戀愛論傳入與接受——以《臺灣民報》和新文學為中心（1920～1937）",
+   "author": "吳婉萍",
+   "year": "2013",
+   "source": "政治大學臺灣文學研究所碩士論文",
+   "url": "https://ah.lib.nccu.edu.tw/bitstream/140.119/74923/1/900501.pdf",
+   "read": "全文",
+   "point": "「自由戀愛」這個想法怎麼傳進臺灣：知識分子在報紙上提倡，但私奔、殉情又常被當成擾亂社會的新聞。",
+   "suite": {
+    "slides": "lib/tc_love_discourse_wu2013/slides.pdf"
+   }
+  },
+  {
+   "key": "tc_footbinding_to_free_love",
+   "title": "從解纏足到自由戀愛：日治時期傳統文人與知識分子的性別話語",
+   "author": "蔡依伶",
+   "year": "2006",
+   "source": "臺北教育大學碩士論文",
+   "url": "https://ndltd.ncl.edu.tw/cgi-bin/gs32/gsweb.cgi?o=dnclcdr&s=id=%22095NTPTC625011%22.&searchmode=basic",
+   "read": "全文",
+   "point": "從「要不要纏足」到「能不能自由戀愛」，看男性文人與知識分子怎麼替女性發言、又怎麼限制女性。",
+   "suite": {
+    "note": "這篇是碩士論文，全文只開放個人閱讀，所以導讀不放上網。想讀全文，點標題到國圖「臺灣博碩士論文知識加值系統」。"
+   }
+  },
+  {
+   "key": "tc_yidan_culture_power",
+   "title": "「風雅想像」的權力意涵：日治時期藝旦文化之分析",
+   "author": "張美鳳",
+   "year": "2005",
+   "source": "佛光人文社會學院碩士論文",
+   "url": "https://ndltd.ncl.edu.tw/cgi-bin/gs32/gsweb.cgi?o=dnclcdr&s=id=%22094FGU00208010%22.&searchmode=basic",
+   "read": "全文",
+   "point": "金快是藝旦。這份研究說明藝旦在當時是什麼樣的工作、誰在消費「風雅」、藝旦自己又有多少選擇。",
+   "suite": {
+    "note": "這篇是碩士論文，全文只開放個人閱讀，所以導讀不放上網。想讀全文，點標題到國圖「臺灣博碩士論文知識加值系統」。"
+   }
+  },
+  {
+   "key": "tc_korean_prostitution_taiwan",
+   "title": "在殖民地臺灣社會夾縫中的朝鮮人娼妓業",
+   "author": "陳姃湲",
+   "year": "2010",
+   "source": "《臺灣史研究》17卷3期",
+   "url": "",
+   "read": "全文",
+   "point": "把視角拉大：殖民地臺灣的娼妓制度裡，臺灣人、日本人、朝鮮人各在什麼位置。可以用來理解「新町遊廓」是個什麼樣的地方。",
+   "suite": {
+    "slides": "lib/tc_korean_prostitution_taiwan/slides.pdf"
+   }
+  },
+  {
+   "key": "tc_tainan_street_naming",
+   "title": "命名的規範：臺南市街路命名的文化政治",
+   "author": "黃雯娟",
+   "year": "2014",
+   "source": "《臺灣史研究》21卷4期",
+   "url": "",
+   "read": "全文",
+   "point": "「新町」「永樂町」這些地名是誰取的、後來又怎麼被改掉。做地圖類作品時，地名本身就是一層故事。",
+   "suite": {
+    "slides": "lib/tc_tainan_street_naming/slides.pdf"
+   }
+  },
+  {
+   "key": "tc_canal_blind_section",
+   "title": "失落憶像：台南運河盲段再建構",
+   "author": "張宇萱",
+   "year": "2024",
+   "source": "東海大學建築研究所碩士論文",
+   "url": "https://ndltd.ncl.edu.tw/cgi-bin/gs32/gsweb.cgi?o=dnclcdr&s=id=%22112THU00222010%22.&searchmode=basic",
+   "read": "全文",
+   "point": "運河今天被截斷的那一段（盲段）。一位建築系研究生怎麼調查現場、提出重新設計，可以參考「從歷史到空間作品」怎麼轉。",
+   "suite": {
+    "note": "這篇是碩士論文，全文只開放個人閱讀，所以導讀不放上網。想讀全文，點標題到國圖「臺灣博碩士論文知識加值系統」。"
+   }
+  }
+ ],
+ "timeline": [
+  {
+   "date": "1922-04-16",
+   "text": "安平港至永樂町間的新運河工程開工（技師松本虎太設計）。⚠ 另一說法：蔡玫姿引《臺南新報》記載「大正十一年（1922）動工」(S1)；還沒查原報紙原文",
+   "src": "維基百科〈臺南運河〉"
+  },
+  {
+   "date": "1925-12（通水式）→1926-03竣工→1926-04-25 開通",
+   "text": "運河完工；4月25日舉行開通式。蔡玫姿引《臺南新報》：工程逾三年、總經費703,000日圓、長3,782公尺、寬37公尺。⚠ 1925年12月通水式與經費數字只有蔡玫姿(S1)引《臺南新報》一處，還沒查原文",
+   "src": "蔡玫姿2015、維基百科〈臺南運河〉、臺南市政府新聞稿2025"
+  },
+  {
+   "date": "1927（盧嘉興1968年的說法）",
+   "text": "盧嘉興寫：1927年新町南華貸座敷的藝妓金快與海關職員吳皆利（俗名海水）用褲帶綁在一起投河。⚠ 這是回憶式說法，不是當年報紙；柯榮三認為1927、1932、1937都不是原始事件的時間(S4)；還沒查原文",
+   "src": "蔡玫姿2015"
+  },
+  {
+   "date": "1929-05-19",
+   "text": "《臺灣日日新報》日刊第5版（第10446號）報導「相擁殉情的愛情故事——女子身上飾品的去向／金快殉情前的可憐身世」。蔡玫姿轉述柯榮三考證：真人實事約在1929年5月。⚠ 我只讀到蔡玫姿(S1)的轉述，沒有開到報紙原件，也沒讀到柯榮三全文；還沒查原文。蔡玫姿並寫柯榮三據此發現吳開利另有一位藝妓蔡招治（16歲），這一點同樣還沒查原文",
+   "src": "蔡玫姿2015、柯榮三2012"
+  },
+  {
+   "date": "1932-04-19 前後",
+   "text": "《臺南新報》夕刊第2版報導「今年運河第一起自殺殉情案件」；4月23日該報漢文欄報導官方在運河立「防止投身牌札」。臺南市文學小百科寫1932年4月19日至5月5日兩報報導多起投運河案。⚠ 1932年是「情死事件很多的一年」，不等於「運河奇案」那一件；網路上常把兩者混在一起（例如S7）。還沒查原文",
+   "src": "蔡玫姿2015、臺南市文學小百科"
+  },
+  {
+   "date": "1935-01",
+   "text": "臺中瑞成書局出版歌仔冊《運河奇案新歌》（上下本）；同年嘉義玉珍書局出版《金快運河記新歌》。⚠ 柯榮三為新發現的瑞成版；臺南市文學小百科(S2)仍寫1957張新興版是「最早的文字版」，與柯榮三、蔡玫姿不一致，以後者為準，但我沒看到歌仔冊原件",
+   "src": "蔡玫姿2015、柯榮三2012"
+  },
+  {
+   "date": "1956-11-24",
+   "text": "台語片《運河殉情記》（何基明導演，南洋影業）在台北大觀、大光明戲院上映；同年香港永華公司廈語片《運河奇緣》在台南與之打對台。⚠ P1是國家電影及視聽文化中心的紀錄；《運河奇緣》上映日期沒查到",
+   "src": "國家電影及視聽文化中心、蔡玫姿2015、臺灣文學虛擬博物館"
+  },
+  {
+   "date": "2026-04-25",
+   "text": "台南運河通航滿一百年。⚠ 通航日期取自臺南市政府新聞稿「根據史料記載」",
+   "src": "臺南市政府新聞稿2025"
+  }
+ ],
  "forms": [],
  "packs": [
   {
    "key": "taijiang",
    "title": "臺江：一片海怎麼變成你腳下的土地？",
-   "suite": {},
+   "suite": {
+    "audio": "lib/tc_taijiang_sea_to_land/audio.m4a",
+    "slides": "lib/tc_taijiang_sea_to_land/slides.pdf",
+    "info": "lib/tc_taijiang_sea_to_land/info.jpg"
+   },
    "sources": [
     {
      "id": "P1",
@@ -73,7 +277,11 @@
   {
    "key": "changhua-women",
    "title": "1925年的女性：想站上講臺的人，台下怎麼看她？",
-   "suite": {},
+   "suite": {
+    "audio": "lib/tc_changhua_women_1925/audio.m4a",
+    "slides": "lib/tc_changhua_women_1925/slides.pdf",
+    "info": "lib/tc_changhua_women_1925/info.jpg"
+   },
    "sources": [
     {
      "id": "P1",
@@ -130,7 +338,11 @@
   {
    "key": "jianan-canal",
    "title": "嘉南大圳：誰得到水，誰付了錢？",
-   "suite": {},
+   "suite": {
+    "audio": "lib/tc_jianan_canal_water_cost/audio.m4a",
+    "slides": "lib/tc_jianan_canal_water_cost/slides.pdf",
+    "info": "lib/tc_jianan_canal_water_cost/info.jpg"
+   },
    "sources": [
     {
      "id": "P1",
