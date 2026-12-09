@@ -10,7 +10,8 @@
    "read": "全文",
    "point": "最重要的一篇。把新聞、漢詩、五種歌仔冊、1956 年的台語片放在一起比：同一個故事，1930 年代講藝妓與自由戀愛，1950 年代改成講「養女」。也整理了 1927、1929、1932 三種年份說法。",
    "suite": {
-    "slides": "lib/tc_canal_romance_tsai2015/slides.pdf"
+    "slides": "lib/tc_canal_romance_tsai2015/slides.pdf",
+    "info": "lib/tc_canal_romance_tsai2015/info.jpg"
    }
   },
   {
@@ -38,7 +39,8 @@
    "read": "部分全文",
    "point": "官方版本的講法：歌仔冊「臺灣四大奇案」之一，詩人楊宜綠寫詞悼念金快。注意：它說最早的文字版是 1957 年，跟研究者的說法不一樣。",
    "suite": {
-    "slides": "lib/tc_canal_lit_encyclopedia/slides.pdf"
+    "slides": "lib/tc_canal_lit_encyclopedia/slides.pdf",
+    "info": "lib/tc_canal_lit_encyclopedia/info.jpg"
    }
   },
   {
@@ -90,7 +92,8 @@
    "read": "全文",
    "point": "「自由戀愛」這個想法怎麼傳進臺灣：知識分子在報紙上提倡，但私奔、殉情又常被當成擾亂社會的新聞。",
    "suite": {
-    "slides": "lib/tc_love_discourse_wu2013/slides.pdf"
+    "slides": "lib/tc_love_discourse_wu2013/slides.pdf",
+    "info": "lib/tc_love_discourse_wu2013/info.jpg"
    }
   },
   {
@@ -129,7 +132,8 @@
    "read": "全文",
    "point": "把視角拉大：殖民地臺灣的娼妓制度裡，臺灣人、日本人、朝鮮人各在什麼位置。可以用來理解「新町遊廓」是個什麼樣的地方。",
    "suite": {
-    "slides": "lib/tc_korean_prostitution_taiwan/slides.pdf"
+    "slides": "lib/tc_korean_prostitution_taiwan/slides.pdf",
+    "info": "lib/tc_korean_prostitution_taiwan/info.jpg"
    }
   },
   {
@@ -143,7 +147,8 @@
    "point": "「新町」「永樂町」這些地名是誰取的、後來又怎麼被改掉。做地圖類作品時，地名本身就是一層故事。",
    "suite": {
     "audio": "lib/tc_tainan_street_naming/audio.m4a",
-    "slides": "lib/tc_tainan_street_naming/slides.pdf"
+    "slides": "lib/tc_tainan_street_naming/slides.pdf",
+    "info": "lib/tc_tainan_street_naming/info.jpg"
    }
   },
   {
