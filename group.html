@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>各組成果包｜土城高中</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=202612101240">
+<style>
+body{background:var(--bg);color:var(--ink);margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 40px max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--serif,serif);font-size:1.6rem;line-height:1.3;margin:.2em 0;text-wrap:balance}
+.kick{color:var(--muted);font-size:.9rem;margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:var(--shadow)}
+.see{font-size:1.02rem;line-height:1.75}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0;z-index:2}
+.tabs button{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:.95rem;cursor:pointer;min-height:40px}
+.tabs button[aria-selected=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.pane[hidden]{display:none!important}
+.dir{border-left:5px solid var(--brick);padding:6px 10px;margin:8px 0;background:var(--paper)}
+.dir b{display:block;color:var(--brick);margin-bottom:2px}
+.tip{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}
+.tip input{width:22px;height:22px;flex:none;margin-top:3px}
+.tip.done span{text-decoration:line-through;color:var(--muted)}
+.filt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.filt button{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--ink)}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+ol.refs{padding-left:1.6em;margin:0}
+ol.refs li{margin:0 0 10px;line-height:1.6}
+ol.refs a{color:var(--sea);font-weight:600;word-break:break-word}
+.badge{display:inline-block;font-size:.75rem;border-radius:6px;padding:0 6px;margin-right:4px;vertical-align:1px}
+.b1{background:var(--ok-bg);color:var(--ok)}.b2{background:var(--salt);color:var(--muted)}
+.url{display:block;color:var(--muted);font-size:.8rem;word-break:break-all}
+.ask{font-size:1.1rem;font-weight:700}
+.ans{width:100%;min-height:90px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;background:var(--paper);color:var(--ink);box-sizing:border-box}
+.nb audio{width:100%}
+.nb img{width:100%;border-radius:10px;border:1px solid var(--line)}
+.nb iframe{width:100%;height:70vh;min-height:360px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.wait{color:var(--warn);background:var(--warn-bg);border-radius:8px;padding:8px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.grid a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;min-height:70px}
+.grid a b{color:var(--brick);display:block}
+.top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:.9rem}
+.top a{color:var(--sea)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="./">← 回學習單</a><a href="group.html">各組成果包總覽</a></div>
+  <div id="app"><p>載入中…</p></div>
+</div>
+<footer class="sig" style="max-width:720px;margin:28px auto 0;padding:16px max(16px,env(safe-area-inset-left,0px)) 28px;border-top:2px dashed var(--line,#d8cbae);color:var(--muted,#566468);font-size:.92rem;line-height:1.7;text-align:center">
+楊智傑　副教授｜南臺科技大學 多媒體與電腦娛樂科學系<br>
+Email：<a href="mailto:chihchiehyang@stust.edu.tw" style="color:var(--sea,#1d6f7a)">chihchiehyang@stust.edu.tw</a><br>
+工作坊結束後，想找更多資料或聽聽作品建議，歡迎來信。
+</footer>
+<script>
+(function(){
+  var app=document.getElementById('app');
+  var q=new URLSearchParams(location.search), G=q.get('g');
+  function h(t,a,k){var e=document.createElement(t);if(a)for(var x in a){if(x==='text')e.textContent=a[x];else if(x==='on')for(var v in a.on)e.addEventListener(v,a.on[v]);else e.setAttribute(x,a[x]);}(k||[]).forEach(function(c){if(c)e.appendChild(typeof c==='string'?document.createTextNode(c):c);});return e;}
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+  function isPrim(m){return /【一手/.test(m.title);}
+  Promise.all([fetch('advice.json?t='+Date.now()).then(function(r){return r.json();}),fetch('nblm_groups.json?t='+Date.now()).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})]).then(function(rs){
+    var A=rs[0].groups||{}, N=rs[1]||{};
+    app.innerHTML='';
+    if(!G||!A[G]){
+      document.title='各組成果包｜土城高中';
+      app.appendChild(h('p',{class:'kick',text:'土城高中・探究與實作 12/10 工作坊'}));
+      app.appendChild(h('h1',{text:'各組成果包'}));
+      app.appendChild(h('p',{text:'點自己的組別，看整理好的轉譯方向、書摘提醒、附出處的延伸資料，以及語音、簡報、資訊圖三套件。'}));
+      app.appendChild(h('div',{class:'grid'},Object.keys(A).sort(function(a,b){return a-b;}).map(function(g){return h('a',{href:'group.html?g='+g},[h('b',{text:'第 '+g+' 組'}),A[g].topic]);})));
+      return;
+    }
+    var a=A[G], nb=N[G]||{};
+    document.title='第 '+G+' 組成果包｜土城高中';
+    app.appendChild(h('p',{class:'kick',text:'土城高中・探究與實作｜第 '+G+' 組成果包'}));
+    app.appendChild(h('h1',{text:a.topic}));
+    app.appendChild(h('div',{class:'card see',text:a.see}));
+    var tips=(a.dirs||[]).filter(function(d){return d.name==='書摘整理提醒';});
+    var dirs=(a.dirs||[]).filter(function(d){return d.name!=='書摘整理提醒';});
+    var tabs=[['nb','🎧 三套件'],['dir','轉譯方向'],['tip','書摘整理提醒'],['ref','延伸資料與出處'],['ask','想一想']];
+    if(!tips.length)tabs=tabs.filter(function(t){return t[0]!=='tip';});
+    var bar=h('div',{class:'tabs',role:'tablist'}), panes={};
+    function show(id){Object.keys(panes).forEach(function(k){panes[k].hidden=k!==id;});[].forEach.call(bar.children,function(b){b.setAttribute('aria-selected',b.dataset.k===id?'true':'false');});ls('tcg_tab',id);}
+    tabs.forEach(function(t){var b=h('button',{role:'tab','data-k':t[0],text:t[1],on:{click:function(){show(t[0]);}}});bar.appendChild(b);});
+    app.appendChild(bar);
+    // 三套件
+    var p1=h('div',{class:'card nb'});
+    if(nb.audio||nb.info||nb.slides){
+      if(nb.audio){p1.appendChild(h('h3',{text:'語音導讀'}));p1.appendChild(h('audio',{controls:'',preload:'none',src:nb.audio}));}
+      if(nb.info){p1.appendChild(h('h3',{text:'資訊圖'}));p1.appendChild(h('a',{href:nb.info,target:'_blank',rel:'noopener'},[h('img',{src:nb.info,alt:'第 '+G+' 組資訊圖',loading:'lazy'})]));}
+      if(nb.slides){p1.appendChild(h('h3',{text:'簡報'}));p1.appendChild(h('p',{},[h('a',{href:nb.slides,target:'_blank',rel:'noopener',text:'在新分頁打開簡報（PDF）'})]));p1.appendChild(h('iframe',{src:nb.slides,title:'簡報',loading:'lazy'}));}
+      p1.appendChild(h('p',{class:'kick',text:'三套件由 NotebookLM 依你們的書摘與下方延伸資料生成，可能有錯；引用時請回到原始資料核對。'}));
+    } else p1.appendChild(h('p',{class:'wait',text:'語音、簡報、資訊圖正在生成中，好了之後重新整理這一頁就看得到。'}));
+    panes.nb=p1;
+    var p2=h('div',{class:'card'}); dirs.forEach(function(d){p2.appendChild(h('div',{class:'dir'},[h('b',{text:d.name}),d.how]));}); panes.dir=p2;
+    if(tips.length){var p3=h('div',{class:'card'}),parts=tips[0].how.split(/(?=[①②③④⑤])/);
+      p3.appendChild(h('p',{class:'kick',text:'改好一條就打勾（只存在這台裝置）。'}));
+      parts.forEach(function(t,i){var k='tcg_tip_'+G+'_'+i,c=h('input',{type:'checkbox'}),row=h('label',{class:'tip'},[c,h('span',{text:t.trim()})]);if(ls(k)==='1'){c.checked=true;row.classList.add('done');}c.addEventListener('change',function(){row.classList.toggle('done',c.checked);ls(k,c.checked?'1':'0');});p3.appendChild(row);});
+      panes.tip=p3;}
+    var p4=h('div',{class:'card'}), more=a.more||[], f='all', list=h('ol',{class:'refs'});
+    function draw(){list.innerHTML='';more.forEach(function(m,i){if(f==='p'&&!isPrim(m))return;if(f==='s'&&isPrim(m))return;list.appendChild(h('li',{value:String(i+1)},[h('span',{class:'badge '+(isPrim(m)?'b1':'b2'),text:isPrim(m)?'一手':'參考'}),h('a',{href:m.url,target:'_blank',rel:'noopener',text:m.title.replace(/^【[^】]*】/,'')}),h('span',{class:'url',text:m.url}),h('div',{text:m.why})]));});}
+    var fb=h('div',{class:'filt'},[['all','全部 '+more.length],['p','只看一手 '+more.filter(isPrim).length],['s','其他參考']].map(function(x){var b=h('button',{'aria-pressed':x[0]===f?'true':'false',text:x[1],on:{click:function(){f=x[0];[].forEach.call(fb.children,function(y){y.setAttribute('aria-pressed',y===b?'true':'false');});draw();}}});return b;}));
+    p4.appendChild(h('p',{class:'kick',text:'每一筆都有實際打開網頁確認過。「一手」＝當時留下的東西；引用時寫資料名稱與網址。'}));
+    p4.appendChild(fb);p4.appendChild(list);draw();panes.ref=p4;
+    var k2='tcg_ans_'+G, ta=h('textarea',{class:'ans',placeholder:'先寫下你們的想法（只存在這台裝置）'});ta.value=ls(k2)||'';ta.addEventListener('input',function(){ls(k2,ta.value);});
+    panes.ask=h('div',{class:'card'},[h('p',{class:'ask',text:a.ask}),ta]);
+    tabs.forEach(function(t){app.appendChild(panes[t[0]]);});
+    var last=ls('tcg_tab'); show(panes[last]?last:'nb');
+  }).catch(function(){app.innerHTML='<p>資料載入失敗，請重新整理。</p>';});
+})();
+</script>
+</body>
+</html>
