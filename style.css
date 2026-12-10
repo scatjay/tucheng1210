@@ -62,7 +62,7 @@ button:disabled{opacity:.4;cursor:default}
 .bar .ghost{flex:none}
 
 /* ---- 第 0 步：選組 ---- */
-.join{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.join{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 .join button{min-height:64px;font-family:var(--serif);font-size:1.5rem;background:var(--surface);color:var(--ink);border:2px solid var(--line);box-shadow:var(--shadow)}
 .join button:active{transform:translateY(1px)}
 

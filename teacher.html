@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:,">
 <title>老師後台1206</title>
-<link rel="stylesheet" href="style.css?v=202612092055">
-<link rel="stylesheet" href="hack.css?v=202612092330">
+<link rel="stylesheet" href="style.css?v=202612101030">
+<link rel="stylesheet" href="hack.css?v=202612101030">
 <style>
 body{padding-bottom:24px}
 .wrap.wide{max-width:1100px}
@@ -33,9 +33,9 @@ th{font-family:var(--serif);background:var(--salt)}
     <div class="cell"><span class="lab">點表格的一列，看那一組的作品</span><div id="pvh"></div></div>
   </main>
 </div>
-<script src="tc.js?v=202612092330"></script>
+<script src="tc.js?v=202612101030"></script>
 <script src="kinds.js?v=202612092330"></script>
-<script src="store.js?v=202612092350"></script>
+<script src="store.js?v=202612101030"></script>
 <script>
 (function () {
   "use strict";
@@ -56,7 +56,7 @@ th{font-family:var(--serif);background:var(--salt)}
     var bst = TC.badgeStats(docs), real = docs.filter(function (d) { return !d.demo; }).length;
     bsH.appendChild(h("h2", { text: "成就統計（" + real + " 組，含個人；不算示範）" }));
     bsH.appendChild(h("div", { class: "bstab" }, TC.BADGES.map(function (b) { var gs2 = bst[b.id] || [], bb = h("i"); bb.style.width = real ? (gs2.length / real * 100) + "%" : "2px";
-      return h("div", { class: "br" }, [h("span", { text: b.icon + " " + b.name }), bb, h("b", { text: gs2.length + " 組" }), h("small", { text: gs2.map(function (g) { return g <= 12 ? g : "個人"; }).join("、") })]); })));
+      return h("div", { class: "br" }, [h("span", { text: b.icon + " " + b.name }), bb, h("b", { text: gs2.length + " 組" }), h("small", { text: gs2.map(function (g) { return g <= 15 ? g : "個人"; }).join("、") })]); })));
     var tb = $("tb"); clear(tb);
     docs.forEach(function (d) {
       var rc = TC.reactCount({ reacts: (gs[d.g] || {}).reacts }), fc = TC.filledCells(d);

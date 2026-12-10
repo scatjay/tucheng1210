@@ -103,7 +103,7 @@
     var top = $("top"); clear(top);
     var row = h("div", { class: "trow" }, [h("span", { class: "brand", text: "海報變作品" }),
       h("button", { class: "gchip", id: "clock", type: "button", text: clockText(), "aria-label": "從登入開始累計的時間", on: { click: clockToggle } }),
-      G ? h("button", { class: "gchip", type: "button", text: (G <= 12 ? "第" + G + "組" : "個人") + (ST.nick && ST.nick() ? "・" + ST.nick() : ""), "aria-label": "換組", on: { click: function () { step = 0; sheet = ""; render(); } } }) : null]);
+      G ? h("button", { class: "gchip", type: "button", text: (G <= 15 ? "第" + G + "組" : "個人") + (ST.nick && ST.nick() ? "・" + ST.nick() : ""), "aria-label": "換組", on: { click: function () { step = 0; sheet = ""; render(); } } }) : null]);
     top.appendChild(row);
     if (step >= 1) {
       var ul = h("ol", { class: "acts" });
@@ -122,7 +122,7 @@
     v.appendChild(iv);
     v.appendChild(h("h1", { class: "lead", text: "你們是第幾組？" }));
     var j = h("div", { class: "join" });
-    for (var i = 1; i <= 12; i++) (function (g) { j.appendChild(h("button", { type: "button", text: String(g), "aria-label": "第 " + g + " 組", on: { click: function () { pickGroup(g); } } })); })(i);
+    for (var i = 1; i <= 15; i++) (function (g) { j.appendChild(h("button", { type: "button", text: String(g), "aria-label": "第 " + g + " 組", on: { click: function () { pickGroup(g); } } })); })(i);
     v.appendChild(j);
     v.appendChild(h("button", { class: "ghost solo", type: "button", text: "不分組，自己做", on: { click: pickSolo } }));
     v.appendChild(h("div", { class: "plan" }, [h("b", { text: "90 分鐘黑客松" }),
@@ -157,13 +157,13 @@
       h("p", {}, [h("a", { class: "go", href: "https://chatgpt.com/", target: "_blank", rel: "noopener noreferrer", text: "開 ChatGPT ↗" }), " ", h("a", { class: "go", href: "https://claude.ai/", target: "_blank", rel: "noopener noreferrer", text: "開 Claude ↗" })])]);
   }
   function pickSolo() {
-    var mine = Number(lsGet(KEYME)); if (mine >= 13 && mine <= 99) return pickGroup(mine);
+    var mine = Number(lsGet(KEYME)); if (mine >= 16 && mine <= 99) return pickGroup(mine);
     var used = {}; Object.keys(ST.all().groups || {}).forEach(function (k) { used[k] = 1; });
-    var start = 13 + Math.floor(Math.random() * 87), g = 0;
-    for (var i = 0; i < 87; i++) { var c = 13 + (start - 13 + i) % 87; if (!used[c]) { g = c; break; } }
+    var start = 16 + Math.floor(Math.random() * 84), g = 0;
+    for (var i = 0; i < 84; i++) { var c = 16 + (start - 16 + i) % 84; if (!used[c]) { g = c; break; } }
     if (!g) { toast("個人位置滿了，請先選一組。"); return; } pickGroup(g);
   }
-  function pickGroup(g) { if (Number(lsGet(KEYME)) !== g) setTimeout(function () { mylog(g <= 12 ? "加入第 " + g + " 組" : "不分組，自己做"); }, 0); pickGroup0(g); }
+  function pickGroup(g) { if (Number(lsGet(KEYME)) !== g) setTimeout(function () { mylog(g <= 15 ? "加入第 " + g + " 組" : "不分組，自己做"); }, 0); pickGroup0(g); }
   function pickGroup0(g) { G = g; lsSet(KEYME, String(g)); DOC = loadDoc(g); had = null; checkBadges(); step = DOC.posted ? 3 : Math.max(1, DOC.step); sub = DOC.posted ? "b" : "a"; openKind = ""; render(); window.scrollTo(0, 0); }
 
   /* ---------- 三格 ---------- */
@@ -340,9 +340,9 @@
   function posted(g) { var d = ST.all().groups[g], hid = ST.all().hidden || {}; return d && d.posted && !hid[g] && d.kind ? TC.normalize(Object.assign({}, d, { g: g })) : null; }
   function viewOthers(v) {
     var grid = h("div", { class: "join small" });
-    var ids = []; for (var i0 = 1; i0 <= 12; i0++) ids.push(i0);
-    Object.keys(ST.all().groups || {}).map(Number).filter(function (k) { return k > 12 && posted(k); }).sort(function (a, b) { return a - b; }).forEach(function (k) { ids.push(k); });
-    ids.forEach(function (g) { if (g === G) return; var p = posted(g), lab = g <= 12 ? String(g) : gn(g).replace("個人・", ""); grid.appendChild(h("button", { type: "button", class: (p ? "has " : "") + (DOC.gave[g] ? "done" : ""), "aria-pressed": viewG === g ? "true" : "false", text: lab + (DOC.gave[g] ? " ✓" : p ? " ●" : ""), "aria-label": gn(g) + (p ? "（牆上有作品）" : ""), on: { click: function () { viewG = g; render(); } } })); });
+    var ids = []; for (var i0 = 1; i0 <= 15; i0++) ids.push(i0);
+    Object.keys(ST.all().groups || {}).map(Number).filter(function (k) { return k > 15 && posted(k); }).sort(function (a, b) { return a - b; }).forEach(function (k) { ids.push(k); });
+    ids.forEach(function (g) { if (g === G) return; var p = posted(g), lab = g <= 15 ? String(g) : gn(g).replace("個人・", ""); grid.appendChild(h("button", { type: "button", class: (p ? "has " : "") + (DOC.gave[g] ? "done" : ""), "aria-pressed": viewG === g ? "true" : "false", text: lab + (DOC.gave[g] ? " ✓" : p ? " ●" : ""), "aria-label": gn(g) + (p ? "（牆上有作品）" : ""), on: { click: function () { viewG = g; render(); } } })); });
     var kids = [h("p", { class: "task", text: "看 2 組以上。有 ● 的可以在這裡看；沒有的，走過去看他們的螢幕。" }), grid];
     var wh = null, cur = viewG && viewG !== G ? posted(viewG) : null;
     if (viewG && viewG !== G) {
@@ -403,7 +403,7 @@
     if (!z || !G) return; var d = TC.normalize(Object.assign({}, ST.all().groups[G] || DOC || {}, { g: G })), names = ST.names ? ST.names(ST.all().groups[G] || {}) : [];
     var me = ST.nick ? ST.nick() : ""; if (me && names.indexOf(me) < 0) names.unshift(me);
     var k = TC.KINDS[d.kind], c = TC.content(d), body = z.querySelector(".zb"); clear(body);
-    z.querySelector("summary").textContent = (G <= 12 ? "第 " + G + " 組專區・" + (names.length || 1) + " 人・第 " : "我的專區・第 ") + (d.step || 1) + " 關" + (d.posted ? "・已上牆" : "");
+    z.querySelector("summary").textContent = (G <= 15 ? "第 " + G + " 組專區・" + (names.length || 1) + " 人・第 " : "我的專區・第 ") + (d.step || 1) + " 關" + (d.posted ? "・已上牆" : "");
     body.appendChild(h("p", {}, [h("b", { text: "組員：" }), document.createTextNode(names.length ? names.join("、") : "（還沒有人留暱稱）")]));
     body.appendChild(h("p", {}, [h("b", { text: "做到：" }), document.createTextNode("第 " + (d.step || 1) + " 關「" + TC.STEPS[Math.max(0, (d.step || 1) - 1)].t + "」・🏅 " + TC.badgeCount(d) + (d.posted ? "・已上牆" : ""))]));
     ST.photoLoad && ST.photoLoad(G, false, rerenderKeep); var zp = ST.photo(G);

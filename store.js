@@ -165,14 +165,14 @@
           function live(b) {
             var R = {}, F = [], st = b.querySelector("#tc-st");
             function chip(t, dim) { var s = document.createElement("span"); s.textContent = t; s.setAttribute("style", "padding:6px 12px;border-radius:999px;font-size:18px;background:" + (dim ? "#ece3d2;color:#8a7a66" : "#d8ece9;color:#174f4b")); return s; }
-            function txt(e) { var n = e.n || "有人", g = e.g ? (e.g <= 12 ? "第 " + e.g + " 組" : "個人（" + n + "）") : "";
+            function txt(e) { var n = e.n || "有人", g = e.g ? (e.g <= 15 ? "第 " + e.g + " 組" : "個人（" + n + "）") : "";
               switch (e.a) { case "join": return n + " 進來了"; case "group": return n + " 加入" + g; case "step2": return g + "（" + n + "）進到第 2 關「製作」";
-                case "step3": return g + "（" + n + "）進到第 3 關「發表」"; case "post": return g + " 上牆了 🖼️"; case "react": return g + " 留言給" + (e.to <= 12 ? "第 " + e.to + " 組" : "一位個人") + " 💬"; case "fix": return g + " 照回饋改了一處 ✏️"; } return n; }
+                case "step3": return g + "（" + n + "）進到第 3 關「發表」"; case "post": return g + " 上牆了 🖼️"; case "react": return g + " 留言給" + (e.to <= 15 ? "第 " + e.to + " 組" : "一位個人") + " 💬"; case "fix": return g + " 照回饋改了一處 ✏️"; } return n; }
             function hm(t) { var d = new Date(t); return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
             function draw() {
               var box = b.querySelector("#tc-roster"), ks = Object.keys(R).sort(function (a, c) { return ((R[a].g || 99) - (R[c].g || 99)) || (R[a].t - R[c].t); }); box.textContent = "";
               b.querySelector("#tc-n").textContent = ks.length;
-              ks.forEach(function (k) { var r = R[k]; box.appendChild(chip((r.g ? (r.g <= 12 ? r.g + "・" : "個人・") : "") + r.n, Date.now() - r.t > 300000)); });
+              ks.forEach(function (k) { var r = R[k]; box.appendChild(chip((r.g ? (r.g <= 15 ? r.g + "・" : "個人・") : "") + r.n, Date.now() - r.t > 300000)); });
               if (!ks.length) box.appendChild(chip("還沒有人進來", true));
               var ol = b.querySelector("#tc-feed"); ol.textContent = "";
               F.slice().reverse().forEach(function (e) { var li = document.createElement("li"); li.setAttribute("style", "padding:6px 0;border-bottom:1px dashed #e2d6bf"); var tm = document.createElement("span"); tm.textContent = hm(e.t) + "　"; tm.setAttribute("style", "color:#8a7a66;font-variant-numeric:tabular-nums"); li.appendChild(tm); li.appendChild(document.createTextNode(txt(e))); ol.appendChild(li); });

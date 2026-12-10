@@ -216,8 +216,8 @@
     return a;
   }
 
-  /* 1–12 是組，13–99 是不分組的個人 */
-  function gname(g, names) { g = Number(g) || 0; if (g >= 1 && g <= 12) return "第 " + g + " 組"; var n = names && names.length ? names[0] : ""; return "個人" + (n ? "・" + n : "（" + g + "）"); }
+  /* 1–15 是組，16–99 是不分組的個人 */
+  function gname(g, names) { g = Number(g) || 0; if (g >= 1 && g <= 15) return "第 " + g + " 組"; var n = names && names.length ? names[0] : ""; return "個人" + (n ? "・" + n : "（" + g + "）"); }
   /* 全班成就統計：每個成就有哪幾組（含個人）拿到；示範資料不算 */
   function badgeStats(docs) { var o = {}; BADGES.forEach(function (b) { o[b.id] = []; });
     (docs || []).forEach(function (d) { if (!d || d.demo) return; badges(d).forEach(function (b) { if (b.got) o[b.id].push(Number(d.g)); }); }); return o; }
