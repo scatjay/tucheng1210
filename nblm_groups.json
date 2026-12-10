@@ -1,1 +1,17 @@
-{}
+{
+ "1": {
+  "info": "grp/g1/info.jpg"
+ },
+ "2": {
+  "info": "grp/g2/info.jpg"
+ },
+ "4": {
+  "info": "grp/g4/info.jpg"
+ },
+ "5": {
+  "info": "grp/g5/info.jpg"
+ },
+ "6": {
+  "info": "grp/g6/info.jpg"
+ }
+}
