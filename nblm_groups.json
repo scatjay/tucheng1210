@@ -16,13 +16,24 @@
  },
  "6": {
   "info": "grp/g6/info.jpg",
-  "slides": "grp/g6/slides.pdf"
+  "slides": "grp/g6/slides.pdf",
+  "audio": "grp/g6/audio.m4a"
  },
  "10": {
-  "info": "grp/g10/info.jpg"
+  "info": "grp/g10/info.jpg",
+  "slides": "grp/g10/slides.pdf"
  },
  "12": {
-  "info": "grp/g12/info.jpg"
+  "info": "grp/g12/info.jpg",
+  "slides": "grp/g12/slides.pdf"
  },
- "8": {}
+ "8": {
+  "slides": "grp/g8/slides.pdf"
+ },
+ "9": {
+  "slides": "grp/g9/slides.pdf"
+ },
+ "15": {
+  "info": "grp/g15/info.jpg"
+ }
 }
