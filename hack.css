@@ -106,3 +106,7 @@ details.vid video{display:block;width:100%;max-height:70vh;border-radius:10px;ba
 .kind:not(.open) .nm b{font-size:1rem}
 .kind:not(.open) .nm span{font-size:.78rem}
 .advbox{background:var(--soft,#fff7e6);border:2px solid var(--brick,#b5532f);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}.advbox .advh{font-weight:700;color:var(--brick,#b5532f)}.advbox a{color:var(--sea,#1f6f78);word-break:break-all}
+
+/* 組別專區：老師建議只放摘要＋連到成果包 */
+.advbox .advgo{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--sea,#1f6f78);color:#fff;font-weight:700;text-decoration:none}
+.advbox .advcnt{color:var(--muted,#566468);font-size:.88rem}

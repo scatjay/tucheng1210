@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>各組成果包｜土城高中</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=202612101240">
+<link rel="stylesheet" href="style.css?v=202612101330">
 <style>
 body{background:var(--bg);color:var(--ink);margin:0}
 .wrap{max-width:860px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 40px max(16px,env(safe-area-inset-right,0px))}
@@ -40,20 +40,13 @@ ol.refs a{color:var(--sea);font-weight:600;word-break:break-word}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .grid a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;min-height:70px}
 .grid a b{color:var(--brick);display:block}
-.top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:.9rem}
-.top a{color:var(--sea)}
+.swap{font-size:.9rem;margin:4px 0 0}.swap a{color:var(--sea)}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><a href="./">← 回學習單</a><a href="group.html">各組成果包總覽</a></div>
   <div id="app"><p>載入中…</p></div>
 </div>
-<footer class="sig" style="max-width:720px;margin:28px auto 0;padding:16px max(16px,env(safe-area-inset-left,0px)) 28px;border-top:2px dashed var(--line,#d8cbae);color:var(--muted,#566468);font-size:.92rem;line-height:1.7;text-align:center">
-楊智傑　副教授｜南臺科技大學 多媒體與電腦娛樂科學系<br>
-Email：<a href="mailto:chihchiehyang@stust.edu.tw" style="color:var(--sea,#1d6f7a)">chihchiehyang@stust.edu.tw</a><br>
-工作坊結束後，想找更多資料或聽聽作品建議，歡迎來信。
-</footer>
 <script>
 (function(){
   var app=document.getElementById('app');
@@ -66,15 +59,14 @@ Email：<a href="mailto:chihchiehyang@stust.edu.tw" style="color:var(--sea,#1d6f
     app.innerHTML='';
     if(!G||!A[G]){
       document.title='各組成果包｜土城高中';
-      app.appendChild(h('p',{class:'kick',text:'土城高中・探究與實作 12/10 工作坊'}));
-      app.appendChild(h('h1',{text:'各組成果包'}));
-      app.appendChild(h('p',{text:'點自己的組別，看整理好的轉譯方向、書摘提醒、附出處的延伸資料，以及語音、簡報、資訊圖三套件。'}));
+            app.appendChild(h('h1',{text:'各組成果包'}));
+      app.appendChild(h('p',{text:'點自己的組別，看老師整理的建議、延伸資料，以及語音、簡報、資訊圖。'}));
       app.appendChild(h('div',{class:'grid'},Object.keys(A).sort(function(a,b){return a-b;}).map(function(g){return h('a',{href:'group.html?g='+g},[h('b',{text:'第 '+g+' 組'}),A[g].topic]);})));
       return;
     }
     var a=A[G], nb=N[G]||{};
     document.title='第 '+G+' 組成果包｜土城高中';
-    app.appendChild(h('p',{class:'kick',text:'土城高中・探究與實作｜第 '+G+' 組成果包'}));
+    app.appendChild(h('p',{class:'kick'},['第 '+G+' 組成果包　',h('span',{class:'swap'},[h('a',{href:'group.html'+(q.get('s')==='test'?'?s=test':''),text:'看別組'})])]));
     app.appendChild(h('h1',{text:a.topic}));
     app.appendChild(h('div',{class:'card see',text:a.see}));
     var tips=(a.dirs||[]).filter(function(d){return d.name==='書摘整理提醒';});
@@ -111,5 +103,6 @@ Email：<a href="mailto:chihchiehyang@stust.edu.tw" style="color:var(--sea,#1d6f
   }).catch(function(){app.innerHTML='<p>資料載入失敗，請重新整理。</p>';});
 })();
 </script>
+<script src="nav.js?v=202612101330"></script>
 </body>
 </html>

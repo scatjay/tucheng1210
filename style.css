@@ -257,3 +257,11 @@ details.gem summary{min-height:44px;display:flex;align-items:center;cursor:point
 
 /* ---- 小動作少一點 ---- */
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- 學生頁共用導覽與頁尾（nav.js） ---- */
+.sitenav{display:flex;gap:6px;margin:8px 0 6px}
+.sitenav a{flex:1;min-height:40px;display:flex;align-items:center;justify-content:center;border:2px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem}
+.sitenav a[aria-current]{background:var(--sea);border-color:var(--sea);color:#fff}
+.sitefoot{max-width:720px;margin:20px auto 0;padding:12px 16px 20px;border-top:1px dashed var(--line);color:var(--muted);font-size:.82rem;line-height:1.6;text-align:center}
+.sitefoot a{color:var(--sea);word-break:break-all}
+.deck .sitenav{margin:8px 12px}

@@ -5,18 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
 <title>運河文獻閱讀器1209</title>
-<link rel="stylesheet" href="style.css?v=202612101100">
+<link rel="stylesheet" href="style.css?v=202612101330">
 <style>
 body{background:var(--bg);color:var(--ink);font-family:var(--font);margin:0}
 .wrap{max-width:980px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
-.top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
-.top a{color:var(--sea);font-weight:700}
 h1{font-family:var(--serif);font-size:clamp(26px,5vw,40px);margin:10px 0 4px;text-wrap:balance}
 h2{font-family:var(--serif);font-size:clamp(20px,3.4vw,28px);margin:28px 0 10px;border-left:8px solid var(--k,var(--brick));padding-left:10px}
 .lead{font-size:clamp(16px,2.2vw,19px);line-height:1.7;max-width:46em}
-.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
-.how div{background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-weight:700}
-.how small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
 .cards{display:grid;gap:12px}
 .card{background:var(--surface);border:2px solid var(--line);border-left:8px solid var(--k,var(--sea));border-radius:14px;padding:12px 16px;min-width:0}
 .card h3{margin:0 0 4px;font-size:clamp(17px,2.4vw,20px);line-height:1.4}
@@ -41,19 +36,17 @@ h2{font-family:var(--serif);font-size:clamp(20px,3.4vw,28px);margin:28px 0 10px;
 .src{font-size:15px;line-height:1.6;border-top:1px dashed var(--line);padding:8px 0}
 .src a{color:var(--sea);word-break:break-all}
 .empty{color:var(--muted)}
-@media (max-width:640px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+details.sec{margin:20px 0 0}details.sec>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-family:var(--serif);font-size:clamp(20px,3.4vw,28px);font-weight:700;border-left:8px solid var(--k,var(--brick));padding-left:10px;margin-bottom:10px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><b>延伸資料</b><a id="back" href="index.html">← 回學習單</a></div>
   <h1>運河的故事：文獻閱讀器</h1>
-  <p class="lead">一九二六年，臺南運河開通，到今年剛好一百年。運河邊發生過的事，後來被寫成新聞、編成戲、拍成電影。這一頁把相關的文獻放在一起：同一篇資料，可以讀原文、聽語音、翻簡報、看一張圖。你也可以照這個樣子，整理自己組的文獻。</p>
-  <div class="how"><div>讀原文<small>點標題開出處</small></div><div>聽語音<small>十到二十分鐘的對談導讀</small></div><div>翻簡報<small>重點一頁一張</small></div><div>看一張圖<small>資訊圖</small></div></div>
-  <h2 style="--k:var(--sea)">運河的時間軸</h2><ol class="tl" id="tl"></ol>
+  <p class="lead">一九二六年，臺南運河開通，到今年剛好一百年。每篇文獻都可以讀原文、聽語音、翻簡報、看一張圖；你也可以照這個樣子整理自己組的文獻。</p>
+  <details class="sec" style="--k:var(--sea)"><summary>運河的時間軸</summary><ol class="tl" id="tl"></ol></details>
   <h2 style="--k:var(--brick)">運河的文獻</h2><div class="cards" id="canal"></div>
-  <h2 style="--k:var(--plum)">這個題目可以做成哪幾種樣子</h2><div class="forms" id="forms"></div>
-  <h2 style="--k:var(--sun)">同學筆記裡的相關資料包</h2><div class="cards" id="packs"></div>
+  <details class="sec" style="--k:var(--plum)"><summary>這個題目可以做成哪幾種樣子</summary><div class="forms" id="forms"></div></details>
+  <details class="sec" style="--k:var(--sun)"><summary>同學筆記裡的相關資料包</summary><div class="cards" id="packs"></div></details>
   <p class="wait" style="margin-top:24px">語音、簡報、資訊圖由 NotebookLM 根據文獻整理而成，可能有錯；引用時一律回原文核對。</p>
 </div>
 <script>
@@ -65,7 +58,6 @@ function suite(s){var w=el("div",{class:"suite"});s=s||{};var any=false;if(s.not
   if(s.slides){any=true;w.appendChild(el("a",{href:s.slides,target:"_blank",rel:"noopener",text:"翻簡報 ↗"}));}
   if(s.info){any=true;var d=el("details",{},[el("summary",{text:"看資訊圖"})]);d.addEventListener("toggle",function(){if(d.open&&!d.querySelector("img"))d.appendChild(el("img",{src:s.info,alt:"資訊圖",loading:"lazy"}));});w.appendChild(d);}
   if(!any)w.appendChild(el("span",{class:"wait",text:"語音、簡報、資訊圖整理中，稍後會出現在這裡。"}));else if(!s.audio)w.appendChild(el("span",{class:"wait",text:"語音和資訊圖還在做，晚一點會出現。"}));return w;}
-document.getElementById("back").href="index.html"+location.search;
 fetch("lib.json?v="+Date.now()).then(function(r){return r.json();}).then(function(L){
   var tl=document.getElementById("tl");(L.timeline||[]).forEach(function(t){tl.appendChild(el("li",{},[el("b",{text:t.date||""}),t.text||"",t.src?el("small",{text:"出處："+t.src}):null]));});if(!(L.timeline||[]).length)tl.appendChild(el("li",{class:"empty",text:"整理中。"}));
   var c=document.getElementById("canal");(L.canal||[]).forEach(function(x){c.appendChild(el("article",{class:"card"},[el("h3",{},[x.url?el("a",{href:x.url,target:"_blank",rel:"noopener",text:x.title}):x.title]),el("div",{class:"meta"},[readTag(x.read),[x.author,x.year,x.source].filter(Boolean).join("・")]),x.point?el("p",{class:"pt",text:x.point}):null,suite(x.suite)]));});if(!(L.canal||[]).length)c.appendChild(el("p",{class:"empty",text:"文獻整理中，稍後會出現在這裡。"}));
@@ -74,10 +66,6 @@ fetch("lib.json?v="+Date.now()).then(function(r){return r.json();}).then(functio
 }).catch(function(){document.getElementById("canal").textContent="資料載入失敗，請重新整理。";});
 })();
 </script>
-<footer class="sig" style="max-width:720px;margin:28px auto 0;padding:16px max(16px,env(safe-area-inset-left,0px)) 28px;border-top:2px dashed var(--line,#d8cbae);color:var(--muted,#566468);font-size:.92rem;line-height:1.7;text-align:center">
-<div><strong style="color:var(--ink,#1d2a2e)">楊智傑</strong>　副教授｜南臺科技大學 多媒體與電腦娛樂科學系</div>
-<div>Email：<a href="mailto:chihchiehyang@stust.edu.tw" style="color:var(--sea,#1f6f78);user-select:all">chihchiehyang@stust.edu.tw</a></div>
-<div>有任何問題，歡迎同學來信發問或討論。</div>
-</footer>
+<script src="nav.js?v=202612101330"></script>
 </body>
 </html>

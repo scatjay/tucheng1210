@@ -131,7 +131,7 @@
     v.appendChild(video("v1_overview", "整個流程怎麼走"));
     v.appendChild(accountBox());
     var q = location.search;
-    v.appendChild(h("nav", { class: "foot", "aria-label": "其他頁面" }, [h("a", { href: "wall.html" + q, text: "作品牆" }), h("a", { href: "slides.html" + q, text: "簡報" }), h("a", { href: "library.html" + q, text: "延伸閱讀" }), h("a", { href: "paper.html", text: "紙本版" })]));
+    v.appendChild(h("nav", { class: "foot", "aria-label": "其他頁面" }, [h("a", { href: "slides.html" + q, text: "九種作品樣子（簡報）" }), h("a", { href: "paper.html", text: "紙本版" })]));
   }
   function accountBox() {
     return h("details", { class: "acct" }, [h("summary", { text: "帳號打得開嗎？（先看這裡）" }),
@@ -405,19 +405,19 @@
   advLoad(); setInterval(advLoad, 60000);
   function advBox(g) {
     var a = ADV && ADV.groups && ADV.groups[String(g)]; if (!a) return null;
-    var kids = [h("p", { class: "advh", text: "💡 楊老師給你們的建議" + (a.topic ? "（" + a.topic + "）" : "") })];
+    var nd = (a.dirs || []).filter(function (d) { return d.name !== "書摘整理提醒"; }).length, nm = (a.more || []).length;
+    var go = "group.html?g=" + g + (/[?&]s=test/.test(location.search) ? "&s=test" : "");
+    var kids = [h("p", { class: "advh", text: "💡 老師的建議" + (a.topic ? "：" + a.topic : "") })];
     if (a.see) kids.push(h("p", { text: a.see }));
-    if (a.dirs && a.dirs.length) kids.push(h("ol", { class: "zpts" }, a.dirs.map(function (d) { return h("li", {}, [h("b", { text: d.name + "：" }), document.createTextNode(d.how)]); })));
-    if (a.more && a.more.length) kids.push(h("details", { class: "zmine", open: "" }, [h("summary", { text: "延伸資料（" + a.more.length + " 筆，點了會開新分頁）" }),
-      h("ul", { class: "zpts" }, a.more.map(function (m) { return h("li", {}, [h("a", { href: m.url, target: "_blank", rel: "noopener", text: m.title }), document.createTextNode(m.why ? "：" + m.why : "")]); }))]));
-    if (a.ask) kids.push(h("p", { class: "hint", text: "想一想：" + a.ask }));
+    kids.push(h("p", { class: "advcnt", text: "裡面有：轉譯方向 " + nd + " 個、延伸資料 " + nm + " 筆；語音、簡報、資訊圖做好就放進去" }));
+    kids.push(h("a", { class: "advgo", href: go, text: "看完整成果包 →" }));
     return h("div", { class: "advbox" }, kids);
   }
   function fillZone(z) {
     if (!z || !G) return; var d = TC.normalize(Object.assign({}, ST.all().groups[G] || DOC || {}, { g: G })), names = ST.names ? ST.names(ST.all().groups[G] || {}) : [];
     var me = ST.nick ? ST.nick() : ""; if (me && names.indexOf(me) < 0) names.unshift(me);
     var k = TC.KINDS[d.kind], c = TC.content(d), body = z.querySelector(".zb"); clear(body);
-    z.querySelector("summary").textContent = (G <= 15 ? "第 " + G + " 組專區・" + (names.length || 1) + " 人・第 " : "我的專區・第 ") + (d.step || 1) + " 關" + (d.posted ? "・已上牆" : "") + (advBox(G) ? "・💡老師建議" : "");
+    z.querySelector("summary").textContent = (G <= 15 ? "第 " + G + " 組專區" : "我的專區") + (d.posted ? "・已上牆" : "") + (advBox(G) ? "・💡老師建議" : "");
     var ab = advBox(G); if (ab) body.appendChild(ab);
     body.appendChild(h("p", {}, [h("b", { text: "組員：" }), document.createTextNode(names.length ? names.join("、") : "（還沒有人留暱稱）")]));
     body.appendChild(h("p", {}, [h("b", { text: "做到：" }), document.createTextNode("第 " + (d.step || 1) + " 關「" + TC.STEPS[Math.max(0, (d.step || 1) - 1)].t + "」・🏅 " + TC.badgeCount(d) + (d.posted ? "・已上牆" : ""))]));
