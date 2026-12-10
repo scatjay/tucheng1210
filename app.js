@@ -399,11 +399,26 @@
   function logKey() { return "tc3log:" + (ST.demo ? "demo" : ST.sess) + ":" + ((ST.nick && ST.nick()) || "我"); }
   function myLogs() { try { return JSON.parse(lsGet(logKey()) || "[]"); } catch (e) { return []; } }
   function mylog(t) { var a = myLogs(); if (a.length && a[a.length - 1].x === t && Date.now() - a[a.length - 1].t < 5000) return; a.push({ t: Date.now(), x: String(t).slice(0, 80) }); if (a.length > 200) a = a.slice(-200); lsSet(logKey(), JSON.stringify(a)); var z = $("gzone"); if (z) fillZone(z); }
+  /* 老師給各組的建議（advice.json，每 60 秒重抓；有新內容就重畫專區） */
+  var ADV = null, advSig = "";
+  function advLoad() { try { fetch("advice.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (!j) return; var sg = JSON.stringify(j); if (sg === advSig) return; advSig = sg; ADV = j; var z = document.getElementById("gzone"); if (z) fillZone(z); }).catch(function () {}); } catch (e) {} }
+  advLoad(); setInterval(advLoad, 60000);
+  function advBox(g) {
+    var a = ADV && ADV.groups && ADV.groups[String(g)]; if (!a) return null;
+    var kids = [h("p", { class: "advh", text: "💡 楊老師給你們的建議" + (a.topic ? "（" + a.topic + "）" : "") })];
+    if (a.see) kids.push(h("p", { text: a.see }));
+    if (a.dirs && a.dirs.length) kids.push(h("ol", { class: "zpts" }, a.dirs.map(function (d) { return h("li", {}, [h("b", { text: d.name + "：" }), document.createTextNode(d.how)]); })));
+    if (a.more && a.more.length) kids.push(h("details", { class: "zmine", open: "" }, [h("summary", { text: "延伸資料（" + a.more.length + " 筆，點了會開新分頁）" }),
+      h("ul", { class: "zpts" }, a.more.map(function (m) { return h("li", {}, [h("a", { href: m.url, target: "_blank", rel: "noopener", text: m.title }), document.createTextNode(m.why ? "：" + m.why : "")]); }))]));
+    if (a.ask) kids.push(h("p", { class: "hint", text: "想一想：" + a.ask }));
+    return h("div", { class: "advbox" }, kids);
+  }
   function fillZone(z) {
     if (!z || !G) return; var d = TC.normalize(Object.assign({}, ST.all().groups[G] || DOC || {}, { g: G })), names = ST.names ? ST.names(ST.all().groups[G] || {}) : [];
     var me = ST.nick ? ST.nick() : ""; if (me && names.indexOf(me) < 0) names.unshift(me);
     var k = TC.KINDS[d.kind], c = TC.content(d), body = z.querySelector(".zb"); clear(body);
-    z.querySelector("summary").textContent = (G <= 15 ? "第 " + G + " 組專區・" + (names.length || 1) + " 人・第 " : "我的專區・第 ") + (d.step || 1) + " 關" + (d.posted ? "・已上牆" : "");
+    z.querySelector("summary").textContent = (G <= 15 ? "第 " + G + " 組專區・" + (names.length || 1) + " 人・第 " : "我的專區・第 ") + (d.step || 1) + " 關" + (d.posted ? "・已上牆" : "") + (advBox(G) ? "・💡老師建議" : "");
+    var ab = advBox(G); if (ab) body.appendChild(ab);
     body.appendChild(h("p", {}, [h("b", { text: "組員：" }), document.createTextNode(names.length ? names.join("、") : "（還沒有人留暱稱）")]));
     body.appendChild(h("p", {}, [h("b", { text: "做到：" }), document.createTextNode("第 " + (d.step || 1) + " 關「" + TC.STEPS[Math.max(0, (d.step || 1) - 1)].t + "」・🏅 " + TC.badgeCount(d) + (d.posted ? "・已上牆" : ""))]));
     ST.photoLoad && ST.photoLoad(G, false, rerenderKeep); var zp = ST.photo(G);
