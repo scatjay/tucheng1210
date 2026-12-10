@@ -36,7 +36,8 @@
   "audio": "grp/g8/audio.m4a"
  },
  "9": {
-  "slides": "grp/g9/slides.pdf"
+  "slides": "grp/g9/slides.pdf",
+  "audio": "grp/g9/audio.m4a"
  },
  "15": {
   "info": "grp/g15/info.jpg"
