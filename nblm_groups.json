@@ -40,6 +40,7 @@
   "audio": "grp/g9/audio.m4a"
  },
  "15": {
-  "info": "grp/g15/info.jpg"
+  "info": "grp/g15/info.jpg",
+  "slides": "grp/g15/slides.pdf"
  }
 }
