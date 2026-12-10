@@ -172,7 +172,33 @@
     }
    ],
    "ask": "《臺灣日日新報》是誰辦的報紙？同一件事，如果換一份報紙寫，標題會一樣嗎？",
-   "more": []
+   "more": [
+    {
+     "title": "Taipei Times：Taiwan in Time（1935 博覽會開幕，英文）",
+     "url": "https://www.taipeitimes.com/News/feat/archives/2016/10/09/2003656786",
+     "why": "開幕鳴炮、放鴿子、四萬多盞燈、飛機撒 60 萬張傳單與免費票——報紙以外的宣傳手法，可以和你們的報導放在一起。"
+    },
+    {
+     "title": "江戶東京博物館：始政四十周年記念臺灣博覽會明信片（日文）",
+     "url": "https://www.edohakuarchives.jp/detail-39067.html",
+     "why": "1935 年發行的 17 張明信片：會場大門、糖業館、國防館、南方館……當年的宣傳品長什麼樣子，館名是漢字看得懂。"
+    },
+    {
+     "title": "維基百科（英文）：The Taiwan Exposition 1935",
+     "url": "https://en.wikipedia.org/wiki/The_Taiwan_Exposition:_In_Commemoration_of_the_First_Forty_Years_of_Colonial_Rule",
+     "why": "有吉田初三郎畫的各會場鳥瞰圖，可以對照報紙說的開幕地點；引用前核對參考文獻。"
+    },
+    {
+     "title": "Taipei Times：臺北公會堂（今中山堂）",
+     "url": "https://www.taipeitimes.com/News/feat/archives/2021/11/21/2003768218",
+     "why": "開幕式所在的公會堂就是今天的中山堂——今天還看得到的遺跡，適合放在作品結尾。"
+    },
+    {
+     "title": "黃琪惠〈再現與改造歷史：1935 年臺灣博覽會「臺灣歷史畫」〉（臺大學術典藏）",
+     "url": "https://scholars.lib.ntu.edu.tw/handle/123456789/20319",
+     "why": "博覽會的歷史館想讓人記住什麼樣的臺灣？論文較難，看摘要和圖就好。"
+    }
+   ]
   },
   "8": {
    "topic": "麻豆社戰役",
