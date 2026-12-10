@@ -168,7 +168,28 @@
     }
    ],
    "ask": "總督府說要「漸漸禁絕」，可是又靠它賺錢。這兩件事怎麼同時成立？",
-   "more": []
+   "more": [
+    {
+     "title": "維基文庫：連橫〈新阿片政策謳歌論〉（1930 年《臺灣日日新報》）",
+     "url": "https://zh.wikisource.org/wiki/%E6%96%B0%E9%98%BF%E7%89%87%E6%94%BF%E7%AD%96%E8%AC%B3%E6%AD%8C%E8%AB%96",
+     "why": "連橫贊成新鴉片政策那篇文章的全文，是一手資料，可以直接引用他的說法。"
+    },
+    {
+     "title": "臺史博典藏網：吸食鴉片（老照片）",
+     "url": "https://collections.nmth.gov.tw/CollectionContent.aspx?a=132&rno=2001.008.0081.0048",
+     "why": "一張老照片配說明：總督府靠專賣賺進大筆收入、臺灣民眾黨要求全面禁絕並向國際聯盟申訴。"
+    },
+    {
+     "title": "國史館臺灣文獻館《悅讀檔案》：專賣制度下的降筆會運動",
+     "url": "https://www.th.gov.tw/EpaperSend/113/228/",
+     "why": "1897 年鴉片令怎麼變成特許制、官煙為什麼是財源，以及民間用扶鸞戒鴉片被壓下去的經過。"
+    },
+    {
+     "title": "國史館臺灣文獻館：1930 年鴉片政策之風波",
+     "url": "https://www.th.gov.tw/Epaper_Content/238/5586/",
+     "why": "最貼近連橫事件的背景文章，打開後先確認內容。"
+    }
+   ]
   },
   "8": {
    "topic": "麻豆社戰役",
@@ -188,7 +209,28 @@
     }
    ],
    "ask": "這場戰役的紀錄大多是荷蘭人寫的。麻豆社自己的說法，可以從哪裡找到一點線索？",
-   "more": []
+   "more": [
+    {
+     "title": "原住民族重大歷史事件補充教材：麻豆社事件（1629–1636，PDF）",
+     "url": "https://stv.naer.edu.tw/data/supplementary/%E5%8E%9F%E4%BD%8F%E6%B0%91%E6%97%8F%E9%87%8D%E5%A4%A7%E6%AD%B7%E5%8F%B2%E4%BA%8B%E4%BB%B6%E8%A3%9C%E5%85%85%E6%95%99%E6%9D%90-%E9%BA%BB%E8%B1%86%E7%A4%BE%E4%BA%8B%E4%BB%B6.pdf",
+     "why": "給高中生寫的教材，前因、經過、討論題都有，適合當你們「做選擇」每一步的依據。"
+    },
+    {
+     "title": "臺南 400：城是我家：麻豆社戰役（高中組，PDF）",
+     "url": "https://tainan400.tainan.gov.tw/upload/resource/files/O%E9%AB%98%E4%B8%AD%E7%B5%84--%E5%9F%8E%E6%98%AF%E6%88%91%E5%AE%B6%EF%BC%9A%E9%BA%BB%E8%B1%86%E7%A4%BE%E6%88%B0%E5%BD%B9(1629-1636).pdf",
+     "why": "有現成的事件時間線，可以參考它怎麼把戰役拆成一個個問題。"
+    },
+    {
+     "title": "Taipei Times：Taiwan in Time: Bringing down Mattau（英文）",
+     "url": "https://www.taipeitimes.com/News/feat/archives/2022/11/20/2003789270",
+     "why": "英文短文，1629 伏擊、1635 攻打、麻豆條約一次講完；年代與人數要跟其他資料對照。"
+    },
+    {
+     "title": "臺大吳聰敏教授簡報：荷蘭東印度公司與臺灣（PDF）",
+     "url": "https://homepage.ntu.edu.tw/~ntut019/te400/bm-T4A-VOC.pdf",
+     "why": "收了 1635 年 12 月 18 日麻豆社和約的條文，可以看條約到底寫了什麼。"
+    }
+   ]
   }
  }
 }
